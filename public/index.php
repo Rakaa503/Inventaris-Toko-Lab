@@ -6,6 +6,7 @@ require_once dirname(__DIR__) . '/config/bootstrap.php';
 
 require_once ROOT_PATH . '/vendor/autoload.php';
 require_once ROOT_PATH . '/app/middleware/RoleMiddleware.php';
+require_once ROOT_PATH . '/app/controllers/ItemsController.php';
 
 SecurityHeaders::send();
 

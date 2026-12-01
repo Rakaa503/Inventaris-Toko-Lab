@@ -48,3 +48,49 @@ $app->get('/', static function (): void {
         }
     );
 });
+
+/* ADMIN ITEM CREATE ROUTES */
+
+$app->get('/admin/items/create', static function (): void {
+    $pdo = Database::getConnection();
+
+    $authService = new AuthService(
+        new UserRepository($pdo)
+    );
+
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new ItemsController())->create($user);
+                }
+            );
+        }
+    );
+});
+
+$app->post('/admin/items/create', static function (): void {
+    $pdo = Database::getConnection();
+
+    $authService = new AuthService(
+        new UserRepository($pdo)
+    );
+
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new ItemsController())->store($user);
+                }
+            );
+        }
+    );
+});
