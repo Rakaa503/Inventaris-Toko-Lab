@@ -34,11 +34,17 @@ $app->get('/', static function (): void {
         new UserRepository($pdo)
     );
 
-    $middleware = new AuthMiddleware($authService);
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin', 'user']);
 
-    $middleware->handle(
-        static function (User $user): void {
-            (new DashboardController())->index($user);
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new DashboardController())->index($user);
+                }
+            );
         }
     );
 });
