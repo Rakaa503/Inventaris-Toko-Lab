@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/config/bootstrap.php';
 
 require_once ROOT_PATH . '/vendor/autoload.php';
+require_once ROOT_PATH . '/app/middleware/RoleMiddleware.php';
 
 SecurityHeaders::send();
 
