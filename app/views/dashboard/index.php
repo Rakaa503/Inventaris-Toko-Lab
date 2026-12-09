@@ -14,23 +14,34 @@ $transactionLabels = [
     'adjustment' => 'Penyesuaian',
 ];
 
-$queryParameters = [
-    'q' => $search,
-    'category' => $categoryId,
-    'condition' => $condition,
-];
-
 $queryParameters = array_filter(
-    $queryParameters,
+    [
+        'q' => $search,
+        'category' => $categoryId,
+        'condition' => $condition,
+    ],
     static fn ($value): bool => $value !== null && $value !== ''
 );
 
+$attentionItems = array_values(array_filter(
+    $items,
+    static fn (array $item): bool =>
+        (int) $item['quantity'] <= (int) $item['minimum_stock']
+        || in_array($item['condition_status'], ['rusak_ringan', 'rusak_berat'], true)
+));
+
+$goodItems = max(0, $totalItems - $damagedItems);
+$goodPercent = $totalItems > 0
+    ? (int) round(($goodItems / $totalItems) * 100)
+    : 0;
+$damagedPercent = $totalItems > 0
+    ? (int) round(($damagedItems / $totalItems) * 100)
+    : 0;
+
 $selectedLow = $selectedItem !== null
     && (int) $selectedItem['quantity'] <= (int) $selectedItem['minimum_stock'];
-
 $selectedQuantity = (int) ($selectedItem['quantity'] ?? 0);
 $selectedMinimum = (int) ($selectedItem['minimum_stock'] ?? 0);
-
 $stockPercent = $selectedMinimum > 0
     ? min(100, (int) round(($selectedQuantity / $selectedMinimum) * 100))
     : ($selectedQuantity > 0 ? 100 : 0);
@@ -40,112 +51,323 @@ $stockPercent = $selectedMinimum > 0
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#191b1f">
-    <title>LabStock — Inventaris Laboratorium</title>
+    <meta name="theme-color" content="#f2f3f3">
+    <title>Ikhtisar Inventaris — LabStock</title>
+    <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/dashboard.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
     <script src="<?= e(url('js/theme.js')) ?>" defer></script>
+    <link rel="stylesheet" href="<?= e(url('css/tailwind.css')) ?>">
 </head>
 <body>
-<div class="desktop">
-
-    <header class="topbar">
-        <a class="brand" href="<?= e(url()) ?>">
+<div class="app-shell" id="top">
+    <aside class="sidebar">
+        <a class="brand" href="<?= e(url()) ?>" aria-label="LabStock, dashboard">
+            <span class="brand-mark">LS</span>
             <span class="brand-copy">
                 <strong>LabStock</strong>
-                <small>INVENTARIS LABORATORIUM</small>
+                <small>Administrasi laboratorium</small>
             </span>
         </a>
 
-        <nav class="top-nav" aria-label="Navigasi utama">
-            <a class="nav-link active" href="<?= e(url()) ?>">Inventaris</a>
+        <nav class="side-nav" aria-label="Navigasi utama">
+            <span class="nav-caption">Workspace</span>
+            <a class="nav-link active" href="<?= e(url()) ?>">Ikhtisar</a>
+            <a class="nav-link" href="#inventory">Inventaris</a>
+            <a class="nav-link" href="#categories">Kategori</a>
+            <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
+<a class="nav-link" href="<?= e(url('transactions')) ?>">Transaksi</a>
+<?php endif; ?>
+
+            <?php if ($user->role === 'admin'): ?>
+                <span class="nav-caption nav-caption-spaced">Administrasi</span>
+                <a class="nav-link" href="<?= e(url('admin/items/create')) ?>">Tambah barang</a>
+            <?php endif; ?>
         </nav>
 
-        <button
-            class="theme-toggle"
-            id="theme-toggle"
-            type="button"
-            aria-label="Aktifkan dark mode"
-            aria-pressed="false"
-        >
-            <span class="theme-toggle-icon" aria-hidden="true">◐</span>
-            <span class="theme-toggle-label">Mode gelap</span>
-        </button>
-        <div class="account">
-            <div class="account-info">
+        <div class="sidebar-footer">
+            <span class="user-initial"><?= e(strtoupper(substr($user->name, 0, 1))) ?></span>
+            <span class="user-copy">
                 <strong><?= e($user->name) ?></strong>
-                <small><?= e(strtoupper($user->role)) ?></small>
-            </div>
-            <span class="avatar"><?= e(strtoupper(substr($user->name, 0, 1))) ?></span>
+                <small><?= e(ucfirst($user->role)) ?></small>
+            </span>
             <form action="<?= e(url('logout')) ?>" method="POST">
                 <?= Csrf::field() ?>
-                <button class="logout-button" type="submit">Keluar</button>
+                <button class="logout-button" type="submit" title="Keluar" aria-label="Keluar">Keluar</button>
             </form>
         </div>
-    </header>
+    </aside>
 
-    <main class="app-panel">
+    <main class="main-content">
+        <header class="topbar">
+            <nav class="top-nav" aria-label="Navigasi halaman">
+                <a class="top-nav-link active" href="<?= e(url()) ?>">Ikhtisar</a>
+                <a class="top-nav-link" href="#inventory">Inventaris</a>
+                <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
+<a class="top-nav-link" href="<?= e(url('transactions')) ?>">Transaksi</a>
+<?php endif; ?>
+            </nav>
+            <form class="top-search" method="GET" action="<?= e(url()) ?>#inventory">
+                <?php if ($categoryId !== null): ?>
+                    <input type="hidden" name="category" value="<?= (int) $categoryId ?>">
+                <?php endif; ?>
+                <?php if ($condition !== ''): ?>
+                    <input type="hidden" name="condition" value="<?= e($condition) ?>">
+                <?php endif; ?>
+                <label class="visually-hidden" for="top-search">Cari barang inventaris</label>
+                <input id="top-search" type="search" name="q" value="<?= e($search) ?>" placeholder="Cari nama atau kode barang">
+                <button type="submit">Cari</button>
+            </form>
+            <div class="topbar-actions">
+                <span class="today-label"><?= e(date('d M Y')) ?></span>
+                <button
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    type="button"
+                    aria-label="Aktifkan dark mode"
+                    aria-pressed="false"
+                >
+                    <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                    <span class="theme-toggle-label">Tampilan</span>
+                </button>
+            </div>
+        </header>
 
-        <section class="page-heading">
-            <div>
-                <div class="eyebrow">PENGELOLAAN / INVENTARIS</div>
-                <h1>Inventaris Laboratorium</h1>
-                <p>Daftar barang, kondisi, dan ketersediaan stok.</p>
-            </div>
-            <div class="date-label">
-                <span class="date-caption">TANGGAL SISTEM</span>
-                <strong><?= e(date('d M Y')) ?></strong>
-            </div>
-        </section>
+        <div class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">OVERVIEW / LABSTOCK</p>
+                    <h1>Ikhtisar sistem</h1>
+                    <p class="page-description">Status inventaris dan aktivitas laboratorium.</p>
+                </div>
+                <?php if ($user->role === 'admin'): ?>
+                    <a class="button button-primary" href="<?= e(url('admin/items/create')) ?>">Tambah barang</a>
+                <?php endif; ?>
+            </section>
 
-        <section class="summary-strip" aria-label="Ringkasan inventaris">
-            <div class="summary-item">
-                <span>Total barang</span>
-                <strong><?= number_format($totalItems) ?></strong>
-            </div>
-            <div class="summary-item">
-                <span>Kategori</span>
-                <strong><?= number_format($totalCategories) ?></strong>
-            </div>
-            <div class="summary-item summary-warning">
-                <span>Stok minimum</span>
-                <strong><?= number_format($lowStock) ?></strong>
-            </div>
-            <div class="summary-item summary-danger">
-                <span>Barang rusak</span>
-                <strong><?= number_format($damagedItems) ?></strong>
-            </div>
-            <div class="summary-item">
-                <span>Total transaksi</span>
-                <strong><?= number_format($totalTransactions) ?></strong>
-            </div>
-        </section>
+            <section class="summary-grid" aria-label="Statistik inventaris">
+                <article class="summary-card">
+                    <span class="summary-label">Total barang</span>
+                    <strong><?= number_format($totalItems) ?></strong>
+                    <small>Terdaftar di inventaris</small>
+                </article>
+                <article class="summary-card summary-warning">
+                    <span class="summary-label">Stok minimum</span>
+                    <strong><?= number_format($lowStock) ?></strong>
+                    <small>Perlu pemeriksaan stok</small>
+                </article>
+                <article class="summary-card summary-danger">
+                    <span class="summary-label">Kondisi rusak</span>
+                    <strong><?= number_format($damagedItems) ?></strong>
+                    <small>Rusak ringan atau berat</small>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Total transaksi</span>
+                    <strong><?= number_format($totalTransactions) ?></strong>
+                    <small>Catatan pergerakan barang</small>
+                </article>
+            </section>
 
-        <section class="workspace-grid">
-
-            <section class="inventory-panel">
-                <div class="inventory-heading">
-                    <div>
-                        <div class="eyebrow">DATA MASTER</div>
-                        <h2>Daftar barang</h2>
+            <section class="overview-grid">
+                <article class="panel health-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">KONDISI BARANG</p>
+                            <h2>Kondisi inventaris</h2>
+                        </div>
+                        <span class="muted-caption"><?= number_format($totalItems) ?> barang</span>
                     </div>
-                    <span class="record-count">
-                        <?= number_format($filteredItems) ?> data
-                    </span>
+
+                    <div class="health-row">
+                        <div class="health-label">
+                            <span>Baik</span>
+                            <strong><?= number_format($goodItems) ?></strong>
+                        </div>
+                        <progress class="meter meter-good" value="<?= $goodPercent ?>" max="100"><?= $goodPercent ?>%</progress>
+                        <small><?= $goodPercent ?>% dari total barang</small>
+                    </div>
+                    <div class="health-row health-damaged">
+                        <div class="health-label">
+                            <span>Rusak ringan / berat</span>
+                            <strong><?= number_format($damagedItems) ?></strong>
+                        </div>
+                        <progress class="meter meter-damaged" value="<?= $damagedPercent ?>" max="100"><?= $damagedPercent ?>%</progress>
+                        <small><?= $damagedPercent ?>% dari total barang</small>
+                    </div>
+                    <div class="health-foot">
+                        <span>Stok pada atau di bawah minimum</span>
+                        <strong><?= number_format($lowStock) ?> barang</strong>
+                    </div>
+                </article>
+
+                <article class="panel activity-panel" id="activity">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">PERGERAKAN TERAKHIR</p>
+                            <h2>Transaksi terbaru</h2>
+                        </div>
+                        <span class="muted-caption">5 terakhir</span>
+                    </div>
+
+                    <?php if ($transactions === []): ?>
+                        <p class="empty-note">Belum ada transaksi yang tercatat.</p>
+                    <?php else: ?>
+                        <div class="table-scroll">
+                            <table class="activity-table">
+                                <thead>
+                                    <tr>
+                                        <th>Jenis</th>
+                                        <th>Barang</th>
+                                        <th>Jumlah</th>
+                                        <th>Waktu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                <?php foreach ($transactions as $transaction): ?>
+                                    <tr>
+                                        <td>
+                                            <span class="transaction-type transaction-<?= e($transaction['transaction_type']) ?>">
+                                                <?= e($transactionLabels[$transaction['transaction_type']] ?? $transaction['transaction_type']) ?>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <strong><?= e($transaction['item_name'] ?? 'Barang tidak tersedia') ?></strong>
+                                            <small><?= e($transaction['item_code'] ?? '—') ?></small>
+                                        </td>
+                                        <td><?= number_format((int) $transaction['quantity']) ?></td>
+                                        <td>
+                                            <time datetime="<?= e(date(DATE_ATOM, strtotime($transaction['created_at']))) ?>">
+                                                <?= e(date('d/m H:i', strtotime($transaction['created_at']))) ?>
+                                            </time>
+                                            <small><?= e($transaction['user_name'] ?? 'Pengguna tidak tersedia') ?></small>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php endif; ?>
+                </article>
+            </section>
+
+            <section class="lower-grid">
+                <article class="panel attention-panel" id="attention">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">TINDAK LANJUT</p>
+                            <h2>Barang perlu diperiksa</h2>
+                            <p class="section-note">
+                                <?= number_format(count($attentionItems)) ?> barang pada halaman ini memiliki stok minimum atau kondisi rusak.
+                            </p>
+                        </div>
+                        <a class="quiet-link" href="#inventory">Daftar barang</a>
+                    </div>
+
+                    <?php if ($attentionItems === []): ?>
+                        <p class="empty-note">
+                            <?= $items === []
+                                ? 'Belum ada data barang untuk ditinjau.'
+                                : 'Tidak ada barang yang perlu diperiksa pada halaman ini.' ?>
+                        </p>
+                    <?php else: ?>
+                        <div class="table-scroll">
+                            <table class="attention-table">
+                                <thead>
+                                    <tr>
+                                        <th>Barang</th>
+                                        <th>Stok</th>
+                                        <th>Catatan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                <?php foreach (array_slice($attentionItems, 0, 5) as $item): ?>
+                                    <?php
+                                    $isLow = (int) $item['quantity'] <= (int) $item['minimum_stock'];
+                                    $itemUrl = url() . '?' . http_build_query(
+                                        array_merge($queryParameters, [
+                                            'item' => (int) $item['id'],
+                                            'page' => $page,
+                                        ])
+                                    ) . '#inventory';
+                                    ?>
+                                    <tr>
+                                        <td>
+                                            <a class="item-link" href="<?= e($itemUrl) ?>">
+                                                <strong><?= e($item['name']) ?></strong>
+                                                <small><?= e($item['item_code']) ?></small>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <strong class="<?= $isLow ? 'stock-low' : '' ?>">
+                                                <?= number_format((int) $item['quantity']) ?>
+                                            </strong>
+                                            <small class="table-subtext">Minimum <?= number_format((int) $item['minimum_stock']) ?></small>
+                                        </td>
+                                        <td>
+                                            <?php if ($isLow): ?>
+                                                <span class="status status-warning">Stok minimum</span>
+                                            <?php endif; ?>
+                                            <?php if (in_array($item['condition_status'], ['rusak_ringan', 'rusak_berat'], true)): ?>
+                                                <span class="status status-danger"><?= e($conditionLabels[$item['condition_status']]) ?></span>
+                                            <?php endif; ?>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php endif; ?>
+                </article>
+
+                <article class="panel categories-panel" id="categories">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">KLASIFIKASI</p>
+                            <h2>Kategori inventaris</h2>
+                        </div>
+                        <span class="muted-caption"><?= number_format($totalCategories) ?> kategori</span>
+                    </div>
+                    <?php if ($categories === []): ?>
+                        <p class="empty-note">Belum ada kategori yang terdaftar.</p>
+                    <?php else: ?>
+                        <ul class="category-list">
+                            <?php foreach ($categories as $categoryOption): ?>
+                                <?php
+                                $categoryUrl = url() . '?' . http_build_query(
+                                    array_merge($queryParameters, [
+                                        'category' => (int) $categoryOption['id'],
+                                        'page' => 1,
+                                    ])
+                                ) . '#inventory';
+                                ?>
+                                <li>
+                                    <a href="<?= e($categoryUrl) ?>">
+                                        <span><?= e($categoryOption['name']) ?></span>
+                                        <span aria-hidden="true">›</span>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+                </article>
+            </section>
+
+            <section class="panel inventory-panel" id="inventory">
+                <div class="panel-heading inventory-heading">
+                    <div>
+                        <p class="eyebrow">DATA BARANG</p>
+                        <h2>Daftar inventaris</h2>
+                    </div>
+                    <span class="muted-caption"><?= number_format($filteredItems) ?> hasil</span>
                 </div>
 
-                <form class="filter-bar" method="GET" action="<?= e(url()) ?>">
-                    <label class="search-field">
-                        <span class="visually-hidden">Cari barang</span>
-                        <input
-                            type="search"
-                            name="q"
-                            value="<?= e($search) ?>"
-                            placeholder="Cari nama atau kode barang..."
-                        >
+                <form class="filter-bar" method="GET" action="<?= e(url()) ?>#inventory">
+                    <label class="search-control">
+                        <span class="visually-hidden">Cari nama atau kode barang</span>
+                        <input type="search" name="q" value="<?= e($search) ?>" placeholder="Cari nama atau kode barang">
                     </label>
-
                     <label>
-                        <span class="visually-hidden">Kategori</span>
+                        <span class="visually-hidden">Filter kategori</span>
                         <select name="category">
                             <option value="">Semua kategori</option>
                             <?php foreach ($categories as $categoryOption): ?>
@@ -158,35 +380,32 @@ $stockPercent = $selectedMinimum > 0
                             <?php endforeach; ?>
                         </select>
                     </label>
-
                     <label>
-                        <span class="visually-hidden">Kondisi</span>
+                        <span class="visually-hidden">Filter kondisi</span>
                         <select name="condition">
                             <option value="">Semua kondisi</option>
                             <?php foreach ($conditionLabels as $key => $label): ?>
-                                <option
-                                    value="<?= e($key) ?>"
-                                    <?= $condition === $key ? 'selected' : '' ?>
-                                >
+                                <option value="<?= e($key) ?>" <?= $condition === $key ? 'selected' : '' ?>>
                                     <?= e($label) ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
                     </label>
-
-                    <button class="filter-submit" type="submit">Terapkan</button>
-                    <a class="reset-link" href="<?= e(url()) ?>">Reset</a>
+                    <button class="button button-primary" type="submit">Terapkan</button>
+                    <?php if ($queryParameters !== []): ?>
+                        <a class="reset-link" href="<?= e(url()) ?>#inventory">Reset</a>
+                    <?php endif; ?>
                 </form>
 
-                <div class="table-wrap">
-                    <table>
+                <div class="table-scroll">
+                    <table class="inventory-table">
                         <thead>
                             <tr>
                                 <th class="number-column">No.</th>
-                                <th>Barang</th>
+                                <th>Nama barang</th>
                                 <th>Kategori</th>
                                 <th>Lokasi</th>
-                                <th>Jumlah</th>
+                                <th>Stok</th>
                                 <th>Kondisi</th>
                                 <th></th>
                             </tr>
@@ -195,17 +414,10 @@ $stockPercent = $selectedMinimum > 0
                         <?php if ($items === []): ?>
                             <tr>
                                 <td colspan="7">
-                                    <div class="empty-state">
-                                        <strong>
-                                            <?= $filteredItems === 0 && $search === '' && $categoryId === null && $condition === ''
-                                                ? 'Belum ada barang terdaftar'
-                                                : 'Barang tidak ditemukan' ?>
-                                        </strong>
-                                        <span>
-                                            <?= $filteredItems === 0 && $search === '' && $categoryId === null && $condition === ''
-                                                ? 'Data barang akan ditampilkan setelah tersedia di database.'
-                                                : 'Coba ubah kata pencarian atau filter.' ?>
-                                        </span>
+                                    <div class="empty-note table-empty">
+                                        <?= $filteredItems === 0 && $search === '' && $categoryId === null && $condition === ''
+                                            ? 'Belum ada barang terdaftar.'
+                                            : 'Barang tidak ditemukan. Ubah pencarian atau filter.' ?>
                                     </div>
                                 </td>
                             </tr>
@@ -216,33 +428,34 @@ $stockPercent = $selectedMinimum > 0
                                 $isSelected = $selectedItem !== null
                                     && (int) $selectedItem['id'] === (int) $item['id'];
                                 $itemUrl = url() . '?' . http_build_query(
-                                    array_merge($queryParameters, ['item' => (int) $item['id'], 'page' => $page])
-                                );
+                                    array_merge($queryParameters, [
+                                        'item' => (int) $item['id'],
+                                        'page' => $page,
+                                    ])
+                                ) . '#inventory';
                                 ?>
                                 <tr class="<?= $isSelected ? 'selected-row' : '' ?>">
                                     <td class="number-column"><?= $offset + $index + 1 ?></td>
                                     <td>
                                         <a class="item-link" href="<?= e($itemUrl) ?>">
                                             <strong><?= e($item['name']) ?></strong>
-                                            <span><?= e($item['item_code']) ?></span>
+                                            <small><?= e($item['item_code']) ?></small>
                                         </a>
                                     </td>
                                     <td><?= e($item['category_name'] ?? 'Tanpa kategori') ?></td>
                                     <td><?= e($item['location'] ?: '—') ?></td>
                                     <td>
-                                        <strong class="<?= $isLow ? 'stock-low' : 'stock-normal' ?>">
+                                        <strong class="<?= $isLow ? 'stock-low' : '' ?>">
                                             <?= number_format((int) $item['quantity']) ?>
                                         </strong>
-                                        <span class="stock-min">Min. <?= number_format((int) $item['minimum_stock']) ?></span>
+                                        <small class="table-subtext">Minimum <?= number_format((int) $item['minimum_stock']) ?></small>
                                     </td>
                                     <td>
-                                        <span class="condition condition-<?= e($item['condition_status']) ?>">
+                                        <span class="status status-<?= e($item['condition_status']) ?>">
                                             <?= e($conditionLabels[$item['condition_status']] ?? $item['condition_status']) ?>
                                         </span>
                                     </td>
-                                    <td>
-                                        <a class="inspect-link" href="<?= e($itemUrl) ?>" aria-label="Lihat detail <?= e($item['name']) ?>">Detail</a>
-                                    </td>
+                                    <td><a class="row-link" href="<?= e($itemUrl) ?>">Detail</a></td>
                                 </tr>
                             <?php endforeach; ?>
                         <?php endif; ?>
@@ -251,143 +464,61 @@ $stockPercent = $selectedMinimum > 0
                 </div>
 
                 <div class="table-footer">
-                    <span>
-                        Menampilkan <?= count($items) ?> dari <?= number_format($filteredItems) ?> data
-                    </span>
-
-                    <div class="pagination">
+                    <span>Menampilkan <?= count($items) ?> dari <?= number_format($filteredItems) ?> data</span>
+                    <nav class="pagination" aria-label="Pagination">
                         <?php if ($page > 1): ?>
-                            <a href="<?= e(url() . '?' . http_build_query(array_merge($queryParameters, ['page' => $page - 1, 'item' => $selectedItem['id'] ?? null]))) ?>">Sebelumnya</a>
+                            <a href="<?= e(url() . '?' . http_build_query(array_merge($queryParameters, ['page' => $page - 1])) . '#inventory') ?>">Sebelumnya</a>
                         <?php else: ?>
                             <span class="page-disabled">Sebelumnya</span>
                         <?php endif; ?>
-
                         <strong><?= $page ?> / <?= $totalPages ?></strong>
-
                         <?php if ($page < $totalPages): ?>
-                            <a href="<?= e(url() . '?' . http_build_query(array_merge($queryParameters, ['page' => $page + 1, 'item' => $selectedItem['id'] ?? null]))) ?>">Berikutnya</a>
+                            <a href="<?= e(url() . '?' . http_build_query(array_merge($queryParameters, ['page' => $page + 1])) . '#inventory') ?>">Berikutnya</a>
                         <?php else: ?>
                             <span class="page-disabled">Berikutnya</span>
                         <?php endif; ?>
-                    </div>
+                    </nav>
                 </div>
             </section>
 
-            <aside class="inspector-panel">
-                <div class="inspector-heading">
-                    <div>
-                        <div class="eyebrow">DETAIL DATA</div>
-                        <h2>Informasi barang</h2>
+            <?php if ($selectedItem !== null): ?>
+                <section class="panel selected-item-panel" aria-label="Detail barang terpilih">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">DETAIL BARANG</p>
+                            <h2><?= e($selectedItem['name']) ?></h2>
+                        </div>
+                        <a class="quiet-link" href="<?= e(url() . '?' . http_build_query($queryParameters)) ?>#inventory">Tutup detail</a>
                     </div>
-                    <?php if ($selectedItem !== null): ?>
-                        <span class="record-count">#<?= (int) $selectedItem['id'] ?></span>
+                    <div class="selected-item-grid">
+                        <span>Kode<strong><?= e($selectedItem['item_code']) ?></strong></span>
+                        <span>Kategori<strong><?= e($selectedItem['category_name'] ?? 'Tanpa kategori') ?></strong></span>
+                        <span>Lokasi<strong><?= e($selectedItem['location'] ?: '—') ?></strong></span>
+                        <span>Stok<strong><?= number_format($selectedQuantity) ?> / minimum <?= number_format($selectedMinimum) ?></strong></span>
+                        <span>Kondisi<strong><?= e($conditionLabels[$selectedItem['condition_status']] ?? $selectedItem['condition_status']) ?></strong></span>
+                    </div>
+                    <?php if (!empty($selectedItem['description'])): ?>
+                        <p class="item-description"><?= nl2br(e($selectedItem['description'])) ?></p>
                     <?php endif; ?>
-                </div>
-
-                <?php if ($selectedItem === null): ?>
-                    <div class="inspector-empty">
-                        <strong>Belum ada barang dipilih</strong>
-                        <span>Pilih salah satu baris pada daftar untuk melihat detailnya.</span>
-                    </div>
-                <?php else: ?>
-                    <div class="inspector-content">
-                        <span class="inspector-code"><?= e($selectedItem['item_code']) ?></span>
-                        <h3><?= e($selectedItem['name']) ?></h3>
-
-                        <span class="condition condition-<?= e($selectedItem['condition_status']) ?>">
-                            <?= e($conditionLabels[$selectedItem['condition_status']] ?? $selectedItem['condition_status']) ?>
-                        </span>
-
-                        <div class="detail-list">
-                            <div>
-                                <span>Kategori</span>
-                                <strong><?= e($selectedItem['category_name'] ?? 'Tanpa kategori') ?></strong>
-                            </div>
-                            <div>
-                                <span>Lokasi</span>
-                                <strong><?= e($selectedItem['location'] ?: '—') ?></strong>
-                            </div>
-                            <div>
-                                <span>Jumlah stok</span>
-                                <strong><?= number_format($selectedQuantity) ?></strong>
-                            </div>
-                            <div>
-                                <span>Stok minimum</span>
-                                <strong><?= number_format($selectedMinimum) ?></strong>
-                            </div>
-                        </div>
-
-                        <div class="stock-inspector">
-                            <div class="stock-inspector-heading">
-                                <span>Perbandingan stok</span>
-                                <strong><?= $stockPercent ?>%</strong>
-                            </div>
-                            <progress
-                                class="stock-progress <?= $selectedLow ? 'progress-warning' : '' ?>"
-                                value="<?= $stockPercent ?>"
-                                max="100"
-                            ><?= $stockPercent ?>%</progress>
-                            <p>
-                                <?= $selectedLow
-                                    ? 'Stok berada pada atau di bawah batas minimum.'
-                                    : 'Stok berada di atas batas minimum.' ?>
-                            </p>
-                        </div>
-
-                        <?php if (!empty($selectedItem['description'])): ?>
-                            <div class="description-block">
-                                <span>Deskripsi</span>
-                                <p><?= nl2br(e($selectedItem['description'])) ?></p>
-                            </div>
-                        <?php endif; ?>
-
-                        <div class="record-dates">
-                            <span>Dibuat: <?= e(date('d/m/Y', strtotime($selectedItem['created_at']))) ?></span>
-                            <span>Diperbarui: <?= e(date('d/m/Y', strtotime($selectedItem['updated_at']))) ?></span>
-                        </div>
-                    </div>
-                <?php endif; ?>
-            </aside>
-        </section>
-
-        <section class="activity-panel">
-            <div class="activity-heading">
-                <div>
-                    <div class="eyebrow">RIWAYAT PERGERAKAN</div>
-                    <h2>Transaksi terbaru</h2>
-                </div>
-                <span class="record-count">5 terakhir</span>
-            </div>
-
-            <?php if ($transactions === []): ?>
-                <p class="activity-empty">Belum ada transaksi yang tercatat.</p>
-            <?php else: ?>
-                <div class="activity-list">
-                    <?php foreach ($transactions as $transaction): ?>
-                        <div class="activity-row">
-                            <div class="activity-description">
-                                <strong><?= e($transaction['item_name'] ?? 'Barang tidak tersedia') ?></strong>
-                                <span>
-                                    <?= e($transactionLabels[$transaction['transaction_type']] ?? $transaction['transaction_type']) ?>
-                                    · <?= e($transaction['item_code'] ?? '—') ?>
-                                </span>
-                            </div>
-                            <div class="activity-meta">
-                                <strong><?= number_format((int) $transaction['quantity']) ?> unit</strong>
-                                <span><?= e($transaction['user_name'] ?? 'Pengguna tidak tersedia') ?></span>
-                            </div>
-                            <time><?= e(date('d/m/Y H:i', strtotime($transaction['created_at']))) ?></time>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
+                    <progress
+                        class="stock-meter <?= $selectedLow ? 'meter-low' : '' ?>"
+                        value="<?= $stockPercent ?>"
+                        max="100"
+                        aria-label="Perbandingan stok terhadap batas minimum"
+                    ><?= $stockPercent ?>%</progress>
+                    <p class="meter-caption">
+                        <?= $selectedLow
+                            ? 'Stok berada pada atau di bawah batas minimum.'
+                            : 'Stok berada di atas batas minimum.' ?>
+                    </p>
+                </section>
             <?php endif; ?>
-        </section>
 
-        <footer class="app-footer">
-            <span>LabStock · Inventaris Laboratorium</span>
-            <span>AVILLA.DEV · <?= date('Y') ?></span>
-        </footer>
-
+            <footer class="app-footer">
+                <span>LabStock · Sistem Inventaris Laboratorium</span>
+                <span><?= date('Y') ?></span>
+            </footer>
+        </div>
     </main>
 </div>
 </body>

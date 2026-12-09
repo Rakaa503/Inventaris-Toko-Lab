@@ -218,6 +218,7 @@ final class DashboardController extends Controller
                 'page' => $page,
                 'totalPages' => $totalPages,
                 'itemsPerPage' => self::ITEMS_PER_PAGE,
+                'offset' => $offset,
             ]);
         } catch (Throwable $exception) {
             error_log('[DashboardController] ' . $exception->getMessage());

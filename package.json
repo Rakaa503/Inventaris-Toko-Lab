@@ -1,0 +1,34 @@
+{
+  "name": "sistem-inventaris-lab",
+  "version": "1.0.0",
+  "description": "Sistem inventaris untuk pengelolaan barang toko atau laboratorium. Proyek kelompok 3 dengan fokus CRUD, transaksi stok, dan security by design.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "tailwindcss -c ./tailwind.config.cjs -i ./resources/css/tailwind.css -o ./public/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -c ./tailwind.config.cjs -i ./resources/css/tailwind.css -o ./public/css/tailwind.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rakaa503/Inventaris-Toko-Lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Rakaa503/Inventaris-Toko-Lab/issues"
+  },
+  "homepage": "https://github.com/Rakaa503/Inventaris-Toko-Lab#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "alpinejs": "^3.14.9",
+    "chart.js": "^4.5.1",
+    "lucide": "^1.88.0"
+  }
+}

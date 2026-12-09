@@ -25,9 +25,7 @@ final class TransactionRepository
             throw new InvalidArgumentException('ID barang tidak valid.');
         }
 
-        $allowedTypes = ['stock_in', 'stock_out', 'adjustment'];
-
-        if (!in_array($type, $allowedTypes, true)) {
+        if (!in_array($type, ['stock_in', 'stock_out', 'adjustment'], true)) {
             throw new InvalidArgumentException('Tipe transaksi tidak valid.');
         }
 
@@ -36,9 +34,7 @@ final class TransactionRepository
         }
 
         if ($notes !== null && strlen($notes) > 500) {
-            throw new InvalidArgumentException(
-                'Catatan maksimal 500 karakter.'
-            );
+            throw new InvalidArgumentException('Catatan maksimal 500 karakter.');
         }
 
         $itemQuery = $this->pdo->prepare(
@@ -49,7 +45,6 @@ final class TransactionRepository
         );
 
         $itemQuery->execute(['id' => $itemId]);
-
         $item = $itemQuery->fetch();
 
         if ($item === false) {
@@ -71,9 +66,7 @@ final class TransactionRepository
         }
 
         if ($newStock > 4294967295) {
-            throw new OverflowException(
-                'Jumlah stok melebihi batas database.'
-            );
+            throw new OverflowException('Jumlah stok melebihi batas database.');
         }
 
         $update = $this->pdo->prepare(
@@ -117,20 +110,48 @@ final class TransactionRepository
     public function findByItemId(int $itemId): array
     {
         $statement = $this->pdo->prepare(
-            'SELECT
-                id,
-                item_id,
-                user_id,
-                transaction_type,
-                quantity,
-                notes,
-                created_at
+            'SELECT id, item_id, user_id, transaction_type,
+                    quantity, notes, created_at
              FROM transactions
              WHERE item_id = :item_id
              ORDER BY created_at DESC, id DESC'
         );
 
         $statement->execute(['item_id' => $itemId]);
+
+        return $statement->fetchAll();
+    }
+
+    public function findAll(?int $userId = null): array
+    {
+        $sql = 'SELECT
+                    t.id,
+                    t.item_id,
+                    t.user_id,
+                    t.transaction_type,
+                    t.quantity,
+                    t.notes,
+                    t.created_at,
+                    i.item_code,
+                    i.name AS item_name,
+                    u.name AS user_name
+                FROM transactions t
+                INNER JOIN items i ON i.id = t.item_id
+                LEFT JOIN users u ON u.id = t.user_id';
+
+        if ($userId !== null) {
+            $sql .= ' WHERE t.user_id = :user_id';
+        }
+
+        $sql .= ' ORDER BY t.created_at DESC, t.id DESC LIMIT 200';
+
+        $statement = $this->pdo->prepare($sql);
+
+        if ($userId !== null) {
+            $statement->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        }
+
+        $statement->execute();
 
         return $statement->fetchAll();
     }

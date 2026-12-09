@@ -6,58 +6,95 @@ final class ItemValidator
 {
     public static function validate(array $input): array
     {
-        $code = trim((string) ($input['code'] ?? ''));
+        $itemCode = trim((string) ($input['item_code'] ?? ''));
         $name = trim((string) ($input['name'] ?? ''));
         $description = trim((string) ($input['description'] ?? ''));
-        $unit = trim((string) ($input['unit'] ?? 'pcs'));
-        $stock = filter_var($input['stock'] ?? 0, FILTER_VALIDATE_INT);
-        $minimumStock = filter_var(
-            $input['minimum_stock'] ?? 0,
-            FILTER_VALIDATE_INT
-        );
-        $price = filter_var($input['price'] ?? 0, FILTER_VALIDATE_FLOAT);
+        $location = trim((string) ($input['location'] ?? ''));
+
         $categoryId = filter_var(
             $input['category_id'] ?? null,
             FILTER_VALIDATE_INT
         );
 
-        if ($code === '' || strlen($code) > 50) {
-            throw new InvalidArgumentException('Kode barang wajib diisi (maksimal 50 karakter).');
+        $initialStock = filter_var(
+            $input['initial_stock'] ?? 0,
+            FILTER_VALIDATE_INT
+        );
+
+        $minimumStock = filter_var(
+            $input['minimum_stock'] ?? 0,
+            FILTER_VALIDATE_INT
+        );
+
+        $conditionStatus = (string) (
+            $input['condition_status'] ?? ''
+        );
+
+        if ($itemCode === '' || strlen($itemCode) > 50) {
+            throw new InvalidArgumentException(
+                'Kode barang wajib diisi (maksimal 50 karakter).'
+            );
         }
 
         if ($name === '' || strlen($name) > 150) {
-            throw new InvalidArgumentException('Nama barang wajib diisi (maksimal 150 karakter).');
-        }
-
-        if ($stock === false || $stock < 0) {
-            throw new InvalidArgumentException('Stok harus berupa bilangan bulat >= 0.');
-        }
-
-        if ($minimumStock === false || $minimumStock < 0) {
-            throw new InvalidArgumentException('Minimum stok harus berupa bilangan bulat >= 0.');
-        }
-
-        if ($price === false || $price < 0) {
-            throw new InvalidArgumentException('Harga harus berupa angka >= 0.');
-        }
-
-        if ($unit === '' || strlen($unit) > 30) {
-            throw new InvalidArgumentException('Satuan wajib diisi (maksimal 30 karakter).');
+            throw new InvalidArgumentException(
+                'Nama barang wajib diisi (maksimal 150 karakter).'
+            );
         }
 
         if ($categoryId === false || $categoryId < 1) {
-            throw new InvalidArgumentException('Kategori tidak valid.');
+            throw new InvalidArgumentException(
+                'Kategori tidak valid.'
+            );
+        }
+
+        if ($initialStock === false || $initialStock < 0) {
+            throw new InvalidArgumentException(
+                'Stok awal harus berupa bilangan bulat >= 0.'
+            );
+        }
+
+        if ($minimumStock === false || $minimumStock < 0) {
+            throw new InvalidArgumentException(
+                'Minimum stok harus berupa bilangan bulat >= 0.'
+            );
+        }
+
+        if (strlen($location) > 150) {
+            throw new InvalidArgumentException(
+                'Lokasi maksimal 150 karakter.'
+            );
+        }
+
+        if (strlen($description) > 5000) {
+            throw new InvalidArgumentException(
+                'Deskripsi maksimal 5000 karakter.'
+            );
+        }
+
+        if (!in_array(
+            $conditionStatus,
+            ['baik', 'rusak_ringan', 'rusak_berat'],
+            true
+        )) {
+            throw new InvalidArgumentException(
+                'Kondisi barang tidak valid.'
+            );
         }
 
         return [
-            'code' => $code,
+            'item_code' => $itemCode,
             'name' => $name,
-            'description' => $description,
-            'stock' => $stock,
-            'minimum_stock' => $minimumStock,
-            'unit' => $unit,
-            'price' => (float) $price,
+            'description' => $description === ''
+                ? null
+                : $description,
             'category_id' => $categoryId,
+            'initial_stock' => $initialStock,
+            'minimum_stock' => $minimumStock,
+            'location' => $location === ''
+                ? null
+                : $location,
+            'condition_status' => $conditionStatus,
         ];
     }
 }

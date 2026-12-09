@@ -16,3 +16,14 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Dependencies lokal
+/node_modules/
+
+# Backup lokal
+/backup-ui-*/
+*.bak
+*.bak-*
+
+# Data runtime
+/storage/rate-limits/*.json
