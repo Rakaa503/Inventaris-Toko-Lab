@@ -1,0 +1,31 @@
+:root {
+    color-scheme: light;
+    --app-bg: #f2f3f3;
+    --surface: #ffffff;
+    --surface-muted: #f7f8f8;
+    --sidebar-bg: #f8f9f8;
+    --text: #252b2e;
+    --text-muted: #687278;
+    --text-subtle: #858f94;
+    --border: #dce1e2;
+    --border-strong: #c9d0d1;
+    --accent: #315d5a;
+    --accent-hover: #264c49;
+    --accent-soft: #e8f0ef;
+    --success: #286b4b;
+    --success-bg: #edf5f0;
+    --warning: #8c5c15;
+    --warning-bg: #fbf3e5;
+    --danger: #a13e3e;
+    --danger-bg: #f8ebeb;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+button, input, select, textarea { font: inherit; }
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}

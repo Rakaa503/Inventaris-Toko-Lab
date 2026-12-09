@@ -118,7 +118,7 @@ final class UserRepository
             throw new InvalidArgumentException('Password minimal 8 karakter.');
         }
 
-        if (!in_array($role, ['admin', 'user'], true)) {
+        if (!Role::isValid($role)) {
             throw new InvalidArgumentException('Role pengguna tidak valid.');
         }
 
@@ -181,7 +181,7 @@ final class UserRepository
             throw new InvalidArgumentException('Format email tidak valid.');
         }
 
-        if (!in_array($role, ['admin', 'user'], true)) {
+        if (!Role::isValid($role)) {
             throw new InvalidArgumentException('Role pengguna tidak valid.');
         }
 

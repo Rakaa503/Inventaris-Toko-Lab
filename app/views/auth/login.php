@@ -9,7 +9,9 @@ declare(strict_types=1);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Login - Sistem Inventaris LAB</title>
+    <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/auth.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('css/tailwind.css')) ?>">
 </head>
 <body>
     <main class="login-panel">
