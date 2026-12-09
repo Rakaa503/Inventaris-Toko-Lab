@@ -45,7 +45,7 @@ $jsonRows = json_encode(
 
     <script defer src="<?= e(url('js/vendor/alpine.min.js')) ?>"></script>
     <script src="<?= e(url('js/vendor/lucide.min.js')) ?>"></script>
-</head>
+    <link rel="stylesheet" href="<?= e(url('css/apple-ui.css')) ?>">`r`n</head>
 
 <body class="transaction-page history-page">
 

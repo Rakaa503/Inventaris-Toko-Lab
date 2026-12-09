@@ -12,7 +12,7 @@ declare(strict_types=1);
     <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/auth.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/tailwind.css')) ?>">
-</head>
+    <link rel="stylesheet" href="<?= e(url('css/apple-ui.css')) ?>">`r`n</head>
 <body>
     <main class="login-panel">
         <p class="eyebrow">LAB INVENTORY SYSTEM</p>

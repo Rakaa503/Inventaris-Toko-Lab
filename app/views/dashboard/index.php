@@ -58,6 +58,7 @@ $stockPercent = $selectedMinimum > 0
     <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
     <script src="<?= e(url('js/theme.js')) ?>" defer></script>
     <link rel="stylesheet" href="<?= e(url('css/tailwind.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('css/apple-ui.css')) ?>">
 </head>
 <body>
 <div class="app-shell" id="top">

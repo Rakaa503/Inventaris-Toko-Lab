@@ -15,7 +15,7 @@ $oldNotes = (string) ($old['notes'] ?? '');
     <title>Catat Transaksi — LabStock</title>
     <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/transactions.css')) ?>">
-</head>
+    <link rel="stylesheet" href="<?= e(url('css/apple-ui.css')) ?>">`r`n</head>
 <body class="transaction-page">
 
 <main class="workspace">

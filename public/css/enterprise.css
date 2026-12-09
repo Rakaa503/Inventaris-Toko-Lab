@@ -828,3 +828,245 @@ td {
     .summary-card { padding: 12px; }
     .summary-card small { font-size: 10px; }
 }
+
+/* =====================================================
+   INVENTARIS LAB — UI/UX REFINEMENT
+   Desktop + Mobile
+   ===================================================== */
+
+:root {
+    --app-bg: #f5f6f4;
+    --surface: #ffffff;
+    --surface-muted: #f0f2ef;
+    --text: #202923;
+    --text-muted: #727c74;
+    --border: #e1e6e1;
+    --accent: #315d4b;
+    --accent-hover: #244b3b;
+    --radius: 10px;
+}
+
+body {
+    background: var(--app-bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.app-shell {
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 248px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.brand {
+    padding: 24px 20px;
+}
+
+.side-nav {
+    padding: 12px;
+}
+
+.nav-link {
+    border-radius: 7px;
+    transition: background .18s ease, color .18s ease;
+}
+
+.nav-link:hover {
+    background: var(--surface-muted);
+}
+
+.nav-link.active {
+    background: #eaf0eb;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.topbar {
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+    backdrop-filter: blur(10px);
+}
+
+.page-content {
+    padding: 30px;
+}
+
+.page-heading {
+    margin-bottom: 26px;
+}
+
+.page-heading h1 {
+    color: var(--text);
+    letter-spacing: -.6px;
+}
+
+.summary-card,
+.panel,
+.inventory-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: none;
+}
+
+.summary-card {
+    padding: 20px;
+}
+
+.panel {
+    padding: 22px;
+}
+
+.inventory-table {
+    border-collapse: collapse;
+}
+
+.inventory-table th {
+    background: #f7f8f6;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.inventory-table td,
+.inventory-table th {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.inventory-table tr:hover td {
+    background: #fafbf9;
+}
+
+button,
+.btn,
+input,
+select,
+textarea {
+    border-radius: 7px;
+}
+
+input,
+select,
+textarea {
+    border-color: var(--border);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    outline-color: var(--accent);
+}
+
+@media (max-width: 768px) {
+    .app-shell {
+        display: block;
+        padding-bottom: 76px;
+    }
+
+    .sidebar {
+        position: fixed;
+        z-index: 1000;
+        inset: auto 0 0 0;
+        width: 100%;
+        height: 68px;
+        padding: 0;
+        border-top: 1px solid var(--border);
+        border-right: 0;
+        background: #fff;
+    }
+
+    .brand,
+    .nav-caption,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .side-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 4px;
+        height: 100%;
+        padding: 6px 8px;
+        overflow-x: auto;
+    }
+
+    .nav-link {
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-width: 58px;
+        padding: 7px 5px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 900;
+        padding: 12px 16px;
+    }
+
+    .page-content {
+        padding: 20px 14px;
+    }
+
+    .page-heading {
+        margin-bottom: 20px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 14px;
+    }
+
+    .overview-grid,
+    .lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .inventory-panel {
+        overflow-x: auto;
+    }
+
+    .inventory-table {
+        min-width: 620px;
+    }
+
+    .filter-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-content {
+        padding-inline: 10px;
+    }
+}

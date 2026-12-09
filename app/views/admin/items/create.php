@@ -18,7 +18,7 @@ function itemFormValue(array $old, string $key, string $default = ''): string
     <link rel="stylesheet" href="<?= e(url('css/create.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/tailwind.css')) ?>">
-</head>
+    <link rel="stylesheet" href="<?= e(url('css/apple-ui.css')) ?>">`r`n</head>
 <body>
 
 <div class="app-shell">
