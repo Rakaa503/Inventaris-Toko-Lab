@@ -127,6 +127,23 @@ final class ItemRepository
 
     public function delete(int $id): bool
     {
+        if ($id < 1) {
+            throw new InvalidArgumentException('ID barang tidak valid.');
+        }
+
+        $transactionCheck = $this->pdo->prepare(
+            'SELECT COUNT(*)
+             FROM transactions
+             WHERE item_id = :id'
+        );
+        $transactionCheck->execute(['id' => $id]);
+
+        if ((int) $transactionCheck->fetchColumn() > 0) {
+            throw new DomainException(
+                'Barang memiliki riwayat transaksi dan tidak dapat dihapus.'
+            );
+        }
+
         $statement = $this->pdo->prepare(
             'DELETE FROM items WHERE id = :id'
         );

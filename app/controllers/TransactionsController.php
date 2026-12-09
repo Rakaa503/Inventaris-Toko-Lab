@@ -102,4 +102,17 @@ final class TransactionsController extends Controller
             'transactions' => $transactions,
         ]);
     }
+
+    public function export(User $user): void
+    {
+        $transactions = (new TransactionRepository(
+            Database::getConnection()
+        ))->findAll($user->role === 'admin' ? null : $user->id);
+
+        $this->render('transactions/export', [
+            'user' => $user,
+            'transactions' => $transactions,
+            'exportedAt' => date('d M Y, H:i'),
+        ]);
+    }
 }

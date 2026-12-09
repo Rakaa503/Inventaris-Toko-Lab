@@ -11,61 +11,79 @@ $oldNotes = (string) ($old['notes'] ?? '');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f5f7">
+    <meta name="theme-color" content="#f2f3f3">
     <title>Catat Transaksi — LabStock</title>
     <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('css/dashboard.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/transactions.css')) ?>">
-    <link rel="stylesheet" href="<?= e(url('css/apple-ui.css')) ?>">`r`n</head>
+    <script src="<?= e(url('js/theme.js')) ?>" defer></script>
+</head>
 <body class="transaction-page">
-
-<main class="workspace">
-
-    <header class="app-header">
-        <a class="brand" href="<?= e(url()) ?>">
-            <span class="brand-mark">L</span>
-            <span>LabStock</span>
+<div class="app-shell" id="top">
+    <aside class="sidebar">
+        <a class="brand" href="<?= e(url()) ?>" aria-label="LabStock, dashboard">
+            <span class="brand-mark">LS</span>
+            <span class="brand-copy">
+                <strong>LabStock</strong>
+                <small>Administrasi laboratorium</small>
+            </span>
         </a>
 
-        <div class="header-right">
-            <span class="header-context">Administrasi laboratorium</span>
-            <div class="user-profile">
-                <span class="user-avatar">
-                    <?= e(strtoupper(substr($user->name, 0, 1))) ?>
-                </span>
-                <span class="user-details">
-                    <strong><?= e($user->name) ?></strong>
-                    <small><?= e(ucfirst($user->role)) ?></small>
-                </span>
-            </div>
-        </div>
-    </header>
-
-    <div class="page-navigation">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-            <a href="<?= e(url()) ?>">Ikhtisar</a>
-            <span class="breadcrumb-separator">/</span>
-            <a href="<?= e(url('transactions')) ?>">Transaksi</a>
-            <span class="breadcrumb-separator">/</span>
-            <span class="breadcrumb-current">Catat transaksi</span>
+        <nav class="side-nav" aria-label="Navigasi utama">
+            <span class="nav-caption">Workspace</span>
+            <a class="nav-link" href="<?= e(url()) ?>">Ikhtisar</a>
+            <a class="nav-link" href="<?= e(url()) ?>#inventory">Inventaris</a>
+            <a class="nav-link" href="<?= e(url()) ?>#categories">Kategori</a>
+            <a class="nav-link active" href="<?= e(url('transactions')) ?>">Transaksi</a>
+            <?php if ($user->role === 'admin'): ?>
+                <span class="nav-caption nav-caption-spaced">Administrasi</span>
+                <a class="nav-link" href="<?= e(url('admin/users')) ?>">Manajemen user</a>
+                <a class="nav-link" href="<?= e(url('admin/items/create')) ?>">Tambah barang</a>
+            <?php endif; ?>
         </nav>
 
-        <a class="history-link" href="<?= e(url('transactions')) ?>">
-            Riwayat transaksi
-            <span aria-hidden="true">↗</span>
-        </a>
-    </div>
+        <div class="sidebar-footer">
+            <span class="user-initial"><?= e(strtoupper(substr($user->name, 0, 1))) ?></span>
+            <span class="user-copy">
+                <strong><?= e($user->name) ?></strong>
+                <small><?= e(ucfirst($user->role)) ?></small>
+            </span>
+            <form action="<?= e(url('logout')) ?>" method="POST">
+                <?= Csrf::field() ?>
+                <button class="logout-button" type="submit" title="Keluar" aria-label="Keluar">Keluar</button>
+            </form>
+        </div>
+    </aside>
 
-    <section class="page-intro">
-        <div>
-            <span class="section-kicker">INVENTORY MANAGEMENT</span>
-            <h1>Catat transaksi<span>.</span></h1>
-            <p>Kelola pergerakan stok inventaris laboratorium.</p>
-        </div>
-        <div class="intro-indicator">
-            <span class="status-dot"></span>
-            Sistem inventaris
-        </div>
-    </section>
+    <main class="main-content">
+        <header class="topbar">
+            <nav class="top-nav" aria-label="Navigasi halaman">
+                <a class="top-nav-link" href="<?= e(url()) ?>">Ikhtisar</a>
+                <a class="top-nav-link" href="<?= e(url()) ?>#inventory">Inventaris</a>
+                <a class="top-nav-link active" href="<?= e(url('transactions')) ?>">Transaksi</a>
+                <?php if ($user->role === 'admin'): ?>
+                    <a class="top-nav-link" href="<?= e(url('admin/users')) ?>">Manajemen user</a>
+                <?php endif; ?>
+            </nav>
+            <div class="topbar-actions">
+                <span class="today-label"><?= e(date('d M Y')) ?></span>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan dark mode" aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                    <span class="theme-toggle-label">Tampilan</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="page-content transaction-page-content">
+            <section class="page-heading transaction-heading">
+                <div>
+                    <p class="eyebrow">ACTIVITY / LABSTOCK</p>
+                    <h1>Catat transaksi</h1>
+                    <p class="page-description">Kelola pergerakan stok inventaris laboratorium.</p>
+                </div>
+                <a class="button" href="<?= e(url('transactions')) ?>">Riwayat transaksi</a>
+            </section>
 
     <?php if ($errors !== []): ?>
         <div class="transaction-alert" role="alert">
@@ -214,12 +232,13 @@ $oldNotes = (string) ($old['notes'] ?? '');
 
     </div>
 
-    <footer class="app-footer">
-        <span>LabStock</span>
-        <span>Inventory Management System</span>
-    </footer>
-
-</main>
+            <footer class="app-footer">
+                <span>LabStock</span>
+                <span>Inventory Management System</span>
+            </footer>
+        </div>
+    </main>
+</div>
 
 <script>
 (() => {

@@ -6,19 +6,24 @@ function itemFormValue(array $old, string $key, string $default = ''): string
 {
     return e((string) ($old[$key] ?? $default));
 }
+
+$isEditing = is_array($item ?? null);
+$currentItem = $item ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tambah Barang - LabStock Admin</title>
+    <title><?= $isEditing ? 'Edit Barang' : 'Tambah Barang' ?> - LabStock</title>
     <meta name="theme-color" content="#f2f3f3">
     <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('css/dashboard.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/create.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/tailwind.css')) ?>">
-    <link rel="stylesheet" href="<?= e(url('css/apple-ui.css')) ?>">`r`n</head>
+    <script src="<?= e(url('js/theme.js')) ?>" defer></script>
+</head>
 <body>
 
 <div class="app-shell">
@@ -29,10 +34,17 @@ function itemFormValue(array $old, string $key, string $default = ''): string
         </a>
         <nav class="side-nav" aria-label="Navigasi">
             <span class="nav-caption">Ruang kerja</span>
-            <a class="nav-link" href="<?= e(url()) ?>">Dashboard</a>
+            <a class="nav-link" href="<?= e(url()) ?>">Ikhtisar</a>
             <a class="nav-link" href="<?= e(url()) ?>#inventory">Inventaris</a>
+            <a class="nav-link" href="<?= e(url()) ?>#categories">Kategori</a>
+            <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
+                <a class="nav-link" href="<?= e(url('transactions')) ?>">Transaksi</a>
+            <?php endif; ?>
             <span class="nav-caption nav-caption-spaced">Administrasi</span>
-            <a class="nav-link active" href="<?= e(url('admin/items/create')) ?>">Tambah barang</a>
+            <?php if ($user->role === 'admin'): ?>
+                <a class="nav-link" href="<?= e(url('admin/users')) ?>">Manajemen user</a>
+                <a class="nav-link active" href="<?= e(url('admin/items/create')) ?>"><?= $isEditing ? 'Edit barang' : 'Tambah barang' ?></a>
+            <?php endif; ?>
         </nav>
         <div class="sidebar-footer">
             <span class="user-initial"><?= e(strtoupper(substr($user->name, 0, 1))) ?></span>
@@ -49,22 +61,37 @@ function itemFormValue(array $old, string $key, string $default = ''): string
 
     <main class="main-content">
         <header class="topbar">
-            <div class="breadcrumb"><span>LabStock</span><span aria-hidden="true">/</span><strong>Tambah barang</strong></div>
-            <span class="topbar-user"><?= e($user->name) ?></span>
+            <nav class="top-nav" aria-label="Navigasi halaman">
+                <a class="top-nav-link" href="<?= e(url()) ?>">Ikhtisar</a>
+                <a class="top-nav-link" href="<?= e(url()) ?>#inventory">Inventaris</a>
+                <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
+                    <a class="top-nav-link" href="<?= e(url('transactions')) ?>">Transaksi</a>
+                <?php endif; ?>
+                <?php if ($user->role === 'admin'): ?>
+                    <a class="top-nav-link" href="<?= e(url('admin/users')) ?>">Manajemen user</a>
+                <?php endif; ?>
+            </nav>
+            <div class="topbar-actions">
+                <span class="today-label"><?= e(date('d M Y')) ?></span>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan dark mode" aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                    <span class="theme-toggle-label">Tampilan</span>
+                </button>
+            </div>
         </header>
 
         <div class="page-content">
             <section class="page-heading">
                 <div>
                     <p class="eyebrow">ADMINISTRASI INVENTARIS</p>
-                    <h1>Tambah barang</h1>
-                    <p class="page-description">Catat identitas dan stok awal barang baru.</p>
+                    <h1><?= $isEditing ? 'Edit barang' : 'Tambah barang' ?></h1>
+                    <p class="page-description"><?= $isEditing ? 'Perbarui informasi barang. Perubahan stok dilakukan melalui transaksi.' : 'Catat identitas dan stok awal barang baru.' ?></p>
                 </div>
             </section>
 
             <section class="form-panel">
                 <div class="form-heading">
-                    <h2>Informasi barang</h2>
+                    <h2><?= $isEditing ? 'Perbarui informasi barang' : 'Informasi barang' ?></h2>
                     <p>Kolom bertanda <span class="required">*</span> wajib diisi.</p>
                 </div>
 
@@ -79,18 +106,21 @@ function itemFormValue(array $old, string $key, string $default = ''): string
                     </div>
                 <?php endif; ?>
 
-                <form method="POST" action="<?= e(url('admin/items/create')) ?>">
+                <form method="POST" action="<?= e(url($isEditing ? 'admin/items/update' : 'admin/items/create')) ?>">
                     <?= Csrf::field() ?>
+                    <?php if ($isEditing): ?>
+                        <input type="hidden" name="id" value="<?= (int) $currentItem['id'] ?>">
+                    <?php endif; ?>
 
                     <div class="grid">
                         <div class="field">
                             <label for="item_code">Kode barang <span class="required">*</span></label>
-                            <input id="item_code" name="item_code" maxlength="50" required value="<?= itemFormValue($old, 'item_code') ?>">
+                            <input id="item_code" name="item_code" maxlength="50" required value="<?= itemFormValue($old, 'item_code', $currentItem['item_code'] ?? '') ?>">
                         </div>
 
                         <div class="field">
                             <label for="name">Nama barang <span class="required">*</span></label>
-                            <input id="name" name="name" maxlength="150" required value="<?= itemFormValue($old, 'name') ?>">
+                            <input id="name" name="name" maxlength="150" required value="<?= itemFormValue($old, 'name', $currentItem['name'] ?? '') ?>">
                         </div>
 
                         <div class="field">
@@ -100,7 +130,7 @@ function itemFormValue(array $old, string $key, string $default = ''): string
                                 <?php foreach ($categories as $category): ?>
                                     <option
                                         value="<?= e($category->id) ?>"
-                                        <?= (string) ($old['category_id'] ?? '') === (string) $category->id ? 'selected' : '' ?>
+                                        <?= (string) ($old['category_id'] ?? $currentItem['category_id'] ?? '') === (string) $category->id ? 'selected' : '' ?>
                                     >
                                         <?= e($category->name) ?>
                                     </option>
@@ -114,24 +144,31 @@ function itemFormValue(array $old, string $key, string $default = ''): string
                                 id="location"
                                 name="location"
                                 maxlength="150"
-                                value="<?= itemFormValue($old, 'location') ?>"
+                                value="<?= itemFormValue($old, 'location', $currentItem['location'] ?? '') ?>"
                                 placeholder="Contoh: Lab Komputer A"
                             >
                         </div>
 
+                        <?php if ($isEditing): ?>
+                            <div class="field">
+                                <label for="current_stock">Stok saat ini</label>
+                                <input id="current_stock" type="number" value="<?= (int) $currentItem['quantity'] ?>" readonly>
+                            </div>
+                        <?php else: ?>
                         <div class="field">
                             <label for="initial_stock">Stok awal <span class="required">*</span></label>
                             <input type="number" id="initial_stock" name="initial_stock" min="0" required value="<?= itemFormValue($old, 'initial_stock', '0') ?>">
                         </div>
+                        <?php endif; ?>
 
                         <div class="field">
                             <label for="minimum_stock">Minimum stok <span class="required">*</span></label>
-                            <input type="number" id="minimum_stock" name="minimum_stock" min="0" required value="<?= itemFormValue($old, 'minimum_stock', '0') ?>">
+                            <input type="number" id="minimum_stock" name="minimum_stock" min="0" required value="<?= itemFormValue($old, 'minimum_stock', $currentItem['minimum_stock'] ?? '0') ?>">
                         </div>
 
                         <div class="field">
                             <label for="condition_status">Kondisi <span class="required">*</span></label>
-                            <?php $condition = (string) ($old['condition_status'] ?? 'baik'); ?>
+                            <?php $condition = (string) ($old['condition_status'] ?? $currentItem['condition_status'] ?? 'baik'); ?>
                             <select id="condition_status" name="condition_status" required>
                                 <option value="baik" <?= $condition === 'baik' ? 'selected' : '' ?>>Baik</option>
                                 <option value="rusak_ringan" <?= $condition === 'rusak_ringan' ? 'selected' : '' ?>>Rusak ringan</option>
@@ -141,15 +178,22 @@ function itemFormValue(array $old, string $key, string $default = ''): string
 
                         <div class="field full">
                             <label for="description">Deskripsi</label>
-                            <textarea id="description" name="description" maxlength="5000" placeholder="Informasi tambahan mengenai barang..."><?= itemFormValue($old, 'description') ?></textarea>
+                            <textarea id="description" name="description" maxlength="5000" placeholder="Informasi tambahan mengenai barang..."><?= itemFormValue($old, 'description', $currentItem['description'] ?? '') ?></textarea>
                         </div>
                     </div>
 
                     <div class="actions">
-                        <button type="submit" class="button button-primary">Simpan barang</button>
-                        <a href="<?= e(url()) ?>" class="button button-secondary">Batal</a>
+                        <button type="submit" class="button button-primary"><?= $isEditing ? 'Simpan perubahan' : 'Simpan barang' ?></button>
+                        <a href="<?= e($isEditing ? url() . '?item=' . (int) $currentItem['id'] . '#inventory' : url() . '#inventory') ?>" class="button button-secondary">Batal</a>
                     </div>
                 </form>
+                <?php if ($isEditing): ?>
+                    <form method="POST" action="<?= e(url('admin/items/delete')) ?>" class="item-delete-form" onsubmit="return confirm('Yakin ingin menghapus barang ini? Barang dengan riwayat transaksi tidak dapat dihapus.');">
+                        <?= Csrf::field() ?>
+                        <input type="hidden" name="id" value="<?= (int) $currentItem['id'] ?>">
+                        <button type="submit" class="item-delete-button">Hapus barang</button>
+                    </form>
+                <?php endif; ?>
             </section>
             <footer class="app-footer">
                 <span>LabStock · Sistem Inventaris Laboratorium</span>

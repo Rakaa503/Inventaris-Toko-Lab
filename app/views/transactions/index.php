@@ -36,70 +36,96 @@ $jsonRows = json_encode(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f5f7">
-
+    <meta name="theme-color" content="#f2f3f3">
     <title>Riwayat Transaksi — LabStock</title>
-
     <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('css/dashboard.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/transactions.css')) ?>">
-
+    <script src="<?= e(url('js/theme.js')) ?>" defer></script>
     <script defer src="<?= e(url('js/vendor/alpine.min.js')) ?>"></script>
     <script src="<?= e(url('js/vendor/lucide.min.js')) ?>"></script>
-    <link rel="stylesheet" href="<?= e(url('css/apple-ui.css')) ?>">`r`n</head>
-
+</head>
 <body class="transaction-page history-page">
-
-<main class="workspace">
-
-    <header class="app-header">
-        <a class="brand" href="<?= e(url()) ?>">
-            <span class="brand-mark">L</span>
-            <span>LabStock</span>
+<div class="app-shell" id="top">
+    <aside class="sidebar">
+        <a class="brand" href="<?= e(url()) ?>" aria-label="LabStock, dashboard">
+            <span class="brand-mark">LS</span>
+            <span class="brand-copy">
+                <strong>LabStock</strong>
+                <small>Administrasi laboratorium</small>
+            </span>
         </a>
 
-        <div class="header-right">
-            <span class="header-context">Administrasi laboratorium</span>
+        <nav class="side-nav" aria-label="Navigasi utama">
+            <span class="nav-caption">Workspace</span>
+            <a class="nav-link" href="<?= e(url()) ?>">Ikhtisar</a>
+            <a class="nav-link" href="<?= e(url()) ?>#inventory">Inventaris</a>
+            <a class="nav-link" href="<?= e(url()) ?>#categories">Kategori</a>
+            <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
+                <a class="nav-link active" href="<?= e(url('transactions')) ?>">Transaksi</a>
+            <?php endif; ?>
+            <?php if ($user->role === 'admin'): ?>
+                <span class="nav-caption nav-caption-spaced">Administrasi</span>
+                <a class="nav-link" href="<?= e(url('admin/users')) ?>">Manajemen user</a>
+                <a class="nav-link" href="<?= e(url('admin/items/create')) ?>">Tambah barang</a>
+            <?php endif; ?>
+        </nav>
 
-            <div class="user-profile">
-                <span class="user-avatar">
-                    <?= e(strtoupper(substr($user->name, 0, 1))) ?>
-                </span>
+        <div class="sidebar-footer">
+            <span class="user-initial"><?= e(strtoupper(substr($user->name, 0, 1))) ?></span>
+            <span class="user-copy">
+                <strong><?= e($user->name) ?></strong>
+                <small><?= e(ucfirst($user->role)) ?></small>
+            </span>
+            <form action="<?= e(url('logout')) ?>" method="POST">
+                <?= Csrf::field() ?>
+                <button class="logout-button" type="submit" title="Keluar" aria-label="Keluar">Keluar</button>
+            </form>
+        </div>
+    </aside>
 
-                <span class="user-details">
-                    <strong><?= e($user->name) ?></strong>
-                    <small><?= e(ucfirst($user->role)) ?></small>
-                </span>
+    <main class="main-content">
+        <header class="topbar">
+            <nav class="top-nav" aria-label="Navigasi halaman">
+                <a class="top-nav-link" href="<?= e(url()) ?>">Ikhtisar</a>
+                <a class="top-nav-link" href="<?= e(url()) ?>#inventory">Inventaris</a>
+                <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
+                    <a class="top-nav-link active" href="<?= e(url('transactions')) ?>">Transaksi</a>
+                <?php endif; ?>
+                <?php if ($user->role === 'admin'): ?>
+                    <a class="top-nav-link" href="<?= e(url('admin/users')) ?>">Manajemen user</a>
+                <?php endif; ?>
+            </nav>
+            <div class="topbar-actions">
+                <span class="today-label"><?= e(date('d M Y')) ?></span>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan dark mode" aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                    <span class="theme-toggle-label">Tampilan</span>
+                </button>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <nav class="breadcrumbs history-breadcrumb">
-        <a href="<?= e(url()) ?>">Ikhtisar</a>
-        <span>/</span>
-        <span class="breadcrumb-current">Riwayat transaksi</span>
-    </nav>
-
-    <section class="page-intro history-intro">
-        <div>
-            <span class="section-kicker">INVENTORY ACTIVITY</span>
-
-            <h1>Riwayat transaksi<span>.</span></h1>
-
-            <p>
-                <?= $isAdmin
-                    ? 'Pantau seluruh aktivitas perubahan stok laboratorium.'
-                    : 'Pantau aktivitas transaksi yang dicatat oleh akun Anda.' ?>
-            </p>
-        </div>
-
-        <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
-            <a class="submit-button history-create-button"
-               href="<?= e(url('transactions/create')) ?>">
-                <i data-lucide="plus"></i>
-                Catat transaksi
-            </a>
-        <?php endif; ?>
-    </section>
+        <div class="page-content transaction-page-content">
+            <section class="page-heading transaction-heading">
+                <div>
+                    <p class="eyebrow">ACTIVITY / LABSTOCK</p>
+                    <h1>Riwayat transaksi</h1>
+                    <p class="page-description">
+                        <?= $isAdmin
+                            ? 'Pantau seluruh aktivitas perubahan stok laboratorium.'
+                            : 'Pantau aktivitas transaksi yang dicatat oleh akun Anda.' ?>
+                    </p>
+                </div>
+                <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
+                    <a class="button button-primary" href="<?= e(url('transactions/create')) ?>">
+                        <i data-lucide="plus"></i> Catat transaksi
+                    </a>
+                <?php endif; ?>
+                <a class="button" href="<?= e(url('transactions/export')) ?>" target="_blank" rel="noopener">
+                    Export PDF
+                </a>
+            </section>
 
     <section
         class="history-workspace"
@@ -300,12 +326,13 @@ $jsonRows = json_encode(
 
     </section>
 
-    <footer class="app-footer">
-        <span>LabStock</span>
-        <span>Inventory Management System</span>
-    </footer>
-
-</main>
+            <footer class="app-footer">
+                <span>LabStock</span>
+                <span>Inventory Management System</span>
+            </footer>
+        </div>
+    </main>
+</div>
 
 <script id="transaction-data" type="application/json"><?= $jsonRows ?></script>
 

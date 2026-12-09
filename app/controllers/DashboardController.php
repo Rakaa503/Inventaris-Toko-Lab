@@ -219,7 +219,10 @@ final class DashboardController extends Controller
                 'totalPages' => $totalPages,
                 'itemsPerPage' => self::ITEMS_PER_PAGE,
                 'offset' => $offset,
+                'flashSuccess' => $_SESSION['flash_success'] ?? null,
             ]);
+
+            unset($_SESSION['flash_success']);
         } catch (Throwable $exception) {
             error_log('[DashboardController] ' . $exception->getMessage());
 

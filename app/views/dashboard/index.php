@@ -82,6 +82,7 @@ $stockPercent = $selectedMinimum > 0
 
             <?php if ($user->role === 'admin'): ?>
                 <span class="nav-caption nav-caption-spaced">Administrasi</span>
+                <a class="nav-link" href="<?= e(url('admin/users')) ?>">Manajemen user</a>
                 <a class="nav-link" href="<?= e(url('admin/items/create')) ?>">Tambah barang</a>
             <?php endif; ?>
         </nav>
@@ -107,6 +108,9 @@ $stockPercent = $selectedMinimum > 0
                 <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
 <a class="top-nav-link" href="<?= e(url('transactions')) ?>">Transaksi</a>
 <?php endif; ?>
+                <?php if ($user->role === 'admin'): ?>
+                    <a class="top-nav-link" href="<?= e(url('admin/users')) ?>">Manajemen user</a>
+                <?php endif; ?>
             </nav>
             <form class="top-search" method="GET" action="<?= e(url()) ?>#inventory">
                 <?php if ($categoryId !== null): ?>
@@ -145,6 +149,10 @@ $stockPercent = $selectedMinimum > 0
                     <a class="button button-primary" href="<?= e(url('admin/items/create')) ?>">Tambah barang</a>
                 <?php endif; ?>
             </section>
+
+            <?php if ($flashSuccess ?? null): ?>
+                <div class="flash-success" role="status"><?= e($flashSuccess) ?></div>
+            <?php endif; ?>
 
             <section class="summary-grid" aria-label="Statistik inventaris">
                 <article class="summary-card">
@@ -408,13 +416,13 @@ $stockPercent = $selectedMinimum > 0
                                 <th>Lokasi</th>
                                 <th>Stok</th>
                                 <th>Kondisi</th>
-                                <th></th>
+                                <th>Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
                         <?php if ($items === []): ?>
                             <tr>
-                                <td colspan="7">
+                                <td colspan="<?= $user->role === 'admin' ? 8 : 7 ?>">
                                     <div class="empty-note table-empty">
                                         <?= $filteredItems === 0 && $search === '' && $categoryId === null && $condition === ''
                                             ? 'Belum ada barang terdaftar.'
@@ -456,7 +464,17 @@ $stockPercent = $selectedMinimum > 0
                                             <?= e($conditionLabels[$item['condition_status']] ?? $item['condition_status']) ?>
                                         </span>
                                     </td>
-                                    <td><a class="row-link" href="<?= e($itemUrl) ?>">Detail</a></td>
+                                    <td class="inventory-actions">
+                                        <a class="row-link" href="<?= e($itemUrl) ?>">Detail</a>
+                                        <?php if ($user->role === 'admin'): ?>
+                                            <a class="row-link" href="<?= e(url('admin/items/edit') . '?id=' . (int) $item['id']) ?>">Edit</a>
+                                            <form method="POST" action="<?= e(url('admin/items/delete')) ?>" onsubmit="return confirm('Yakin ingin menghapus barang ini? Barang dengan riwayat transaksi tidak dapat dihapus.');">
+                                                <?= Csrf::field() ?>
+                                                <input type="hidden" name="id" value="<?= (int) $item['id'] ?>">
+                                                <button class="row-link inventory-delete-link" type="submit">Hapus</button>
+                                            </form>
+                                        <?php endif; ?>
+                                    </td>
                                 </tr>
                             <?php endforeach; ?>
                         <?php endif; ?>

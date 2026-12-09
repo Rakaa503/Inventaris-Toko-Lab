@@ -95,6 +95,116 @@ $app->post('/admin/items/create', static function (): void {
     );
 });
 
+$app->get('/admin/items/edit', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new ItemsController())->edit($user);
+                }
+            );
+        }
+    );
+});
+
+$app->post('/admin/items/update', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new ItemsController())->update($user);
+                }
+            );
+        }
+    );
+});
+
+$app->post('/admin/items/delete', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new ItemsController())->delete($user);
+                }
+            );
+        }
+    );
+});
+
+/* ADMIN USER MANAGEMENT ROUTES */
+
+$app->get('/admin/users', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new UsersController())->index($user);
+                }
+            );
+        }
+    );
+});
+
+$app->post('/admin/users/create', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new UsersController())->store($user);
+                }
+            );
+        }
+    );
+});
+
+$app->post('/admin/users/status', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new UsersController())->updateStatus($user);
+                }
+            );
+        }
+    );
+});
+
 // TRANSACTION ROUTES
 
 $app->get('/transactions', static function (): void {
@@ -109,6 +219,24 @@ $app->get('/transactions', static function (): void {
                 $user,
                 static function (User $user): void {
                     (new TransactionsController())->index($user);
+                }
+            );
+        }
+    );
+});
+
+$app->get('/transactions/export', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin', 'petugas']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new TransactionsController())->export($user);
                 }
             );
         }

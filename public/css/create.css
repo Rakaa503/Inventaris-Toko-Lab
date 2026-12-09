@@ -117,6 +117,7 @@ body {
 .breadcrumb { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 10px; }
 .breadcrumb strong { color: var(--text); font-weight: 600; }
 .topbar-user { margin-left: auto; color: var(--text-muted); font-size: 10px; }
+.topbar-actions { margin-left: auto; }
 .page-content { max-width: 1100px; margin: 0 auto; padding: 22px 24px 18px; }
 .page-heading { margin-bottom: 17px; }
 .eyebrow { margin: 0; color: var(--text-muted); font-size: 9px; font-weight: 700; letter-spacing: .55px; }
@@ -165,6 +166,9 @@ body {
 .button-secondary:hover { background: var(--surface-muted); }
 .error { margin-bottom: 16px; padding: 10px 12px; color: var(--danger); background: var(--danger-bg); border: 1px solid #e8cccc; font-size: 10px; }
 .error ul { margin: 6px 0 0; padding-left: 17px; }
+.item-delete-form { margin-top: 10px; text-align: right; }
+.item-delete-button { padding: 6px 9px; color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger); border-radius: 4px; cursor: pointer; font-size: 9px; font-weight: 600; }
+.item-delete-button:hover { color: #fff; background: var(--danger); }
 .app-footer { padding: 13px 1px 0; display: flex; justify-content: space-between; color: var(--text-subtle); font-size: 8px; }
 
 @media (max-width: 900px) {

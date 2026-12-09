@@ -1,0 +1,1 @@
+{"version":2,"defects":{"ItemRepositoryTest::testItemCanBeCreatedReadUpdatedAndDeleted":8},"times":{"ItemRepositoryTest::testItemCanBeCreatedReadUpdatedAndDeleted":0.071,"ItemRepositoryTest::testItemWithTransactionHistoryCannotBeDeleted":0.004}}

@@ -335,6 +335,11 @@ tbody tr:hover td { background: #fafbfb; }
 .table-item-link strong { font-size: 9px; font-weight: 600; }
 .table-item-link small { color: var(--text-subtle); font-size: 8px; }
 .row-link { color: var(--accent); font-size: 8px; text-decoration: none; }
+.inventory-actions { white-space: nowrap; }
+.inventory-actions form { display: inline; }
+.inventory-delete-link { padding: 0; background: transparent; border: 0; cursor: pointer; font: inherit; }
+.inventory-delete-link:hover { color: var(--danger); }
+.flash-success { margin-bottom: 12px; padding: 9px 11px; color: var(--success); background: var(--success-bg); border: 1px solid var(--border); font-size: 9px; }
 .selected-row td { background: #f4f7f6; }
 .selected-row td:first-child { box-shadow: inset 2px 0 var(--accent); }
 .table-empty { min-height: 65px; text-align: center; }
