@@ -288,18 +288,63 @@ $app->post('/transactions/create', static function (): void {
 
 // PUBLIC REGISTRATION ROUTES
 
-$app->get('/register', static function (): void {
+$makeRegisterController = static function (): RegisterController {
     $pdo = Database::getConnection();
     $users = new UserRepository($pdo);
     $authService = new AuthService($users);
+    $emailService = new EmailService();
+    $otpService = new EmailOtpService($pdo, $emailService);
+    $rateLimiter = new RateLimiter();
 
-    (new RegisterController($users, $authService))->show();
+    return new RegisterController(
+        $users,
+        $authService,
+        $otpService,
+        $rateLimiter
+    );
+};
+
+$app->get('/register', static function () use ($makeRegisterController): void {
+    $makeRegisterController()->show();
 });
 
-$app->post('/register', static function (): void {
+$app->post('/register', static function () use ($makeRegisterController): void {
+    $makeRegisterController()->store();
+});
+
+$app->post('/register/send-otp', static function () use ($makeRegisterController): void {
+    $makeRegisterController()->sendOtp();
+});
+
+$app->post('/register/verify-otp', static function () use ($makeRegisterController): void {
+    $makeRegisterController()->verifyOtp();
+});
+
+
+// OAUTH GOOGLE DAN GITHUB
+
+$makeOAuthController = static function (): OAuthController {
     $pdo = Database::getConnection();
     $users = new UserRepository($pdo);
-    $authService = new AuthService($users);
 
-    (new RegisterController($users, $authService))->store();
-});
+    return new OAuthController(
+        new AuthService($users),
+        new OAuthRepository($pdo, $users)
+    );
+};
+
+foreach (['google', 'github'] as $oauthProvider) {
+    $app->get('/oauth/' . $oauthProvider, static function () use (
+        $makeOAuthController,
+        $oauthProvider
+    ): void {
+        $makeOAuthController()->redirect($oauthProvider);
+    });
+
+    $app->get('/oauth/' . $oauthProvider . '/callback', static function () use (
+        $makeOAuthController,
+        $oauthProvider
+    ): void {
+        $makeOAuthController()->callback($oauthProvider);
+    });
+}

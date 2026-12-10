@@ -1,6 +1,17 @@
 <?php
 
 declare(strict_types=1);
+
+$verifiedEmail = is_string($verifiedEmail ?? null)
+    ? $verifiedEmail
+    : '';
+
+$old = is_array($old ?? null) ? $old : [];
+
+$emailValue = is_string($old['email'] ?? null)
+    && $old['email'] !== ''
+        ? $old['email']
+        : $verifiedEmail;
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -10,6 +21,7 @@ declare(strict_types=1);
     <meta name="robots" content="noindex, nofollow">
     <title>Buat Akun - LabStock</title>
     <link rel="stylesheet" href="<?= e(url('css/auth.css')) ?>">
+    <script src="<?= e(url('js/register.js')) ?>" defer></script>
 </head>
 <body>
     <main class="auth-container">
@@ -30,7 +42,12 @@ declare(strict_types=1);
                 </div>
             <?php endif; ?>
 
-            <form method="POST" action="<?= e(url('register')) ?>">
+            <form
+                id="register-form"
+                method="POST"
+                action="<?= e(url('register')) ?>"
+                data-verified-email="<?= e($verifiedEmail) ?>"
+            >
                 <?= Csrf::field() ?>
 
                 <div class="form-group">
@@ -66,17 +83,68 @@ declare(strict_types=1);
 
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value="<?= e($old['email'] ?? '') ?>"
-                        maxlength="150"
-                        autocomplete="email"
-                        placeholder="nama@email.com"
-                        required
-                    >
+                    <div class="otp-email-row">
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="<?= e($emailValue) ?>"
+                            maxlength="150"
+                            autocomplete="email"
+                            placeholder="nama@email.com"
+                            required
+                        >
+                        <button
+                            class="otp-action-button"
+                            id="send-otp-button"
+                            type="button"
+                        >
+                            Kirim OTP
+                        </button>
+                    </div>
+                    <p class="otp-help">
+                        Kode verifikasi akan dikirim ke alamat email ini.
+                    </p>
                 </div>
+
+                <section
+                    class="otp-panel"
+                    id="otp-panel"
+                    aria-labelledby="otp-title"
+                    hidden
+                >
+                    <div class="form-group">
+                        <label for="otp-code" id="otp-title">
+                            Kode verifikasi
+                        </label>
+                        <div class="otp-email-row">
+                            <input
+                                type="text"
+                                id="otp-code"
+                                inputmode="numeric"
+                                autocomplete="one-time-code"
+                                pattern="[0-9]{6}"
+                                minlength="6"
+                                maxlength="6"
+                                placeholder="Masukkan 6 digit kode"
+                            >
+                            <button
+                                class="otp-action-button"
+                                id="verify-otp-button"
+                                type="button"
+                            >
+                                Verifikasi
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <p
+                    class="otp-status"
+                    id="otp-status"
+                    role="status"
+                    aria-live="polite"
+                ></p>
 
                 <div class="form-group">
                     <label for="password">Password</label>
@@ -93,7 +161,9 @@ declare(strict_types=1);
                 </div>
 
                 <div class="form-group">
-                    <label for="password_confirmation">Konfirmasi password</label>
+                    <label for="password_confirmation">
+                        Konfirmasi password
+                    </label>
                     <input
                         type="password"
                         id="password_confirmation"
@@ -106,7 +176,12 @@ declare(strict_types=1);
                     >
                 </div>
 
-                <button class="submit-button" type="submit">
+                <button
+                    class="submit-button"
+                    id="register-submit"
+                    type="submit"
+                    disabled
+                >
                     Buat akun
                 </button>
             </form>
@@ -118,8 +193,6 @@ declare(strict_types=1);
             <p class="auth-footer">
                 <a href="<?= e(url('login')) ?>">Masuk ke akun</a>
             </p>
-
-
         </section>
     </main>
 </body>

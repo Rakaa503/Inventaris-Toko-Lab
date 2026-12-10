@@ -38,11 +38,7 @@ final class AuthService
         }
 
         if ($user->needsPasswordRehash()) {
-            $this->users->updatePassword(
-                $user->id,
-                $password
-            );
-
+            $this->users->updatePassword($user->id, $password);
             $user = $this->users->findById($user->id);
 
             if ($user === null) {
@@ -50,18 +46,27 @@ final class AuthService
             }
         }
 
+        $this->loginWithUser($user);
+
+        return $user;
+    }
+
+    public function loginWithUser(User $user): void
+    {
+        $this->ensureSession();
+
+        if (!$user->isActive) {
+            throw new RuntimeException('Akun tidak aktif.');
+        }
+
         if (!session_regenerate_id(true)) {
-            throw new RuntimeException(
-                'Gagal memperbarui session ID.'
-            );
+            throw new RuntimeException('Gagal memperbarui session ID.');
         }
 
         $_SESSION[self::SESSION_USER_KEY] = $user->id;
         $_SESSION['authenticated_at'] = time();
 
         Csrf::regenerate();
-
-        return $user;
     }
 
     public function currentUser(): ?User
