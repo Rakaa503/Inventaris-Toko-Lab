@@ -8,6 +8,8 @@ require_once ROOT_PATH . '/vendor/autoload.php';
 require_once ROOT_PATH . '/app/middleware/RoleMiddleware.php';
 require_once ROOT_PATH . '/app/controllers/ItemsController.php';
 require_once ROOT_PATH . '/app/controllers/TransactionsController.php';
+require_once ROOT_PATH . '/app/controllers/PublicController.php';
+require_once ROOT_PATH . '/app/controllers/RegisterController.php';
 
 SecurityHeaders::send();
 

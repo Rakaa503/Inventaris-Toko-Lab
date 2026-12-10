@@ -34,17 +34,24 @@ $app->get('/', static function (): void {
         new UserRepository($pdo)
     );
 
-    $authMiddleware = new AuthMiddleware($authService);
-    $roleMiddleware = new RoleMiddleware(['admin', 'petugas', 'viewer']);
+    $user = $authService->currentUser();
 
-    $authMiddleware->handle(
-        static function (User $user) use ($roleMiddleware): void {
-            $roleMiddleware->handle(
-                $user,
-                static function (User $user): void {
-                    (new DashboardController())->index($user);
-                }
-            );
+    if ($user === null) {
+        (new PublicController())->home();
+        return;
+    }
+
+    if ($user->role === 'viewer') {
+        (new PublicController())->home();
+        return;
+    }
+
+    $roleMiddleware = new RoleMiddleware(['admin', 'petugas']);
+
+    $roleMiddleware->handle(
+        $user,
+        static function (User $user): void {
+            (new DashboardController())->index($user);
         }
     );
 });
@@ -277,4 +284,22 @@ $app->post('/transactions/create', static function (): void {
             );
         }
     );
+});
+
+// PUBLIC REGISTRATION ROUTES
+
+$app->get('/register', static function (): void {
+    $pdo = Database::getConnection();
+    $users = new UserRepository($pdo);
+    $authService = new AuthService($users);
+
+    (new RegisterController($users, $authService))->show();
+});
+
+$app->post('/register', static function (): void {
+    $pdo = Database::getConnection();
+    $users = new UserRepository($pdo);
+    $authService = new AuthService($users);
+
+    (new RegisterController($users, $authService))->store();
 });
