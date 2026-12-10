@@ -26,7 +26,6 @@ $emailValue = is_string($old['email'] ?? null)
 <body>
     <main class="auth-container">
         <a class="brand" href="<?= e(url('/')) ?>" aria-label="LabStock">
-            <span class="brand-mark">L</span>
             <span>LabStock</span>
         </a>
 

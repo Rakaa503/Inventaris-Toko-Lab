@@ -12,16 +12,26 @@ declare(strict_types=1);
     <link rel="stylesheet" href="<?= e(url('css/auth.css')) ?>">
 </head>
 <body>
-    <main class="auth-container">
+    <main class="login-layout">
+    <section class="login-visual" aria-label="Aktivitas laboratorium">
+        <div class="login-visual-content">
+            <span class="visual-label">LABSTOCK / LABORATORY SYSTEM</span>
+            <h1>Kelola inventaris.<br>Fokus pada penelitian.</h1>
+            <p>Sistem pengelolaan inventaris laboratorium yang lebih terstruktur, efisien, dan terintegrasi.</p>
+            <div class="visual-footer">Precision · Organization · Innovation</div>
+        </div>
+    </section>
+
+    <section class="login-panel">
+        <div class="login-panel-inner">
         <a class="brand" href="<?= e(url('/')) ?>" aria-label="LabStock">
-            <span class="brand-mark">L</span>
             <span>LabStock</span>
         </a>
 
         <section class="auth-card">
             <header class="auth-heading">
                 <h1>Masuk ke LabStock</h1>
-                <p>Gunakan akun Anda untuk melanjutkan.</p>
+                <p>Selamat datang kembali. Silakan masuk untuk melanjutkan.</p>
             </header>
 
             <?php if (isset($error) && is_string($error) && $error !== ''): ?>
@@ -52,20 +62,43 @@ declare(strict_types=1);
                     <div class="password-label">
                         <label for="password">Password</label>
                     </div>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        autocomplete="current-password"
-                        placeholder="Masukkan password"
-                        required
-                    >
+                    <div class="password-input-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Masukkan password"
+                            required
+                        >
+                        <svg class="password-lock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="4" y="10" width="16" height="11" rx="2"/>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                            <path d="M12 14v3"/>
+                        </svg>
+                    </div>
                 </div>
 
                 <button class="submit-button" type="submit">
-                    Masuk
+                    <span>Masuk ke akun</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
                 </button>
             </form>
+
+            <div class="login-security-note">
+                <span class="security-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.8 7.5 9.5 4.4-1.7 7.5-4.9 7.5-9.5V6L12 3Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </span>
+                <span>
+                    <strong>Akses terlindungi</strong>
+                    <small>Gunakan akun Anda untuk mengakses inventaris laboratorium.</small>
+                </span>
+            </div>
 
             <div class="auth-divider">
                 <span>atau masuk dengan</span>
@@ -97,9 +130,10 @@ declare(strict_types=1);
         </section>
 
         <footer class="page-footer">
-            <a href="<?= e(url('/')) ?>">Kembali ke halaman utama</a>
             <span>© <?= date('Y') ?> LabStock</span>
         </footer>
-    </main>
+        </div>
+    </section>
+</main>
 </body>
 </html>

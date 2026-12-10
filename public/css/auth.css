@@ -346,3 +346,449 @@ body {
     outline: 3px solid rgba(9, 105, 218, 0.3);
     outline-offset: 2px;
 }
+/* =========================================
+   LABSTOCK - SPLIT SCREEN LOGIN
+========================================= */
+
+body:has(.login-layout) {
+    background: #ffffff;
+}
+
+.login-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+    min-height: 100vh;
+    width: 100%;
+}
+
+.login-visual {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+    padding: clamp(35px, 6vw, 90px);
+    overflow: hidden;
+    color: #ffffff;
+    background-image:
+        linear-gradient(180deg, rgba(7, 25, 45, 0.12), rgba(5, 24, 46, 0.88)),
+        url("../assets/lab-login.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.login-visual-content {
+    position: relative;
+    z-index: 1;
+    max-width: 590px;
+}
+
+.visual-label {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #d5eaff;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.login-visual h1 {
+    margin: 0 0 20px;
+    font-size: clamp(36px, 4.2vw, 62px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.login-visual p {
+    max-width: 470px;
+    margin: 0;
+    color: rgba(255,255,255,.86);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.visual-footer {
+    margin-top: 48px;
+    color: rgba(255,255,255,.72);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 48px 32px;
+    background: #ffffff;
+}
+
+.login-panel-inner {
+    width: 100%;
+    max-width: 410px;
+}
+
+.login-panel .brand {
+    justify-content: flex-start;
+    margin-bottom: 35px;
+    font-size: 28px;
+}
+
+.login-panel .auth-card {
+    padding: 30px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 12px 38px rgba(15, 23, 42, .045);
+}
+
+.login-panel .auth-heading {
+    text-align: left;
+}
+
+.login-panel .auth-heading h1 {
+    font-size: 29px;
+}
+
+.login-panel .page-footer {
+    margin-top: 24px;
+    font-size: 13px;
+}
+
+.login-panel .oauth-button svg {
+    flex: 0 0 20px;
+}
+
+@media (max-width: 900px) {
+    .login-layout {
+        grid-template-columns: minmax(0, 0.85fr) minmax(390px, 1fr);
+    }
+
+    .login-visual {
+        padding: 32px;
+    }
+
+    .login-visual h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 680px) {
+    .login-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .login-visual {
+        min-height: 250px;
+        padding: 35px 26px;
+        background-position: center 42%;
+    }
+
+    .login-visual h1 {
+        font-size: 32px;
+    }
+
+    .login-visual p {
+        font-size: 15px;
+    }
+
+    .visual-label {
+        margin-bottom: 14px;
+    }
+
+    .visual-footer {
+        display: none;
+    }
+
+    .login-panel {
+        min-height: auto;
+        padding: 35px 20px;
+    }
+
+    .login-panel .brand {
+        margin-bottom: 24px;
+    }
+
+    .login-panel .auth-card {
+        padding: 23px;
+    }
+}
+/* =========================================
+   LABSTOCK - LOGIN MICRO INTERACTIONS
+========================================= */
+
+.login-panel-inner {
+    animation: login-enter 650ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes login-enter {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border: 1px solid #dbeafe;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #0969da;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.login-panel .auth-heading {
+    margin-bottom: 25px;
+}
+
+.login-panel .auth-heading h1 {
+    margin-bottom: 9px;
+}
+
+.login-panel .form-group {
+    margin-bottom: 20px;
+}
+
+.login-panel .form-group label {
+    margin-bottom: 9px;
+    color: #24292f;
+    font-size: 15px;
+}
+
+.login-panel .form-group input {
+    min-height: 48px;
+    padding: 12px 14px;
+    border-color: #d8dee4;
+    border-radius: 9px;
+    background: #ffffff;
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+.login-panel .form-group input:hover {
+    border-color: #afb8c1;
+}
+
+.login-panel .form-group input:focus {
+    border-color: #0969da;
+    background: #fbfdff;
+    box-shadow: 0 0 0 4px rgba(9, 105, 218, .11);
+}
+
+.login-panel .form-group input:not(:placeholder-shown) {
+    border-color: #afb8c1;
+}
+
+.password-input-wrap {
+    position: relative;
+}
+
+.password-input-wrap input {
+    padding-right: 44px !important;
+}
+
+.password-lock-icon {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    width: 19px;
+    height: 19px;
+    transform: translateY(-50%);
+    fill: none;
+    stroke: #8c959f;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    transition: stroke 180ms ease;
+}
+
+.password-input-wrap:focus-within .password-lock-icon {
+    stroke: #0969da;
+}
+
+.login-panel .submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 49px;
+    margin-top: 8px;
+    border-color: #0969da;
+    border-radius: 9px;
+    background: #0969da;
+    box-shadow: 0 4px 10px rgba(9, 105, 218, .13);
+    transition:
+        background 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.login-panel .submit-button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 180ms ease;
+}
+
+.login-panel .submit-button:hover {
+    background: #0550ae;
+    box-shadow: 0 6px 16px rgba(9, 105, 218, .2);
+    transform: translateY(-1px);
+}
+
+.login-panel .submit-button:hover svg {
+    transform: translateX(4px);
+}
+
+.login-panel .submit-button:active {
+    transform: translateY(0) scale(.985);
+    box-shadow: none;
+}
+
+.login-security-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 17px;
+    padding: 13px;
+    border: 1px solid #dcefe3;
+    border-radius: 9px;
+    background: #f6fbf7;
+}
+
+.security-icon {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    background: #e5f4e9;
+    color: #1a7f37;
+}
+
+.security-icon svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.login-security-note strong,
+.login-security-note small {
+    display: block;
+}
+
+.login-security-note strong {
+    margin-bottom: 3px;
+    color: #1f5132;
+    font-size: 13px;
+}
+
+.login-security-note small {
+    color: #567362;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.login-panel .auth-divider {
+    margin-top: 23px;
+    margin-bottom: 15px;
+}
+
+.login-panel .oauth-button {
+    min-height: 46px;
+    border-radius: 9px;
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.login-panel .oauth-button:hover {
+    border-color: #afb8c1;
+    background: #f8fafc;
+    box-shadow: 0 4px 12px rgba(31, 35, 40, .06);
+    transform: translateY(-2px);
+}
+
+.login-panel .oauth-button:active {
+    transform: translateY(0) scale(.99);
+}
+
+.login-panel .oauth-button svg {
+    transition: transform 180ms ease;
+}
+
+.login-panel .oauth-button:hover svg {
+    transform: scale(1.08);
+}
+
+.login-panel .auth-footer a {
+    transition: color 160ms ease;
+}
+
+.login-panel .auth-error {
+    animation: error-enter 250ms ease both;
+}
+
+@keyframes error-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-panel-inner,
+    .login-panel .auth-error {
+        animation: none;
+    }
+
+    .login-panel *,
+    .login-panel *::before,
+    .login-panel *::after {
+        transition-duration: .01ms !important;
+    }
+}
+
+@media (max-width: 680px) {
+    .login-panel .auth-heading h1 {
+        font-size: 27px;
+    }
+
+    .login-security-note {
+        padding: 11px;
+    }
+}
