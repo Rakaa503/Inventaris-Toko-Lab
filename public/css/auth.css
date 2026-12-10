@@ -792,3 +792,42 @@ body:has(.login-layout) {
         padding: 11px;
     }
 }
+/* LABSTOCK REGISTER PHOTO */
+.register-layout .login-visual {
+    background-image:
+        linear-gradient(180deg, rgba(9,30,55,.08), rgba(9,30,55,.78)),
+        url("../assets/lab-register.jpg");
+    background-position: center 55%;
+}
+
+.register-layout .login-panel-inner {
+    max-width: 470px;
+}
+
+.register-layout .auth-heading {
+    text-align: left;
+}
+
+.register-layout .submit-button {
+    border-color: #0969da;
+    background: #0969da;
+    border-radius: 9px;
+}
+
+.register-layout .submit-button:hover {
+    background: #0550ae;
+}
+
+.register-layout .otp-action-button {
+    border-color: #0969da;
+    background: #0969da;
+    color: #fff;
+    border-radius: 8px;
+}
+
+@media (max-width: 680px) {
+    .register-layout .login-visual {
+        min-height: 270px;
+        background-position: center 55%;
+    }
+}

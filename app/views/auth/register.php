@@ -24,7 +24,18 @@ $emailValue = is_string($old['email'] ?? null)
     <script src="<?= e(url('js/register.js')) ?>" defer></script>
 </head>
 <body>
-    <main class="auth-container">
+    <main class="login-layout register-layout">
+    <section class="login-visual register-visual" aria-label="Aktivitas laboratorium">
+        <div class="login-visual-content">
+            <span class="visual-label">LABSTOCK / LABORATORY SYSTEM</span>
+            <h1>Kelola inventaris.<br>Mulai bersama kami.</h1>
+            <p>Daftarkan akun untuk mengakses sistem inventaris laboratorium yang lebih terstruktur.</p>
+            <div class="visual-footer">Precision · Organization · Innovation</div>
+        </div>
+    </section>
+
+    <section class="login-panel">
+        <div class="login-panel-inner">
         <a class="brand" href="<?= e(url('/')) ?>" aria-label="LabStock">
             <span>LabStock</span>
         </a>
@@ -193,6 +204,8 @@ $emailValue = is_string($old['email'] ?? null)
                 <a href="<?= e(url('login')) ?>">Masuk ke akun</a>
             </p>
         </section>
-    </main>
+            </div>
+    </section>
+</main>
 </body>
 </html>
