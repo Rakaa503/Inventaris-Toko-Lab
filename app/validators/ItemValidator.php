@@ -26,9 +26,9 @@ final class ItemValidator
             FILTER_VALIDATE_INT
         );
 
-        $conditionStatus = (string) (
-            $input['condition_status'] ?? ''
-        );
+        $conditionStatus = (string) ($input['condition_status'] ?? '');
+        $priceInput = trim((string) ($input['price'] ?? ''));
+        $availableInput = (string) ($input['is_available'] ?? '0');
 
         if ($itemCode === '' || strlen($itemCode) > 50) {
             throw new InvalidArgumentException(
@@ -43,9 +43,7 @@ final class ItemValidator
         }
 
         if ($categoryId === false || $categoryId < 1) {
-            throw new InvalidArgumentException(
-                'Kategori tidak valid.'
-            );
+            throw new InvalidArgumentException('Kategori tidak valid.');
         }
 
         if ($initialStock === false || $initialStock < 0) {
@@ -60,16 +58,18 @@ final class ItemValidator
             );
         }
 
-        if (strlen($location) > 150) {
+        if (!preg_match('/^\d{1,10}(\.\d{1,2})?$/', $priceInput)) {
             throw new InvalidArgumentException(
-                'Lokasi maksimal 150 karakter.'
+                'Harga wajib berupa angka positif dengan maksimal dua angka desimal.'
             );
         }
 
+        if (strlen($location) > 150) {
+            throw new InvalidArgumentException('Lokasi maksimal 150 karakter.');
+        }
+
         if (strlen($description) > 5000) {
-            throw new InvalidArgumentException(
-                'Deskripsi maksimal 5000 karakter.'
-            );
+            throw new InvalidArgumentException('Deskripsi maksimal 5000 karakter.');
         }
 
         if (!in_array(
@@ -77,24 +77,26 @@ final class ItemValidator
             ['baik', 'rusak_ringan', 'rusak_berat'],
             true
         )) {
+            throw new InvalidArgumentException('Kondisi barang tidak valid.');
+        }
+
+        if (!in_array($availableInput, ['0', '1'], true)) {
             throw new InvalidArgumentException(
-                'Kondisi barang tidak valid.'
+                'Status ketersediaan barang tidak valid.'
             );
         }
 
         return [
             'item_code' => $itemCode,
             'name' => $name,
-            'description' => $description === ''
-                ? null
-                : $description,
+            'description' => $description === '' ? null : $description,
             'category_id' => $categoryId,
             'initial_stock' => $initialStock,
             'minimum_stock' => $minimumStock,
-            'location' => $location === ''
-                ? null
-                : $location,
+            'location' => $location === '' ? null : $location,
             'condition_status' => $conditionStatus,
+            'price' => number_format((float) $priceInput, 2, '.', ''),
+            'is_available' => (int) $availableInput,
         ];
     }
 }

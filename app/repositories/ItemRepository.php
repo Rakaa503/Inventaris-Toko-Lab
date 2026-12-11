@@ -12,17 +12,10 @@ final class ItemRepository
     {
         $statement = $this->pdo->query(
             'SELECT
-                id,
-                category_id,
-                item_code,
-                name,
-                description,
-                quantity,
-                minimum_stock,
-                location,
-                condition_status,
-                created_at,
-                updated_at
+                id, category_id, item_code, name, description,
+                price, image_path, quantity, minimum_stock,
+                location, condition_status, is_available,
+                created_at, updated_at
              FROM items
              ORDER BY name ASC'
         );
@@ -34,24 +27,16 @@ final class ItemRepository
     {
         $statement = $this->pdo->prepare(
             'SELECT
-                id,
-                category_id,
-                item_code,
-                name,
-                description,
-                quantity,
-                minimum_stock,
-                location,
-                condition_status,
-                created_at,
-                updated_at
+                id, category_id, item_code, name, description,
+                price, image_path, quantity, minimum_stock,
+                location, condition_status, is_available,
+                created_at, updated_at
              FROM items
              WHERE id = :id
              LIMIT 1'
         );
 
         $statement->execute(['id' => $id]);
-
         $item = $statement->fetch();
 
         return $item === false ? null : $item;
@@ -61,23 +46,13 @@ final class ItemRepository
     {
         $statement = $this->pdo->prepare(
             'INSERT INTO items (
-                category_id,
-                item_code,
-                name,
-                description,
-                quantity,
-                minimum_stock,
-                location,
-                condition_status
+                category_id, item_code, name, description,
+                price, image_path, quantity, minimum_stock,
+                location, condition_status, is_available
              ) VALUES (
-                :category_id,
-                :item_code,
-                :name,
-                :description,
-                :quantity,
-                :minimum_stock,
-                :location,
-                :condition_status
+                :category_id, :item_code, :name, :description,
+                :price, :image_path, :quantity, :minimum_stock,
+                :location, :condition_status, :is_available
              )'
         );
 
@@ -86,10 +61,13 @@ final class ItemRepository
             'item_code' => $data['item_code'],
             'name' => $data['name'],
             'description' => $data['description'],
+            'price' => $data['price'],
+            'image_path' => $data['image_path'],
             'quantity' => $data['quantity'],
             'minimum_stock' => $data['minimum_stock'],
             'location' => $data['location'],
             'condition_status' => $data['condition_status'],
+            'is_available' => $data['is_available'],
         ]);
 
         return (int) $this->pdo->lastInsertId();
@@ -103,10 +81,13 @@ final class ItemRepository
                 item_code = :item_code,
                 name = :name,
                 description = :description,
+                price = :price,
+                image_path = :image_path,
                 quantity = :quantity,
                 minimum_stock = :minimum_stock,
                 location = :location,
-                condition_status = :condition_status
+                condition_status = :condition_status,
+                is_available = :is_available
              WHERE id = :id'
         );
 
@@ -116,10 +97,13 @@ final class ItemRepository
             'item_code' => $data['item_code'],
             'name' => $data['name'],
             'description' => $data['description'],
+            'price' => $data['price'],
+            'image_path' => $data['image_path'],
             'quantity' => $data['quantity'],
             'minimum_stock' => $data['minimum_stock'],
             'location' => $data['location'],
             'condition_status' => $data['condition_status'],
+            'is_available' => $data['is_available'],
         ]);
 
         return $statement->rowCount() > 0;
@@ -132,9 +116,7 @@ final class ItemRepository
         }
 
         $transactionCheck = $this->pdo->prepare(
-            'SELECT COUNT(*)
-             FROM transactions
-             WHERE item_id = :id'
+            'SELECT COUNT(*) FROM transactions WHERE item_id = :id'
         );
         $transactionCheck->execute(['id' => $id]);
 
@@ -147,7 +129,6 @@ final class ItemRepository
         $statement = $this->pdo->prepare(
             'DELETE FROM items WHERE id = :id'
         );
-
         $statement->execute(['id' => $id]);
 
         return $statement->rowCount() > 0;

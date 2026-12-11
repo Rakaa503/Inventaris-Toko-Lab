@@ -24,11 +24,14 @@ $description = $description ?? 'Sistem inventaris laboratorium.';
             </a>
 
             <nav class="main-nav" aria-label="Navigasi utama">
-                <a href="#fitur">Fitur</a>
-                <a href="#tentang">Tentang</a>
+                <a href="<?= e(url('catalog')) ?>">Katalog</a>
+                <a href="<?= e(url('#fitur')) ?>">Fitur</a>
+                <a href="<?= e(url('#tentang')) ?>">Tentang</a>
             </nav>
 
             <div class="header-actions">
+                <a class="login-link" href="<?= e(url('cart')) ?>">Keranjang</a>
+                <a class="login-link" href="<?= e(url('cart')) ?>">Keranjang</a>
                 <a class="login-link" href="<?= e(url('login')) ?>">
                     Masuk
                 </a>

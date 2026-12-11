@@ -176,7 +176,48 @@ $currentItem = $item ?? [];
                             </select>
                         </div>
 
+                                                <div class="field">
+                            <label for="price">Harga barang (Rp) *</label>
+                            <input
+                                id="price"
+                                name="price"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                required
+                                value="<?= itemFormValue($old, 'price', $currentItem['price'] ?? '0.00') ?>"
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="is_available">Ketersediaan katalog</label>
+                            <?php $availability = (string) ($old['is_available'] ?? $currentItem['is_available'] ?? '1'); ?>
+                            <select id="is_available" name="is_available" required>
+                                <option value="1" <?= $availability === '1' ? 'selected' : '' ?>>Tersedia</option>
+                                <option value="0" <?= $availability === '0' ? 'selected' : '' ?>>Tidak tersedia</option>
+                            </select>
+                        </div>
+
                         <div class="field full">
+                            <label for="image">Foto produk</label>
+                            <input
+                                id="image"
+                                name="image"
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                            >
+                            <small>JPG, PNG, WebP. Maksimal 3 MB.</small>
+
+                            <?php if (!empty($currentItem['image_path'])): ?>
+                                <p>Foto saat ini:</p>
+                                <img
+                                    src="<?= e(url((string) $currentItem['image_path'])) ?>"
+                                    alt="<?= e($currentItem['name']) ?>"
+                                    style="width:160px;height:120px;object-fit:cover;border-radius:8px;"
+                                >
+                            <?php endif; ?>
+                        </div>
+<div class="field full">
                             <label for="description">Deskripsi</label>
                             <textarea id="description" name="description" maxlength="5000" placeholder="Informasi tambahan mengenai barang..."><?= itemFormValue($old, 'description', $currentItem['description'] ?? '') ?></textarea>
                         </div>

@@ -1,0 +1,207 @@
+<?php
+
+declare(strict_types=1);
+
+final class CatalogController extends Controller
+{
+    public function __construct(private PDO $pdo)
+    {
+    }
+
+    public function index(): void
+    {
+        $search = trim((string) ($_GET['q'] ?? ''));
+        $categoryId = filter_input(INPUT_GET, 'category', FILTER_VALIDATE_INT);
+
+        $sql = "SELECT i.id, i.item_code, i.name, i.description,
+                       i.price, i.image_path, i.quantity,
+                       i.condition_status, c.name AS category_name
+                FROM items i
+                LEFT JOIN categories c ON c.id = i.category_id
+                WHERE i.is_available = 1
+                  AND i.quantity > 0
+                  AND i.condition_status = 'baik'";
+
+        $params = [];
+
+        if ($search !== '') {
+            $sql .= " AND (i.name LIKE :search_name
+                       OR i.item_code LIKE :search_code
+                       OR i.description LIKE :search_description)";
+            $keyword = '%' . $search . '%';
+            $params['search_name'] = $keyword;
+            $params['search_code'] = $keyword;
+            $params['search_description'] = $keyword;
+        }
+
+        if (is_int($categoryId) && $categoryId > 0) {
+            $sql .= " AND i.category_id = :category_id";
+            $params['category_id'] = $categoryId;
+        }
+
+        $sql .= " ORDER BY i.name ASC";
+
+        $statement = $this->pdo->prepare($sql);
+        $statement->execute($params);
+
+        $categories = $this->pdo->query(
+            "SELECT id, name FROM categories ORDER BY name ASC"
+        )->fetchAll();
+
+        $this->render('public/catalog', [
+            'pageTitle' => 'Katalog Laboratorium - LabStock',
+            'description' => 'Katalog perlengkapan laboratorium LabStock.',
+            'products' => $statement->fetchAll(),
+            'categories' => $categories,
+            'search' => $search,
+            'selectedCategory' => is_int($categoryId) ? $categoryId : 0,
+            'cartCount' => array_sum($_SESSION['cart'] ?? []),
+        ], 'layouts/public');
+    }
+
+    public function cart(): void
+    {
+        $cart = $_SESSION['cart'] ?? [];
+        $products = [];
+        $total = 0.0;
+
+        if (is_array($cart) && $cart !== []) {
+            $ids = array_values(array_filter(
+                array_map('intval', array_keys($cart)),
+                static fn (int $id): bool => $id > 0
+            ));
+
+            if ($ids !== []) {
+                $placeholders = implode(',', array_fill(0, count($ids), '?'));
+                $statement = $this->pdo->prepare(
+                    "SELECT id, item_code, name, price, image_path,
+                            quantity, is_available, condition_status
+                     FROM items WHERE id IN ($placeholders)"
+                );
+                $statement->execute($ids);
+
+                foreach ($statement->fetchAll() as $item) {
+                    $id = (int) $item['id'];
+                    $requested = max(1, (int) ($cart[$id] ?? 1));
+                    $available = (int) $item['quantity'];
+                    $item['cart_quantity'] = min($requested, $available);
+                    $item['line_total'] = (float) $item['price'] * $item['cart_quantity'];
+
+                    if (
+                        (int) $item['is_available'] !== 1
+                        || $item['condition_status'] !== 'baik'
+                        || $available < 1
+                    ) {
+                        $item['unavailable'] = true;
+                    } else {
+                        $item['unavailable'] = false;
+                        $total += $item['line_total'];
+                    }
+
+                    $products[] = $item;
+                }
+            }
+        }
+
+        $this->render('public/cart', [
+            'pageTitle' => 'Keranjang - LabStock',
+            'description' => 'Keranjang belanja perlengkapan laboratorium.',
+            'products' => $products,
+            'total' => $total,
+        ], 'layouts/public');
+    }
+
+    public function addToCart(): void
+    {
+        $this->verifyCsrf();
+
+        $itemId = filter_input(INPUT_POST, 'item_id', FILTER_VALIDATE_INT);
+        $quantity = filter_input(INPUT_POST, 'quantity', FILTER_VALIDATE_INT);
+
+        if (!is_int($itemId) || $itemId < 1 || !is_int($quantity) || $quantity < 1) {
+            $this->redirectWithMessage('catalog', 'Permintaan produk tidak valid.');
+        }
+
+        $statement = $this->pdo->prepare(
+            "SELECT id, quantity FROM items
+             WHERE id = :id
+               AND is_available = 1
+               AND condition_status = 'baik'
+             LIMIT 1"
+        );
+        $statement->execute(['id' => $itemId]);
+        $item = $statement->fetch();
+
+        if ($item === false || (int) $item['quantity'] < 1) {
+            $this->redirectWithMessage('catalog', 'Produk tidak tersedia.');
+        }
+
+        $cart = $_SESSION['cart'] ?? [];
+        $current = (int) ($cart[$itemId] ?? 0);
+        $newQuantity = $current + $quantity;
+
+        if ($newQuantity > (int) $item['quantity']) {
+            $this->redirectWithMessage('cart', 'Jumlah melebihi stok tersedia.');
+        }
+
+        $cart[$itemId] = $newQuantity;
+        $_SESSION['cart'] = $cart;
+
+        header('Location: ' . url('cart'), true, 303);
+        exit;
+    }
+
+    public function updateCart(): void
+    {
+        $this->verifyCsrf();
+
+        $itemId = filter_input(INPUT_POST, 'item_id', FILTER_VALIDATE_INT);
+        $quantity = filter_input(INPUT_POST, 'quantity', FILTER_VALIDATE_INT);
+
+        if (!is_int($itemId) || $itemId < 1 || !is_int($quantity)) {
+            $this->redirectWithMessage('cart', 'Data keranjang tidak valid.');
+        }
+
+        if ($quantity < 1) {
+            unset($_SESSION['cart'][$itemId]);
+        } else {
+            $statement = $this->pdo->prepare(
+                "SELECT quantity, is_available, condition_status
+                 FROM items WHERE id = :id LIMIT 1"
+            );
+            $statement->execute(['id' => $itemId]);
+            $item = $statement->fetch();
+
+            if (
+                $item === false
+                || (int) $item['is_available'] !== 1
+                || $item['condition_status'] !== 'baik'
+                || $quantity > (int) $item['quantity']
+            ) {
+                $this->redirectWithMessage('cart', 'Stok tidak mencukupi.');
+            }
+
+            $_SESSION['cart'][$itemId] = $quantity;
+        }
+
+        header('Location: ' . url('cart'), true, 303);
+        exit;
+    }
+
+    private function verifyCsrf(): void
+    {
+        $token = $_POST['_token'] ?? '';
+
+        if (!is_string($token) || !Csrf::verify($token)) {
+            http_response_code(403);
+            exit('Permintaan tidak valid. Silakan muat ulang halaman.');
+        }
+    }
+
+    private function redirectWithMessage(string $path, string $message): never
+    {
+        $_SESSION['catalog_message'] = $message;
+        header('Location: ' . url($path), true, 303);
+        exit;
+    }
+}

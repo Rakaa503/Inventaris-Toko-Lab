@@ -42,7 +42,7 @@ $app->get('/', static function (): void {
     }
 
     if ($user->role === 'viewer') {
-        (new PublicController())->home();
+        (new UserDashboardController())->index($user);
         return;
     }
 
@@ -348,3 +348,21 @@ foreach (['google', 'github'] as $oauthProvider) {
         $makeOAuthController()->callback($oauthProvider);
     });
 }
+
+// PUBLIC USER STORE: KATALOG DAN KERANJANG
+
+$app->get('/catalog', static function (): void {
+    (new CatalogController(Database::getConnection()))->index();
+});
+
+$app->get('/cart', static function (): void {
+    (new CatalogController(Database::getConnection()))->cart();
+});
+
+$app->post('/cart/add', static function (): void {
+    (new CatalogController(Database::getConnection()))->addToCart();
+});
+
+$app->post('/cart/update', static function (): void {
+    (new CatalogController(Database::getConnection()))->updateCart();
+});
