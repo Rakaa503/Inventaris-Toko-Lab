@@ -32,7 +32,8 @@ $paymentLabels = [
 
         <div class="sidebar-caption">WORKSPACE</div>
         <nav class="user-nav">
-            <a class="user-nav-link active" href="<?= e(url('/')) ?>">
+            <a class="user-nav-link" href="<?= e(url('/')) ?>">Home</a>
+            <a class="user-nav-link active" href="<?= e(url('dashboard')) ?>">
                 <span>⌂</span> Dashboard
             </a>
             <a class="user-nav-link" href="<?= e(url('catalog')) ?>">

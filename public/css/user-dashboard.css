@@ -2587,3 +2587,1052 @@ body {
         height: 280px;
     }
 }
+
+/* LABSTOCK ENTERPRISE DASHBOARD UPGRADE */
+
+.user-app {
+    background: #f3f6fa;
+}
+
+.user-sidebar {
+    box-shadow: 8px 0 30px rgba(20, 40, 65, .045);
+    border-right: 1px solid #e8edf3;
+}
+
+.user-nav-link {
+    border-radius: 10px;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.user-nav-link:hover {
+    transform: translateX(2px);
+}
+
+.user-nav-link.active {
+    border-radius: 10px;
+}
+
+.user-topbar {
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #e8edf3;
+}
+
+.intro-hero {
+    min-height: 590px;
+    height: min(72vh, 760px);
+    max-height: 760px;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 18px 55px rgba(12, 32, 55, .12);
+}
+
+.intro-hero-photo {
+    transform: scale(1.015);
+    transition: transform 1s ease;
+}
+
+.intro-hero:hover .intro-hero-photo {
+    transform: scale(1.045);
+}
+
+.intro-hero-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(5, 20, 38, .94) 0%,
+        rgba(5, 24, 45, .78) 48%,
+        rgba(5, 24, 45, .22) 100%
+    );
+}
+
+.intro-hero-content {
+    max-width: 900px;
+}
+
+.intro-hero-content h1 {
+    max-width: 820px;
+    font-weight: 750;
+    letter-spacing: -1.8px;
+    text-shadow: 0 3px 18px rgba(0,0,0,.18);
+}
+
+.intro-hero-content p {
+    max-width: 680px;
+}
+
+.intro-hero-button {
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.16);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.intro-hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0,0,0,.2);
+}
+
+.intro-guide {
+    margin-top: 65px;
+}
+
+.intro-guide-card {
+    border-radius: 18px;
+    border-color: #e5ebf2;
+    box-shadow: 0 10px 30px rgba(25, 45, 70, .055);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.intro-guide-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(25, 45, 70, .10);
+}
+
+.intro-guide-card > img {
+    object-fit: cover;
+}
+
+.stat-card,
+.content-panel,
+.assistant-panel {
+    border: 1px solid #e7edf4;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 9px 28px rgba(25, 45, 70, .045);
+}
+
+.stat-card {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(25, 45, 70, .09);
+}
+
+.content-panel,
+.assistant-panel {
+    overflow: hidden;
+}
+
+.quick-access > * {
+    border-radius: 14px;
+}
+
+.user-footer {
+    color: #778394;
+}
+
+@media (max-width: 760px) {
+    .intro-hero {
+        height: auto;
+        min-height: 590px;
+        max-height: none;
+    }
+
+    .intro-hero-content {
+        padding: 55px 0 90px;
+    }
+
+    .intro-hero-content h1 {
+        font-size: clamp(36px, 9vw, 50px);
+        letter-spacing: -1px;
+    }
+
+    .intro-hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 20, 38, .91),
+            rgba(5, 24, 45, .60)
+        );
+    }
+
+    .intro-guide {
+        margin-top: 42px;
+    }
+
+    .stat-card,
+    .content-panel,
+    .assistant-panel {
+        border-radius: 14px;
+    }
+}
+
+
+/* LABSTOCK VIEWER DASHBOARD REDESIGN */
+
+/* Dashboard bukan halaman Home */
+.user-app .intro-hero,
+.user-app .intro-guide {
+    display: none !important;
+}
+
+.user-app .dashboard-content {
+    padding: 30px clamp(18px, 3vw, 42px) !important;
+    max-width: 1600px;
+    margin: 0 auto;
+    background: #f5f7fb;
+    min-height: calc(100vh - 150px);
+}
+
+.user-app .section-block {
+    margin: 0 0 28px !important;
+}
+
+.user-app .section-block:first-of-type::before {
+    content: "Ringkasan Dashboard";
+    display: block;
+    font-size: 27px;
+    font-weight: 750;
+    color: #17243a;
+    margin: 0 0 8px;
+}
+
+.user-app .section-block:first-of-type::after {
+    content: "Pantau kondisi inventaris dan aktivitas laboratorium.";
+    display: block;
+    color: #718096;
+    font-size: 14px;
+    margin: -2px 0 22px;
+}
+
+.user-app .stat-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px !important;
+}
+
+.user-app .stat-card {
+    background: #fff !important;
+    border: 1px solid #e7edf5 !important;
+    border-radius: 18px !important;
+    padding: 24px !important;
+    box-shadow: 0 8px 24px rgba(25, 45, 75, .05) !important;
+}
+
+.user-app .dashboard-columns {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    gap: 22px !important;
+    align-items: start;
+}
+
+.user-app .content-panel {
+    background: #fff !important;
+    border: 1px solid #e7edf5 !important;
+    border-radius: 18px !important;
+    padding: 24px !important;
+    box-shadow: 0 8px 24px rgba(25, 45, 75, .05) !important;
+}
+
+.user-app .quick-access {
+    margin-top: 24px !important;
+}
+
+.user-app .user-nav {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px !important;
+}
+
+.user-app .user-nav-link {
+    white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+    .user-app .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .user-app .dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .user-app .dashboard-content {
+        padding: 18px 14px !important;
+    }
+
+    .user-app .stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* END LABSTOCK VIEWER DASHBOARD REDESIGN */
+
+/* LABSTOCK HEADER AND SPACING REFINEMENT */
+
+/* Header: satu baris di desktop */
+.user-app .user-sidebar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 18px !important;
+    min-height: 96px;
+    padding: 14px clamp(20px, 4vw, 64px) !important;
+}
+
+.user-app .user-brand {
+    flex: 0 0 auto !important;
+    margin-right: 12px;
+}
+
+.user-app .user-nav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+}
+
+.user-app .user-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.user-app .user-nav-link {
+    flex: 0 0 auto !important;
+    padding: 11px 13px !important;
+    white-space: nowrap !important;
+    font-size: 14px;
+}
+
+.user-app .user-sidebar > * {
+    min-width: 0;
+}
+
+/* Area dashboard */
+.user-app .dashboard-content {
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 34px clamp(20px, 3vw, 48px) 48px !important;
+}
+
+.user-app .section-block {
+    margin-bottom: 26px !important;
+}
+
+.user-app .stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+}
+
+.user-app .stat-card {
+    min-width: 0;
+    min-height: 260px;
+    padding: 26px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.user-app .dashboard-columns {
+    gap: 20px !important;
+    margin-top: 24px;
+}
+
+.user-app .content-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .user-app .user-sidebar {
+        flex-wrap: wrap !important;
+    }
+
+    .user-app .user-nav {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .user-app .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .user-app .user-sidebar {
+        padding: 14px 16px !important;
+        gap: 10px !important;
+    }
+
+    .user-app .user-nav {
+        padding-bottom: 5px;
+    }
+
+    .user-app .dashboard-content {
+        padding: 22px 14px 32px !important;
+    }
+
+    .user-app .stat-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .user-app .stat-card {
+        min-height: 210px;
+    }
+}
+
+/* END LABSTOCK HEADER AND SPACING REFINEMENT */
+
+/* LABSTOCK ENTERPRISE VISUAL UPGRADE */
+
+/* Dashboard workspace */
+.user-app .dashboard-content {
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 30px clamp(20px, 3vw, 48px) 50px !important;
+    background: #f3f6fb;
+}
+
+/* Foto banner enterprise */
+.user-app .intro-hero {
+    display: flex !important;
+    position: relative !important;
+    height: 300px !important;
+    min-height: 300px !important;
+    max-height: 300px !important;
+    margin: 0 0 30px !important;
+    overflow: hidden !important;
+    border-radius: 22px !important;
+    isolation: isolate;
+    box-shadow: 0 16px 40px rgba(20, 39, 65, .15);
+}
+
+.user-app .intro-hero-photo {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 42% !important;
+}
+
+.user-app .intro-hero-overlay {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(
+        90deg,
+        rgba(9, 25, 46, .94) 0%,
+        rgba(9, 25, 46, .78) 48%,
+        rgba(9, 25, 46, .18) 100%
+    ) !important;
+}
+
+.user-app .intro-hero-content {
+    position: relative !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    padding: 35px clamp(24px, 4vw, 56px) !important;
+    color: #fff !important;
+}
+
+.user-app .intro-hero-content h1,
+.user-app .intro-hero-content p {
+    display: none !important;
+}
+
+.user-app .intro-hero-content::before {
+    content: "PUSAT KENDALI INVENTARIS";
+    display: block;
+    margin-bottom: 14px;
+    color: #b9d9ff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.user-app .intro-hero-content::after {
+    content: "Kelola laboratorium dengan lebih terukur dan efisien.";
+    display: block;
+    max-width: 520px;
+    margin-top: 12px;
+    color: rgba(255,255,255,.88);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.user-app .intro-hero-content a {
+    margin-top: 20px !important;
+    border-radius: 10px !important;
+}
+
+/* Hilangkan elemen panduan bergaya landing page */
+.user-app .intro-guide {
+    display: none !important;
+}
+
+.user-app .intro-hero-caption {
+    display: none !important;
+}
+
+/* Heading dashboard */
+.user-app .section-block:first-of-type::before {
+    content: "RINGKASAN OPERASIONAL";
+    display: block;
+    margin-bottom: 9px;
+    color: #66809e;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.user-app .section-block:first-of-type::after {
+    content: "Pantau inventaris, transaksi, dan aktivitas akun dalam satu tempat.";
+    display: block;
+    margin: 8px 0 22px;
+    color: #77869a;
+    font-size: 14px;
+}
+
+/* Statistik */
+.user-app .stat-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+}
+
+.user-app .stat-card {
+    min-height: 205px !important;
+    padding: 24px !important;
+    background: #fff !important;
+    border: 1px solid #e5ebf3 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 26px rgba(30, 55, 85, .055) !important;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.user-app .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(30, 55, 85, .10) !important;
+}
+
+/* Panel aktivitas */
+.user-app .dashboard-columns {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr) !important;
+    gap: 20px !important;
+    margin-top: 24px !important;
+}
+
+.user-app .content-panel {
+    min-width: 0;
+    padding: 24px !important;
+    background: #fff !important;
+    border: 1px solid #e5ebf3 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 26px rgba(30, 55, 85, .05) !important;
+}
+
+/* Quick access */
+.user-app .quick-access {
+    margin-top: 24px !important;
+}
+
+/* Navigasi */
+.user-app .user-sidebar {
+    min-height: 82px !important;
+    padding: 12px clamp(18px, 3vw, 42px) !important;
+    gap: 12px !important;
+}
+
+.user-app .user-nav {
+    min-width: 0;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+}
+
+.user-app .user-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.user-app .user-nav-link {
+    flex: 0 0 auto !important;
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+}
+
+/* Responsif */
+@media (max-width: 1050px) {
+    .user-app .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .user-app .dashboard-columns {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .user-app .dashboard-content {
+        padding: 18px 14px 30px !important;
+    }
+
+    .user-app .intro-hero {
+        height: 260px !important;
+        min-height: 260px !important;
+        max-height: 260px !important;
+        border-radius: 16px !important;
+    }
+
+    .user-app .intro-hero-content {
+        padding: 24px !important;
+    }
+
+    .user-app .intro-hero-content::after {
+        font-size: 13px;
+    }
+
+    .user-app .stat-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .user-app .stat-card {
+        min-height: 175px !important;
+    }
+}
+
+/* END LABSTOCK ENTERPRISE VISUAL UPGRADE */
+
+/* DASHBOARD: HAPUS HERO BANNER */
+.user-app .intro-hero,
+.user-app .intro-hero-photo,
+.user-app .intro-hero-overlay,
+.user-app .intro-hero-content,
+.user-app .intro-hero-caption,
+.user-app .intro-guide {
+    display: none !important;
+}
+
+/* Rapikan jarak setelah banner dihapus */
+.user-app .dashboard-content {
+    padding-top: 30px !important;
+}
+
+/* END DASHBOARD HERO REMOVAL */
+
+/* LABSTOCK FINAL ENTERPRISE DASHBOARD */
+
+/* Background foto laboratorium */
+.user-app .intro-hero {
+    display: flex !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 390px !important;
+    min-height: 390px !important;
+    max-height: 390px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    isolation: isolate;
+    box-shadow: none !important;
+}
+
+.user-app .intro-hero-photo {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 42% !important;
+}
+
+.user-app .intro-hero-overlay {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 30, 62, .88),
+        rgba(8, 30, 62, .55) 55%,
+        rgba(8, 30, 62, .12)
+    ) !important;
+}
+
+.user-app .intro-hero-content {
+    display: flex !important;
+    position: relative !important;
+    z-index: 2 !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    max-width: 850px !important;
+    padding: 35px clamp(24px, 4vw, 64px) 100px !important;
+    color: #fff !important;
+}
+
+.user-app .intro-hero-content::before {
+    content: "RINGKASAN OPERASIONAL" !important;
+    display: block !important;
+    color: #c8e2ff !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 15px !important;
+}
+
+.user-app .intro-hero-content h1 {
+    display: block !important;
+    color: #fff !important;
+    font-size: clamp(32px, 4vw, 54px) !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+    max-width: 760px;
+}
+
+.user-app .intro-hero-content p {
+    display: block !important;
+    color: rgba(255,255,255,.92) !important;
+    font-size: 16px !important;
+    margin-top: 14px !important;
+}
+
+.user-app .intro-hero-content a {
+    display: none !important;
+}
+
+.user-app .intro-hero-content::after,
+.user-app .intro-hero-caption {
+    display: none !important;
+}
+
+/* Sembunyikan panduan Home */
+.user-app .intro-guide {
+    display: none !important;
+}
+
+/* Area dashboard menyatu dengan banner */
+.user-app .dashboard-content {
+    padding: 0 38px 42px !important;
+    max-width: 1800px !important;
+    margin: 0 auto !important;
+    background: #f1f5fd !important;
+}
+
+/* Statistik berada di depan foto */
+.user-app .section-block {
+    position: relative !important;
+    z-index: 3 !important;
+    margin-top: -65px !important;
+    margin-bottom: 25px !important;
+}
+
+.user-app .section-block:first-of-type::before,
+.user-app .section-block:first-of-type::after {
+    display: none !important;
+    content: none !important;
+}
+
+.user-app .stat-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+}
+
+.user-app .stat-card {
+    min-height: 210px !important;
+    padding: 25px !important;
+    background: rgba(255,255,255,.97) !important;
+    border: 1px solid #e4ecf7 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 35px rgba(32, 65, 112, .12) !important;
+    backdrop-filter: blur(12px);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.user-app .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(32, 65, 112, .16) !important;
+}
+
+/* Aktivitas dan asisten */
+.user-app .dashboard-columns {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr) !important;
+    gap: 22px !important;
+    margin-top: 24px !important;
+}
+
+.user-app .content-panel {
+    min-width: 0;
+    padding: 24px !important;
+    background: #fff !important;
+    border: 1px solid #e4ecf7 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 28px rgba(32, 65, 112, .07) !important;
+}
+
+/* Akses cepat */
+.user-app .quick-access {
+    margin-top: 24px !important;
+}
+
+/* Responsive */
+@media(max-width: 1050px) {
+    .user-app .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .user-app .dashboard-columns {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media(max-width: 600px) {
+    .user-app .intro-hero {
+        height: 310px !important;
+        min-height: 310px !important;
+        max-height: 310px !important;
+    }
+
+    .user-app .intro-hero-content {
+        padding: 25px 20px 85px !important;
+    }
+
+    .user-app .dashboard-content {
+        padding: 0 14px 30px !important;
+    }
+
+    .user-app .section-block {
+        margin-top: -55px !important;
+    }
+
+    .user-app .stat-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* END LABSTOCK FINAL ENTERPRISE DASHBOARD */
+
+
+/* LABSTOCK SMOOTH ENTERPRISE REFINEMENT */
+
+/* Hero foto laboratorium */
+.user-app .intro-hero {
+    position: relative !important;
+    display: block !important;
+    height: 350px !important;
+    min-height: 350px !important;
+    max-height: 350px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    background: #102d4c;
+    isolation: isolate;
+}
+
+.user-app .intro-hero-photo {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 38% !important;
+    transform: scale(1.015);
+}
+
+.user-app .intro-hero-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    background:
+        linear-gradient(90deg,
+            rgba(9, 31, 57, .88) 0%,
+            rgba(9, 31, 57, .62) 48%,
+            rgba(9, 31, 57, .12) 100%),
+        linear-gradient(0deg,
+            rgba(9, 31, 57, .25),
+            transparent 55%) !important;
+}
+
+/* Hilangkan seluruh teks lama agar tidak bertumpuk */
+.user-app .intro-hero-content {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 35px clamp(24px, 5vw, 75px) 80px !important;
+    color: #fff !important;
+}
+
+.user-app .intro-hero-content > * {
+    display: none !important;
+}
+
+.user-app .intro-hero-content::before {
+    content: "LABSTOCK  /  ENTERPRISE WORKSPACE";
+    display: block !important;
+    color: #c6e1ff !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2.5px !important;
+    margin-bottom: 18px !important;
+}
+
+.user-app .intro-hero-content::after {
+    content: "Pusat Kendali Inventaris";
+    display: block !important;
+    color: #fff !important;
+    font-family: Georgia, serif !important;
+    font-size: clamp(34px, 4.2vw, 58px) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.8px !important;
+    max-width: 760px !important;
+}
+
+.user-app .intro-hero-caption,
+.user-app .intro-guide {
+    display: none !important;
+}
+
+/* Hilangkan heading lama yang menumpuk dengan banner */
+.user-app .section-block:first-of-type > h1,
+.user-app .section-block:first-of-type > h2,
+.user-app .section-block:first-of-type > h3,
+.user-app .section-block:first-of-type > .section-heading,
+.user-app .section-block:first-of-type > .section-title,
+.user-app .section-block:first-of-type > .section-eyebrow {
+    display: none !important;
+}
+
+.user-app .section-block:first-of-type::before,
+.user-app .section-block:first-of-type::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Transisi foto ke statistik */
+.user-app .dashboard-content {
+    max-width: none !important;
+    padding: 0 clamp(18px, 3.5vw, 56px) 48px !important;
+    background: linear-gradient(180deg, #edf4ff 0%, #f5f8fd 48%, #f5f8fd 100%) !important;
+}
+
+.user-app .section-block {
+    position: relative !important;
+    z-index: 3 !important;
+    margin-top: -52px !important;
+    margin-bottom: 28px !important;
+}
+
+.user-app .stat-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+}
+
+.user-app .stat-card {
+    min-height: 205px !important;
+    border: 1px solid rgba(222, 233, 248, .9) !important;
+    border-radius: 20px !important;
+    background: rgba(255, 255, 255, .97) !important;
+    box-shadow: 0 10px 30px rgba(35, 67, 110, .075) !important;
+    transition: transform .25s ease, box-shadow .25s ease !important;
+}
+
+.user-app .stat-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 16px 34px rgba(35, 67, 110, .12) !important;
+}
+
+/* Panel bawah */
+.user-app .dashboard-columns {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr) !important;
+    gap: 22px !important;
+    margin-top: 24px !important;
+}
+
+.user-app .content-panel {
+    border: 1px solid #e5edf8 !important;
+    border-radius: 20px !important;
+    background: #fff !important;
+    box-shadow: 0 8px 26px rgba(35, 67, 110, .055) !important;
+    transition: box-shadow .25s ease !important;
+}
+
+.user-app .content-panel:hover {
+    box-shadow: 0 13px 30px rgba(35, 67, 110, .09) !important;
+}
+
+/* Navigasi tetap rapi */
+.user-app .user-nav {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+}
+
+.user-app .user-nav::-webkit-scrollbar {
+    display: none;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+    .user-app .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .user-app .dashboard-columns {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .user-app .intro-hero {
+        height: 285px !important;
+        min-height: 285px !important;
+        max-height: 285px !important;
+    }
+
+    .user-app .intro-hero-content {
+        padding: 25px 20px 70px !important;
+    }
+
+    .user-app .intro-hero-content::after {
+        font-size: 35px !important;
+    }
+
+    .user-app .dashboard-content {
+        padding: 0 14px 30px !important;
+    }
+
+    .user-app .section-block {
+        margin-top: -38px !important;
+    }
+
+    .user-app .stat-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* END LABSTOCK SMOOTH ENTERPRISE REFINEMENT */
+

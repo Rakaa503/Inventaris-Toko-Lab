@@ -73,7 +73,8 @@ $stockPercent = $selectedMinimum > 0
 
         <nav class="side-nav" aria-label="Navigasi utama">
             <span class="nav-caption">Workspace</span>
-            <a class="nav-link active" href="<?= e(url()) ?>">Ikhtisar</a>
+            <a class="nav-link" href="<?= e(url('/')) ?>">Home</a>
+            <a class="nav-link active" href="<?= e(url('dashboard')) ?>">Ikhtisar</a>
             <a class="nav-link" href="#inventory">Inventaris</a>
             <a class="nav-link" href="#categories">Kategori</a>
             <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
@@ -103,7 +104,8 @@ $stockPercent = $selectedMinimum > 0
     <main class="main-content">
         <header class="topbar">
             <nav class="top-nav" aria-label="Navigasi halaman">
-                <a class="top-nav-link active" href="<?= e(url()) ?>">Ikhtisar</a>
+                <a class="top-nav-link" href="<?= e(url('/')) ?>">Home</a>
+                <a class="top-nav-link active" href="<?= e(url('dashboard')) ?>">Ikhtisar</a>
                 <a class="top-nav-link" href="#inventory">Inventaris</a>
                 <?php if (in_array($user->role, ['admin', 'petugas'], true)): ?>
 <a class="top-nav-link" href="<?= e(url('transactions')) ?>">Transaksi</a>
