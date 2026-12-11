@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 $pageTitle = $pageTitle ?? 'LabStock';
 $description = $description ?? 'Sistem inventaris laboratorium.';
+$isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -24,21 +25,33 @@ $description = $description ?? 'Sistem inventaris laboratorium.';
             </a>
 
             <nav class="main-nav" aria-label="Navigasi utama">
-                <a href="<?= e(url('catalog')) ?>">Katalog</a>
-                <a href="<?= e(url('#fitur')) ?>">Fitur</a>
-                <a href="<?= e(url('#tentang')) ?>">Tentang</a>
-            </nav>
+    <a href="<?= e(url('/')) ?>">Home</a>
+    <a href="<?= e(url('catalog')) ?>">Katalog</a>
+    <a href="<?= e(url('#penggunaan')) ?>">Cara Penggunaan</a>
+    <a href="<?= e(url('#tentang')) ?>">Tentang</a>
+</nav>
 
             <div class="header-actions">
-                <a class="login-link" href="<?= e(url('cart')) ?>">Keranjang</a>
-                <a class="login-link" href="<?= e(url('cart')) ?>">Keranjang</a>
-                <a class="login-link" href="<?= e(url('login')) ?>">
-                    Masuk
-                </a>
-                <a class="button button-small" href="<?= e(url('register')) ?>">
-                    Daftar
-                </a>
-            </div>
+    <?php if ($isLoggedIn): ?>
+        <a class="login-link" href="<?= e(url('cart')) ?>">
+            Keranjang
+        </a>
+        <a class="button button-small dashboard-nav-link"
+           href="<?= e(url('dashboard')) ?>">
+            Dashboard
+        </a>
+    <?php else: ?>
+        <a class="login-link" href="<?= e(url('cart')) ?>">
+            Keranjang
+        </a>
+        <a class="login-link" href="<?= e(url('login')) ?>">
+            Masuk
+        </a>
+        <a class="button button-small" href="<?= e(url('register')) ?>">
+            Daftar
+        </a>
+    <?php endif; ?>
+</div>
         </div>
     </header>
 

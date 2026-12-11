@@ -1,93 +1,98 @@
 <?php
-
-declare(strict_types=1);
 ?>
-<section class="hero">
-    <div class="hero-inner">
-        <div class="eyebrow">
-            <span class="status-dot"></span>
-            INVENTORY MANAGEMENT SYSTEM
+
+<section class="landing-slide landing-about" id="tentang">
+    <div class="landing-overlay"></div>
+    <div class="landing-inner">
+        <span class="landing-kicker">LABSTOCK · LABORATORY MANAGEMENT</span>
+        <h1>Laboratorium lebih tertata.<br><span>Inventaris lebih terkendali.</span></h1>
+        <p>
+            Platform pengelolaan inventaris laboratorium untuk
+            memantau ketersediaan barang, kondisi inventaris,
+            transaksi, dan aktivitas operasional dalam satu sistem.
+        </p>
+        <div class="landing-actions">
+            <a class="landing-button" href="<?= e(url('login')) ?>">Mulai menggunakan LabStock →</a>
+            <a class="landing-outline" href="#penggunaan">Pelajari cara penggunaan</a>
         </div>
+        <span class="landing-counter">01 / 03 · TENTANG LABSTOCK</span>
+    </div>
+</section>
 
-        <h1>
-            Kelola inventaris lab.
-            <span>Lebih terstruktur.</span>
-        </h1>
-
-        <p class="hero-description">
-            LabStock membantu pengelolaan barang laboratorium,
-            pemantauan stok, pencatatan transaksi, dan administrasi
-            dalam satu sistem yang terintegrasi.
+<section class="landing-slide landing-usage" id="penggunaan">
+    <div class="landing-overlay"></div>
+    <div class="landing-inner">
+        <span class="landing-kicker">PANDUAN PENGGUNAAN</span>
+        <h2>Mulai dari kebutuhan,<br><span>hingga barang diterima.</span></h2>
+        <p>
+            Ikuti alur sederhana untuk menemukan barang laboratorium
+            dan melakukan pemesanan melalui LabStock.
         </p>
 
-        <div class="hero-actions">
-            <a class="button" href="<?= e(url('login')) ?>">
-                Masuk ke LabStock <span aria-hidden="true">→</span>
-            </a>
-            <a class="button button-secondary" href="#fitur">Pelajari fitur</a>
+        <div class="landing-steps">
+            <article>
+                <span>01</span>
+                <h3>Masuk ke sistem</h3>
+                <p>Gunakan akun yang telah terdaftar untuk mengakses layanan.</p>
+            </article>
+            <article>
+                <span>02</span>
+                <h3>Jelajahi katalog</h3>
+                <p>Cari barang, lihat informasi produk, harga, dan stok tersedia.</p>
+            </article>
+            <article>
+                <span>03</span>
+                <h3>Masukkan keranjang</h3>
+                <p>Pilih jumlah barang sesuai kebutuhan dan ketersediaan stok.</p>
+            </article>
+            <article>
+                <span>04</span>
+                <h3>Lanjutkan pesanan</h3>
+                <p>Periksa kembali barang sebelum melanjutkan proses pemesanan.</p>
+            </article>
         </div>
 
-        <div class="hero-note">
-            <span>✓</span> Satu sistem untuk pengelolaan inventaris laboratorium
+        <div class="landing-actions">
+            <a class="landing-button" href="<?= e(url('catalog')) ?>">Lihat katalog barang →</a>
+            <a class="landing-outline" href="#pembayaran">Lanjut ke simulasi pembayaran</a>
         </div>
+        <span class="landing-counter">02 / 03 · CARA PENGGUNAAN</span>
     </div>
 </section>
 
-<section class="features-section" id="fitur">
-    <div class="section-heading">
-        <span class="section-label">KEMAMPUAN SISTEM</span>
-        <h2>Semua kebutuhan inventaris dalam satu tempat.</h2>
-        <p>Dirancang untuk membantu operasional laboratorium sehari-hari.</p>
-    </div>
+<section class="landing-slide landing-payment" id="pembayaran">
+    <div class="landing-overlay"></div>
+    <div class="landing-inner">
+        <span class="landing-kicker">PAYMENT GATEWAY · DEMONSTRASI</span>
+        <h2>Kenali proses pembayaran<br><span>sebelum transaksi sebenarnya.</span></h2>
+        <p>
+            Pelajari gambaran proses pembayaran digital melalui
+            demonstrasi alur checkout, pemilihan metode pembayaran,
+            dan konfirmasi status transaksi.
+        </p>
 
-    <div class="feature-grid">
-        <article class="feature-card">
-            <div class="feature-icon">▦</div>
-            <h3>Manajemen inventaris</h3>
-            <p>Catat dan kelola barang, informasi stok, kondisi, serta kategori inventaris.</p>
-        </article>
-        <article class="feature-card">
-            <div class="feature-icon">⇄</div>
-            <h3>Transaksi barang</h3>
-            <p>Dokumentasikan aktivitas barang masuk dan keluar secara terorganisir.</p>
-        </article>
-        <article class="feature-card">
-            <div class="feature-icon">◷</div>
-            <h3>Pemantauan stok</h3>
-            <p>Identifikasi stok rendah dan kondisi barang yang membutuhkan perhatian.</p>
-        </article>
-        <article class="feature-card">
-            <div class="feature-icon">▤</div>
-            <h3>Laporan operasional</h3>
-            <p>Bantu proses pemantauan dan evaluasi aktivitas inventaris laboratorium.</p>
-        </article>
-        <article class="feature-card">
-            <div class="feature-icon">♙</div>
-            <h3>Manajemen pengguna</h3>
-            <p>Pengelolaan akses berdasarkan peran dan tanggung jawab pengguna.</p>
-        </article>
-        <article class="feature-card">
-            <div class="feature-icon">⌑</div>
-            <h3>Keamanan akses</h3>
-            <p>Autentikasi, validasi permintaan, dan pembatasan akses sesuai hak pengguna.</p>
-        </article>
-    </div>
-</section>
+        <div class="payment-demo">
+            <div class="payment-demo-heading">
+                <span>LABSTOCK PAYMENT FLOW</span>
+                <span class="demo-badge">MODE SIMULASI</span>
+            </div>
+            <div class="payment-flow">
+                <div><span>01</span><strong>Checkout</strong><small>Periksa pesanan</small></div>
+                <span class="payment-arrow">→</span>
+                <div><span>02</span><strong>Pilih metode</strong><small>QRIS / Transfer</small></div>
+                <span class="payment-arrow">→</span>
+                <div><span>03</span><strong>Konfirmasi</strong><small>Status pembayaran</small></div>
+            </div>
+            <p class="payment-disclaimer">
+                Ini hanya ilustrasi edukasi. Belum terhubung dengan penyedia
+                payment gateway dan tidak memproses uang sungguhan.
+            </p>
+        </div>
 
-<section class="about-section" id="tentang">
-    <div>
-        <span class="section-label">TENTANG LABSTOCK</span>
-        <h2>Operasional laboratorium yang lebih tertata.</h2>
+        <div class="landing-actions">
+            <a class="landing-button" href="<?= e(url('login')) ?>">Masuk ke LabStock →</a>
+            <a class="landing-outline" href="#tentang">Kembali ke awal</a>
+        </div>
+        <span class="landing-counter">03 / 03 · SIMULASI PAYMENT GATEWAY</span>
     </div>
-    <p>
-        LabStock merupakan aplikasi pengelolaan inventaris laboratorium
-        dengan pendekatan terintegrasi. Informasi barang, transaksi,
-        dan pengguna dikelola dalam satu aplikasi.
-    </p>
-</section>
-
-<section class="closing-section">
-    <h2>Siap mengelola inventaris?</h2>
-    <p>Masuk untuk mengakses sistem inventaris laboratorium.</p>
-    <a class="button" href="<?= e(url('login')) ?>">Masuk ke sistem →</a>
 </section>

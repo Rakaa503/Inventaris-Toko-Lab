@@ -28,6 +28,11 @@ $app->post('/logout', static function () use ($makeAuthController): void {
 });
 
 $app->get('/', static function (): void {
+    // Home selalu menjadi halaman publik.
+    (new PublicController())->home();
+});
+
+$app->get('/dashboard', static function (): void {
     $pdo = Database::getConnection();
 
     $authService = new AuthService(
@@ -36,16 +41,19 @@ $app->get('/', static function (): void {
 
     $user = $authService->currentUser();
 
+    // Dashboard hanya untuk pengguna yang sudah login.
     if ($user === null) {
-        (new PublicController())->home();
-        return;
+        header('Location: ' . url('login'));
+        exit;
     }
 
+    // Dashboard khusus viewer.
     if ($user->role === 'viewer') {
         (new UserDashboardController())->index($user);
         return;
     }
 
+    // Dashboard admin dan petugas.
     $roleMiddleware = new RoleMiddleware(['admin', 'petugas']);
 
     $roleMiddleware->handle(
