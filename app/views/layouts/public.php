@@ -21,7 +21,6 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
         <div class="header-inner">
             <a class="brand" href="<?= e(url('/')) ?>">
                 <span class="brand-mark">L</span>
-                <span>LabStock</span>
             </a>
 
             <nav class="main-nav" aria-label="Navigasi utama">
@@ -61,7 +60,7 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <span>© <?= date('Y') ?> LabStock</span>
+            <span>Â© <?= date('Y') ?> LabStock</span>
             <span>Sistem Inventaris Laboratorium</span>
         </div>
     </footer>

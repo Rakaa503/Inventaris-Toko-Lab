@@ -3636,3 +3636,228 @@ body {
 
 /* END LABSTOCK SMOOTH ENTERPRISE REFINEMENT */
 
+
+/* ==========================================
+   LABSTOCK - NAVBAR HORIZONTAL
+   ========================================== */
+
+.user-app > .user-navbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    width: 100% !important;
+    min-height: 76px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 30px !important;
+    padding: 12px clamp(20px, 4vw, 64px) !important;
+    background: rgba(255, 255, 255, .96) !important;
+    border-bottom: 1px solid #e8ebf0 !important;
+    box-shadow: 0 2px 12px rgba(20, 35, 55, .035) !important;
+    backdrop-filter: blur(18px) !important;
+}
+
+.user-app > .user-navbar .user-brand {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 11px !important;
+    color: #17191d !important;
+    text-decoration: none !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+}
+
+.user-app > .user-navbar .user-brand small {
+    display: block !important;
+    margin-top: 3px !important;
+    color: #9298a2 !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+}
+
+.user-app > .user-navbar .brand-symbol {
+    display: grid !important;
+    place-items: center !important;
+    width: 39px !important;
+    height: 39px !important;
+    border-radius: 12px !important;
+    background: #1769e0 !important;
+    color: #fff !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.user-app > .user-navbar .user-nav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(12px, 2.2vw, 32px) !important;
+    overflow: visible !important;
+}
+
+.user-app > .user-navbar .user-nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 10px 0 !important;
+    color: #555d68 !important;
+    background: transparent !important;
+    border: 0 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    transition: color .2s ease !important;
+}
+
+.user-app > .user-navbar .user-nav-link:hover {
+    color: #1769e0 !important;
+}
+
+.user-app > .user-navbar .nav-coming {
+    color: #a5aab2 !important;
+    cursor: not-allowed !important;
+}
+
+.user-app > .user-navbar .profile-menu {
+    position: relative !important;
+    flex: 0 0 auto !important;
+}
+
+.user-app > .user-navbar .profile-menu summary {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    cursor: pointer !important;
+    list-style: none !important;
+}
+
+.user-app > .user-navbar .profile-menu summary::-webkit-details-marker {
+    display: none !important;
+}
+
+.user-app > .user-navbar .profile-menu .avatar {
+    display: grid !important;
+    place-items: center !important;
+    width: 39px !important;
+    height: 39px !important;
+    border-radius: 50% !important;
+    background: #edf3ff !important;
+    color: #1769e0 !important;
+    font-weight: 700 !important;
+}
+
+.user-app > .user-navbar .profile-menu-copy strong,
+.user-app > .user-navbar .profile-menu-copy small {
+    display: block !important;
+}
+
+.user-app > .user-navbar .profile-menu-copy strong {
+    color: #252a32 !important;
+    font-size: 13px !important;
+}
+
+.user-app > .user-navbar .profile-menu-copy small {
+    max-width: 120px !important;
+    overflow: hidden !important;
+    color: #9298a2 !important;
+    font-size: 11px !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.user-app > .user-navbar .profile-chevron {
+    color: #737b87 !important;
+}
+
+.user-app > .user-navbar .profile-dropdown {
+    position: absolute !important;
+    top: calc(100% + 17px) !important;
+    right: 0 !important;
+    width: 230px !important;
+    padding: 15px !important;
+    border: 1px solid #e9edf3 !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 12px 35px rgba(20, 35, 55, .13) !important;
+}
+
+.user-app > .user-navbar .profile-dropdown-info {
+    display: grid !important;
+    gap: 5px !important;
+    padding-bottom: 13px !important;
+    margin-bottom: 13px !important;
+    border-bottom: 1px solid #edf0f4 !important;
+}
+
+.user-app > .user-navbar .profile-dropdown-info strong {
+    color: #252a32 !important;
+    font-size: 13px !important;
+}
+
+.user-app > .user-navbar .profile-dropdown-info small {
+    color: #9298a2 !important;
+    font-size: 11px !important;
+    overflow-wrap: anywhere !important;
+}
+
+.user-app > .user-navbar .logout-button {
+    width: 100% !important;
+    padding: 10px 12px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: #fff1f1 !important;
+    color: #d33b3b !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+.user-app .user-main {
+    width: 100% !important;
+    margin-left: 0 !important;
+}
+
+@media (max-width: 850px) {
+    .user-app > .user-navbar {
+        flex-wrap: wrap !important;
+        gap: 12px 20px !important;
+        padding: 12px 20px !important;
+    }
+
+    .user-app > .user-navbar .user-nav {
+        order: 3 !important;
+        flex-basis: 100% !important;
+        justify-content: flex-start !important;
+        gap: 23px !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+    }
+
+    .user-app > .user-navbar .user-nav::-webkit-scrollbar {
+        display: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .user-app > .user-navbar {
+        padding: 11px 14px !important;
+    }
+
+    .user-app > .user-navbar .profile-menu-copy small {
+        display: none !important;
+    }
+
+    .user-app > .user-navbar .user-nav {
+        gap: 20px !important;
+    }
+
+    .user-app > .user-navbar .user-nav-link {
+        font-size: 12px !important;
+    }
+}
+
+/* END NAVBAR HORIZONTAL */

@@ -1224,3 +1224,133 @@ html {
         font-size: 10px;
     }
 }
+
+
+/* =====================================================
+   APPLE CLEAN CATALOG OVERRIDE
+   Hanya untuk area katalog publik
+   ===================================================== */
+
+.store-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 64px max(32px, calc((100% - 1440px) / 2)) 100px;
+    background: #f5f5f7 !important;
+    color: #1d1d1f !important;
+}
+
+.store-content .store-heading,
+.store-content .store-heading h1,
+.store-content .store-heading h2,
+.store-content h2 {
+    color: #1d1d1f !important;
+}
+
+.store-content .store-eyebrow {
+    color: #06c !important;
+    letter-spacing: .12em;
+}
+
+.store-content .store-result {
+    color: #6e6e73 !important;
+}
+
+.store-content .store-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 34px;
+}
+
+.store-content .store-categories a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid #e5e5ea;
+    border-radius: 999px;
+    background: #fff;
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.store-content .store-categories a:hover {
+    background: #e9e9ed;
+    border-color: #d2d2d7;
+}
+
+.store-content .store-categories a.active,
+.store-content .store-categories a[aria-current="page"] {
+    background: #1d1d1f;
+    border-color: #1d1d1f;
+    color: #fff;
+}
+
+.store-content hr {
+    border: 0;
+    border-top: 1px solid #d2d2d7;
+    margin: 36px 0 48px;
+}
+
+.store-content .product-card {
+    overflow: hidden;
+    border: 1px solid #e8e8ed;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .035);
+}
+
+.store-content .product-image {
+    background: #f5f5f7;
+}
+
+.store-content .product-info {
+    background: #fff;
+    color: #1d1d1f;
+}
+
+.store-content .product-info h3 {
+    color: #1d1d1f;
+}
+
+.store-content .product-description,
+.store-content .product-code,
+.store-content .product-category {
+    color: #6e6e73;
+}
+
+.store-content .store-empty {
+    border: 1px solid #e8e8ed;
+    border-radius: 22px;
+    background: #fff;
+    color: #1d1d1f;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .025);
+}
+
+.store-content .store-empty h2,
+.store-content .store-empty h3,
+.store-content .store-empty p {
+    color: #1d1d1f;
+}
+
+@media (max-width: 640px) {
+    .store-content {
+        padding: 42px 20px 64px;
+    }
+
+    .store-content .store-categories {
+        gap: 9px;
+    }
+
+    .store-content .store-categories a {
+        min-height: 40px;
+        padding: 0 16px;
+        font-size: 13px;
+    }
+}

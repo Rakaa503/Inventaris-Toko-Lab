@@ -24,66 +24,42 @@ $paymentLabels = [
 </head>
 <body>
 <div class="user-app">
-    <aside class="user-sidebar">
-        <a class="user-brand" href="<?= e(url('/')) ?>">
-            <span class="brand-symbol">L</span>
-            <span>LabStock<small>Laboratory System</small></span>
-        </a>
+    <header class="user-navbar">
+    <a class="user-brand" href="<?= e(url('/')) ?>">
+        <span>LabStock</span>
+    </a>
 
-        <div class="sidebar-caption">WORKSPACE</div>
-        <nav class="user-nav">
-            <a class="user-nav-link" href="<?= e(url('/')) ?>">Home</a>
-            <a class="user-nav-link active" href="<?= e(url('dashboard')) ?>">
-                <span>⌂</span> Dashboard
-            </a>
-            <a class="user-nav-link" href="<?= e(url('catalog')) ?>">
-                <span>◇</span> Katalog Barang
-            </a>
-            <a class="user-nav-link" href="<?= e(url('cart')) ?>">
-                <span>⇄</span> Keranjang
-            </a>
-            <span class="user-nav-link nav-coming">
-                <span>▤</span> Transaksi
-                <small>Segera hadir</small>
+    <nav class="user-nav" aria-label="Navigasi utama">
+        <a class="user-nav-link" href="<?= e(url('/')) ?>">Artikel</a>
+        <a class="user-nav-link" href="<?= e(url('catalog')) ?>">Katalog</a>
+        <a class="user-nav-link" href="<?= e(url('dashboard')) ?>">Dashboard</a>
+    </nav>
+
+    <details class="profile-menu">
+        <summary>
+            <span class="avatar"><?= e(strtoupper(substr($user->name, 0, 1))) ?></span>
+            <span class="profile-menu-copy">
+                <strong>Profil Saya</strong>
+                <small><?= e($user->name) ?></small>
             </span>
-            <span class="user-nav-link nav-coming">
-                <span>▣</span> Pembayaran
-                <small>Segera hadir</small>
-            </span>
-        </nav>
+            <span class="profile-chevron">⌄</span>
+        </summary>
 
-        <div class="sidebar-caption assistant-caption">ASISTEN</div>
-        <nav class="user-nav">
-            <a class="user-nav-link" href="#assistant">
-                <span>✧</span> Robot Asisten
-            </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="sidebar-user">
-                <span class="avatar"><?= e(strtoupper(substr($user->name, 0, 1))) ?></span>
-                <span class="sidebar-user-copy">
-                    <strong><?= e($user->name) ?></strong>
-                    <small><?= e($user->email) ?></small>
-                </span>
+        <div class="profile-dropdown">
+            <div class="profile-dropdown-info">
+                <strong><?= e($user->name) ?></strong>
+                <small><?= e($user->email) ?></small>
             </div>
             <form method="POST" action="<?= e(url('logout')) ?>">
                 <?= Csrf::field() ?>
                 <button class="logout-button" type="submit">Keluar dari akun</button>
             </form>
-            <small class="version-label">LabStock v1.0.0 · <?= date('Y') ?></small>
         </div>
-    </aside>
+    </details>
+</header>
 
     <main class="user-main">
-        <header class="user-topbar">
-            <div class="breadcrumb">Workspace <span>/</span> Dashboard</div>
-            <div class="topbar-user">
-                <span class="topbar-date"><?= e(date('d M Y')) ?></span>
-                <span class="avatar"><?= e(strtoupper(substr($user->name, 0, 1))) ?></span>
-                <strong><?= e($user->name) ?></strong>
-            </div>
-        </header>
+        
 
         <div class="dashboard-content">
             <section class="intro-hero">
@@ -173,8 +149,8 @@ $paymentLabels = [
             <section class="section-block">
                 <div class="section-heading">
                     <div>
-                        <span class="eyebrow">RINGKASAN</span>
-                        <h2>Ikhtisar aktivitas</h2>
+                        
+                        
                     </div>
                     <span class="updated-label">Data aktual sistem</span>
                 </div>
