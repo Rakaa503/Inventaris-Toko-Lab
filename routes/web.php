@@ -28,8 +28,8 @@ $app->post('/logout', static function () use ($makeAuthController): void {
 });
 
 $app->get('/', static function (): void {
-    // Home selalu menjadi halaman publik.
-    (new PublicController())->home();
+    header('Location: ' . url('catalog'), true, 302);
+    exit;
 });
 
 $app->get('/dashboard', static function (): void {

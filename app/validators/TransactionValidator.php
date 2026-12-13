@@ -10,7 +10,6 @@ final class TransactionValidator
             $input['item_id'] ?? null,
             FILTER_VALIDATE_INT
         );
-
         $quantity = filter_var(
             $input['quantity'] ?? null,
             FILTER_VALIDATE_INT
