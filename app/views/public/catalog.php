@@ -12,12 +12,6 @@ $formatPrice = static fn ($price): string =>
         <span class="store-eyebrow">LABSTOCK STORE</span>
         <h1>Perlengkapan laboratorium,<br>lebih mudah ditemukan.</h1>
         <p>Jelajahi katalog, periksa ketersediaan, dan pesan kebutuhan laboratorium.</p>
-
-        <form class="store-search" method="GET" action="<?= e(url('catalog')) ?>">
-            <input type="search" name="q" value="<?= e($search) ?>"
-                   placeholder="Cari nama barang atau kode produk...">
-            <button class="store-button" type="submit">Cari produk</button>
-        </form>
     </div>
 </section>
 
@@ -31,9 +25,28 @@ $formatPrice = static fn ($price): string =>
             <span class="store-eyebrow">KOLEKSI PRODUK</span>
             <h2>Katalog laboratorium</h2>
         </div>
-        <span class="store-result"><?= count($products) ?> produk ditemukan</span>
+        <span class="store-result"><?= $totalProducts ?> produk ditemukan</span>
     </div>
 
+    <form class="store-search" method="GET" action="<?= e(url('catalog')) ?>">
+        <?php if ($selectedCategory > 0): ?>
+            <input type="hidden" name="category" value="<?= (int) $selectedCategory ?>">
+        <?php endif; ?>
+
+        <input
+            type="search"
+            name="q"
+            value="<?= e($search ?? '') ?>"
+            placeholder="Cari nama produk, kode, atau deskripsi..."
+            aria-label="Cari produk laboratorium"
+        >
+
+        <?php if (!empty($search)): ?>
+            <a href="<?= e(url('catalog' . ($selectedCategory > 0 ? '?category=' . (int) $selectedCategory : ''))) ?>">
+                Reset
+            </a>
+        <?php endif; ?>
+    </form>
     <nav class="store-categories" aria-label="Filter kategori">
         <a class="<?= $selectedCategory === 0 ? 'active' : '' ?>"
            href="<?= e(url('catalog')) ?>">Semua produk</a>
@@ -89,5 +102,56 @@ $formatPrice = static fn ($price): string =>
                 </article>
             <?php endforeach; ?>
         </div>
+    <?php endif; ?>
+    <?php if ($totalPages > 1): ?>
+        <nav class="store-pagination" aria-label="Navigasi halaman katalog">
+            <?php if ($currentPage > 1): ?>
+                <?php
+                $previousQuery = [
+                    'page' => $currentPage - 1,
+                    'q' => $search,
+                    'category' => $selectedCategory,
+                ];
+                ?>
+                <a class="pagination-arrow"
+                   href="<?= e(url('catalog?' . http_build_query(array_filter($previousQuery, static fn ($value) => $value !== '' && $value !== 0)))) ?>">
+                    &laquo; Sebelumnya
+                </a>
+            <?php endif; ?>
+
+            <?php
+            $startPage = max(1, $currentPage - 2);
+            $endPage = min($totalPages, $currentPage + 2);
+            ?>
+
+            <?php for ($pageNumber = $startPage; $pageNumber <= $endPage; $pageNumber++): ?>
+                <?php
+                $pageQuery = [
+                    'page' => $pageNumber,
+                    'q' => $search,
+                    'category' => $selectedCategory,
+                ];
+                ?>
+                <a class="pagination-number <?= $pageNumber === $currentPage ? 'active' : '' ?>"
+                   href="<?= e(url('catalog?' . http_build_query(array_filter($pageQuery, static fn ($value) => $value !== '' && $value !== 0)))) ?>"
+                   <?= $pageNumber === $currentPage ? 'aria-current="page"' : '' ?>>
+                    <?= $pageNumber ?>
+                </a>
+            <?php endfor; ?>
+
+            <?php if ($currentPage < $totalPages): ?>
+                <?php
+                $nextQuery = [
+                    'page' => $currentPage + 1,
+                    'q' => $search,
+                    'category' => $selectedCategory,
+                ];
+                ?>
+                <a class="pagination-arrow"
+                   href="<?= e(url('catalog?' . http_build_query(array_filter($nextQuery, static fn ($value) => $value !== '' && $value !== 0)))) ?>">
+                    Berikutnya &raquo;
+                </a>
+            <?php endif; ?>
+        </nav>
     <?php endif; ?>
 </section>

@@ -13,21 +13,18 @@ final class CatalogController extends Controller
         $search = trim((string) ($_GET['q'] ?? ''));
         $categoryId = filter_input(INPUT_GET, 'category', FILTER_VALIDATE_INT);
 
-        $sql = "SELECT i.id, i.item_code, i.name, i.description,
-                       i.price, i.image_path, i.quantity,
-                       i.condition_status, c.name AS category_name
-                FROM items i
-                LEFT JOIN categories c ON c.id = i.category_id
-                WHERE i.is_available = 1
-                  AND i.quantity > 0
-                  AND i.condition_status = 'baik'";
+        $whereSql = " FROM items i
+                      LEFT JOIN categories c ON c.id = i.category_id
+                      WHERE i.is_available = 1
+                        AND i.quantity > 0
+                        AND i.condition_status = 'baik'";
 
         $params = [];
 
         if ($search !== '') {
-            $sql .= " AND (i.name LIKE :search_name
-                       OR i.item_code LIKE :search_code
-                       OR i.description LIKE :search_description)";
+            $whereSql .= " AND (i.name LIKE :search_name
+                            OR i.item_code LIKE :search_code
+                            OR i.description LIKE :search_description)";
             $keyword = '%' . $search . '%';
             $params['search_name'] = $keyword;
             $params['search_code'] = $keyword;
@@ -35,14 +32,48 @@ final class CatalogController extends Controller
         }
 
         if (is_int($categoryId) && $categoryId > 0) {
-            $sql .= " AND i.category_id = :category_id";
+            $whereSql .= " AND i.category_id = :category_id";
             $params['category_id'] = $categoryId;
         }
 
-        $sql .= " ORDER BY i.name ASC";
+        // Hitung total produk sesuai filter.
+        $countStatement = $this->pdo->prepare(
+            "SELECT COUNT(*)" . $whereSql
+        );
+        $countStatement->execute($params);
+        $totalProducts = (int) $countStatement->fetchColumn();
+
+        // Maksimal 9 produk per halaman.
+        $perPage = 9;
+        $pageInput = filter_var(
+            $_GET['page'] ?? 1,
+            FILTER_VALIDATE_INT
+        );
+
+        $currentPage = is_int($pageInput) && $pageInput > 0
+            ? $pageInput
+            : 1;
+
+        $totalPages = max(1, (int) ceil($totalProducts / $perPage));
+        $currentPage = min($currentPage, $totalPages);
+        $offset = ($currentPage - 1) * $perPage;
+
+        $sql = "SELECT i.id, i.item_code, i.name, i.description,
+                       i.price, i.image_path, i.quantity,
+                       i.condition_status, c.name AS category_name"
+             . $whereSql
+             . " ORDER BY i.name ASC
+                 LIMIT :limit OFFSET :offset";
 
         $statement = $this->pdo->prepare($sql);
-        $statement->execute($params);
+
+        foreach ($params as $key => $value) {
+            $statement->bindValue(':' . $key, $value, PDO::PARAM_STR);
+        }
+
+        $statement->bindValue(':limit', $perPage, PDO::PARAM_INT);
+        $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $statement->execute();
 
         $categories = $this->pdo->query(
             "SELECT id, name FROM categories ORDER BY name ASC"
@@ -55,10 +86,12 @@ final class CatalogController extends Controller
             'categories' => $categories,
             'search' => $search,
             'selectedCategory' => is_int($categoryId) ? $categoryId : 0,
+            'totalProducts' => $totalProducts,
+            'currentPage' => $currentPage,
+            'totalPages' => $totalPages,
             'cartCount' => array_sum($_SESSION['cart'] ?? []),
         ], 'layouts/public');
     }
-
     public function cart(): void
     {
         $cart = $_SESSION['cart'] ?? [];

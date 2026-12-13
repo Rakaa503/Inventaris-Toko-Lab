@@ -28,8 +28,7 @@ $app->post('/logout', static function () use ($makeAuthController): void {
 });
 
 $app->get('/', static function (): void {
-    header('Location: ' . url('catalog'), true, 302);
-    exit;
+    (new PublicController())->home();
 });
 
 $app->get('/dashboard', static function (): void {
