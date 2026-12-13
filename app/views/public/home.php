@@ -5,14 +5,22 @@
     <div class="landing-overlay"></div>
     <div class="landing-inner">
         <span class="landing-kicker">LABSTOCK · LABORATORY MANAGEMENT</span>
-        <h1>Laboratorium lebih tertata.<br><span>Inventaris lebih terkendali.</span></h1>
-        <p>
-            Platform pengelolaan inventaris laboratorium untuk
-            memantau ketersediaan barang, kondisi inventaris,
-            transaksi, dan aktivitas operasional dalam satu sistem.
-        </p>
+        <?php if (($currentUser ?? null) instanceof User): ?>
+            <h1>Selamat datang kembali,<br><span><?= e($currentUser->name) ?>!</span></h1>
+        <?php else: ?>
+            <h1>Laboratorium lebih tertata.<br><span>Inventaris lebih terkendali.</span></h1>
+            <p>
+                Platform pengelolaan inventaris laboratorium untuk
+                memantau ketersediaan barang, kondisi inventaris,
+                transaksi, dan aktivitas operasional dalam satu sistem.
+            </p>
+        <?php endif; ?>
+
         <div class="landing-actions">
-            <a class="landing-button" href="<?= e(url('login')) ?>">Mulai menggunakan LabStock →</a>
+            <?php if (($currentUser ?? null) instanceof User): ?>
+            <?php else: ?>
+                <a class="landing-button" href="<?= e(url('login')) ?>">Mulai menggunakan LabStock →</a>
+            <?php endif; ?>
             <a class="landing-outline" href="#penggunaan">Pelajari cara penggunaan</a>
         </div>
         <span class="landing-counter">01 / 03 · TENTANG LABSTOCK</span>

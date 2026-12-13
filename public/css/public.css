@@ -2145,3 +2145,151 @@ html {
     transform: translateY(-2px);
 }
 
+
+/* ==========================================
+   LABSTOCK - MODERN NAVBAR SEARCH
+   Hanya mengatur search navbar.
+   Rekomendasi dinamis tetap dipertahankan.
+   ========================================== */
+
+.site-header .header-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 60px;
+    padding: 5px 6px 5px 22px;
+    background: #ffffff !important;
+    border: 1px solid #dce6f2 !important;
+    border-radius: 999px !important;
+    box-shadow: 0 5px 18px rgba(25, 70, 120, .07) !important;
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+.site-header .header-search:hover {
+    border-color: #b8d1ef !important;
+    box-shadow: 0 7px 22px rgba(25, 90, 170, .10) !important;
+}
+
+.site-header .header-search:focus-within {
+    border-color: #3985e8 !important;
+    box-shadow:
+        0 0 0 4px rgba(43, 125, 225, .11),
+        0 8px 24px rgba(25, 90, 170, .10) !important;
+}
+
+.site-header .header-search input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 8px 0 0;
+    background: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #24364b !important;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.site-header .header-search input::placeholder {
+    color: #8997a8 !important;
+    opacity: 1;
+}
+
+.site-header .header-search button {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 48px !important;
+    min-width: 142px;
+    padding: 0 21px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #287fe0, #1260c5) !important;
+    color: #ffffff !important;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1px;
+    cursor: pointer;
+    box-shadow: 0 3px 9px rgba(24, 103, 204, .20);
+    transition:
+        background .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+.site-header .header-search button:hover {
+    background: linear-gradient(135deg, #176dcc, #0d51aa) !important;
+    box-shadow: 0 5px 14px rgba(24, 103, 204, .27);
+    transform: translateY(-1px);
+}
+
+.site-header .header-search button:active {
+    transform: scale(.97);
+}
+
+.site-header .header-search button svg {
+    display: block;
+    flex: 0 0 19px;
+    width: 19px !important;
+    height: 19px !important;
+    fill: none;
+    stroke: #ffffff !important;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.site-header .header-search button span {
+    white-space: nowrap;
+}
+
+@media (max-width: 1050px) {
+    .site-header .header-search {
+        height: 56px;
+        padding-left: 17px;
+    }
+
+    .site-header .header-search button {
+        min-width: 120px;
+        height: 44px !important;
+        padding: 0 16px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .site-header .header-search {
+        width: 100%;
+        height: 54px;
+        padding-left: 16px;
+    }
+
+    .site-header .header-search input {
+        font-size: 14px;
+    }
+
+    .site-header .header-search button {
+        min-width: 108px;
+        height: 42px !important;
+        gap: 7px;
+        padding: 0 13px !important;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header .header-search,
+    .site-header .header-search button {
+        transition: none !important;
+    }
+}
+

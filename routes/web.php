@@ -28,7 +28,23 @@ $app->post('/logout', static function () use ($makeAuthController): void {
 });
 
 $app->get('/', static function (): void {
-    (new PublicController())->home();
+    header('Location: ' . url('catalog'), true, 302);
+    exit;
+});
+$makePublicController = static function (): PublicController {
+    return new PublicController(
+        new AuthService(
+            new UserRepository(Database::getConnection())
+        )
+    );
+};
+
+$app->get('/tentang', static function () use ($makePublicController): void {
+    $makePublicController()->home();
+});
+
+$app->get('/cara-order', static function () use ($makePublicController): void {
+    $makePublicController()->home();
 });
 
 $app->get('/dashboard', static function (): void {

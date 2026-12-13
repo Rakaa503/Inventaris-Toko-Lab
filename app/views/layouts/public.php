@@ -29,13 +29,33 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
     </svg>
 </a>
 
-        <form class="header-search" method="GET" action="<?= e(url('catalog')) ?>">
-            <input id="header-product-search" type="search"
-                name="q"
-                placeholder="Cari produk laboratorium..."
-                aria-label="Cari produk laboratorium"
-            >
-        </form>
+        <?php
+$currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$catalogPath = parse_url(url('catalog'), PHP_URL_PATH) ?: '/';
+$isCatalogPage = rtrim($currentPath, '/') === rtrim($catalogPath, '/');
+?>
+
+<?php if ($isCatalogPage): ?>
+<form class="header-search" method="GET" action="<?= e(url('catalog')) ?>">
+    <input
+        id="header-product-search"
+        type="search"
+        name="q"
+        placeholder="Cari produk laboratorium..."
+        aria-label="Cari produk laboratorium"
+    >
+    <button type="submit" class="header-search-button" aria-label="Cari produk">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"
+                fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="m16 16 5 5"
+                fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round"/>
+        </svg>
+        <span>Cari Produk</span>
+    </button>
+</form>
+<?php endif; ?>
 <nav class="main-nav" aria-label="Navigasi utama">
 
             <details class="nav-dropdown">
@@ -64,7 +84,7 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
                 </summary>
 
                 <div class="nav-dropdown-menu">
-                    <a href="<?= e(url('')) ?>#tentang">Tentang LabStock</a>
+                    <a href="<?= e(url('tentang')) ?>#tentang">Tentang LabStock</a>
                 </div>
             </details>
 
@@ -75,8 +95,8 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
                 </summary>
 
                 <div class="nav-dropdown-menu">
-                    <a href="<?= e(url('')) ?>#penggunaan">Panduan Pemesanan</a>
-                    <a href="<?= e(url('')) ?>#pembayaran">Simulasi Pembayaran</a>
+                    <a href="<?= e(url('cara-order')) ?>#penggunaan">Panduan Pemesanan</a>
+                    <a href="<?= e(url('cara-order')) ?>#pembayaran">Simulasi Pembayaran</a>
                 </div>
             </details>
 
@@ -88,13 +108,8 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
         <?= $content ?>
     </main>
 
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <span>Ã‚Â© <?= date('Y') ?> LabStock</span>
-            <span>Sistem Inventaris Laboratorium</span>
-        </div>
-    </footer>
 
-<script src="<?= e(url('js/dynamic-search.js?v=1')) ?>" defer></script>
+
+<script src="<?= e(url('js/dynamic-search.js?v=2')) ?>" defer></script>
 </body>
 </html>
