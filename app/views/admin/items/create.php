@@ -23,6 +23,10 @@ $currentItem = $item ?? [];
     <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/tailwind.css')) ?>">
     <script src="<?= e(url('js/theme.js')) ?>" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">
 </head>
 <body>
 
@@ -74,7 +78,7 @@ $currentItem = $item ?? [];
             <div class="topbar-actions">
                 <span class="today-label"><?= e(date('d M Y')) ?></span>
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan dark mode" aria-pressed="false">
-                    <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                    <span class="theme-toggle-icon" aria-hidden="true">â—</span>
                     <span class="theme-toggle-label">Tampilan</span>
                 </button>
             </div>
@@ -237,7 +241,7 @@ $currentItem = $item ?? [];
                 <?php endif; ?>
             </section>
             <footer class="app-footer">
-                <span>LabStock · Sistem Inventaris Laboratorium</span>
+                <span>LabStock Â· Sistem Inventaris Laboratorium</span>
                 <span><?= date('Y') ?></span>
             </footer>
         </div>

@@ -22,6 +22,10 @@ $emailValue = is_string($old['email'] ?? null)
     <title>Buat Akun - LabStock</title>
     <link rel="stylesheet" href="<?= e(url('css/auth.css')) ?>">
     <script src="<?= e(url('js/register.js')) ?>" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">
 </head>
 <body>
     <main class="login-layout register-layout">
@@ -30,7 +34,7 @@ $emailValue = is_string($old['email'] ?? null)
             <span class="visual-label">LABSTOCK / LABORATORY SYSTEM</span>
             <h1>Kelola inventaris.<br>Mulai bersama kami.</h1>
             <p>Daftarkan akun untuk mengakses sistem inventaris laboratorium yang lebih terstruktur.</p>
-            <div class="visual-footer">Precision · Organization · Innovation</div>
+            <div class="visual-footer">Precision Â· Organization Â· Innovation</div>
         </div>
     </section>
 

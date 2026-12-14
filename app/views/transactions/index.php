@@ -37,7 +37,7 @@ $jsonRows = json_encode(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f2f3f3">
-    <title>Riwayat Transaksi — LabStock</title>
+    <title>Riwayat Transaksi â€” LabStock</title>
     <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/dashboard.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
@@ -45,6 +45,10 @@ $jsonRows = json_encode(
     <script src="<?= e(url('js/theme.js')) ?>" defer></script>
     <script defer src="<?= e(url('js/vendor/alpine.min.js')) ?>"></script>
     <script src="<?= e(url('js/vendor/lucide.min.js')) ?>"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">
 </head>
 <body class="transaction-page history-page">
 <div class="app-shell" id="top">
@@ -100,7 +104,7 @@ $jsonRows = json_encode(
             <div class="topbar-actions">
                 <span class="today-label"><?= e(date('d M Y')) ?></span>
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan dark mode" aria-pressed="false">
-                    <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                    <span class="theme-toggle-icon" aria-hidden="true">â—</span>
                     <span class="theme-toggle-label">Tampilan</span>
                 </button>
             </div>
@@ -247,7 +251,7 @@ $jsonRows = json_encode(
 
                             <td
                                 class="history-notes"
-                                x-text="transaction.notes || '—'"
+                                x-text="transaction.notes || 'â€”'"
                             ></td>
 
                             <td
@@ -278,7 +282,7 @@ $jsonRows = json_encode(
             <div class="pagination-info">
                 Menampilkan
                 <strong x-text="filteredRows().length ? pageStart() + 1 : 0"></strong>
-                –
+                â€“
                 <strong x-text="pageEnd()"></strong>
                 dari
                 <strong x-text="filteredRows().length"></strong>

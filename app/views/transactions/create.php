@@ -12,12 +12,16 @@ $oldNotes = (string) ($old['notes'] ?? '');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f2f3f3">
-    <title>Catat Transaksi — LabStock</title>
+    <title>Catat Transaksi â€” LabStock</title>
     <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/dashboard.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/transactions.css')) ?>">
     <script src="<?= e(url('js/theme.js')) ?>" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">
 </head>
 <body class="transaction-page">
 <div class="app-shell" id="top">
@@ -69,7 +73,7 @@ $oldNotes = (string) ($old['notes'] ?? '');
             <div class="topbar-actions">
                 <span class="today-label"><?= e(date('d M Y')) ?></span>
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan dark mode" aria-pressed="false">
-                    <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                    <span class="theme-toggle-icon" aria-hidden="true">â—</span>
                     <span class="theme-toggle-label">Tampilan</span>
                 </button>
             </div>
@@ -139,7 +143,7 @@ $oldNotes = (string) ($old['notes'] ?? '');
                                 data-stock="<?= (int) $item['quantity'] ?>"
                                 <?= $oldItemId === (string) $item['id'] ? 'selected' : '' ?>
                             >
-                                <?= e($item['item_code']) ?> — <?= e($item['name']) ?>
+                                <?= e($item['item_code']) ?> â€” <?= e($item['name']) ?>
                                 (Stok: <?= (int) $item['quantity'] ?>)
                             </option>
                         <?php endforeach; ?>
@@ -182,7 +186,7 @@ $oldNotes = (string) ($old['notes'] ?? '');
                     <a class="cancel-button" href="<?= e(url('transactions')) ?>">Batal</a>
                     <button class="submit-button" type="submit">
                         Simpan transaksi
-                        <span aria-hidden="true">→</span>
+                        <span aria-hidden="true">â†’</span>
                     </button>
                 </div>
             </form>
@@ -190,7 +194,7 @@ $oldNotes = (string) ($old['notes'] ?? '');
 
         <aside class="context-panel">
             <div class="context-top">
-                <span class="context-icon" aria-hidden="true">↗</span>
+                <span class="context-icon" aria-hidden="true">â†—</span>
                 <span class="context-caption">RINGKASAN</span>
             </div>
 
@@ -213,7 +217,7 @@ $oldNotes = (string) ($old['notes'] ?? '');
 
             <div class="summary-item">
                 <span>Stok saat ini</span>
-                <strong id="summary-stock">—</strong>
+                <strong id="summary-stock">â€”</strong>
             </div>
 
             <div class="context-note">
@@ -268,7 +272,7 @@ $oldNotes = (string) ($old['notes'] ?? '');
 
         summaryStock.textContent = stock !== undefined
             ? `${stock} Unit`
-            : '—';
+            : 'â€”';
     }
 
     function updateQuantityField() {

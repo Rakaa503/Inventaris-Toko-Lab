@@ -21,6 +21,10 @@ $paymentLabels = [
     <meta name="theme-color" content="#ffffff">
     <title>Dashboard Pengguna - LabStock</title>
     <link rel="stylesheet" href="<?= e(url('css/user-dashboard.css')) ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">
 </head>
 <body>
 <div class="user-app">
@@ -42,7 +46,7 @@ $paymentLabels = [
                 <strong>Profil Saya</strong>
                 <small><?= e($user->name) ?></small>
             </span>
-            <span class="profile-chevron">⌄</span>
+            <span class="profile-chevron">âŒ„</span>
         </summary>
 
         <div class="profile-dropdown">
@@ -77,7 +81,7 @@ $paymentLabels = [
             buat pesanan, dan pantau transaksi dalam satu sistem.
         </p>
         <a class="intro-hero-button" href="<?= e(url('catalog')) ?>">
-            Mulai jelajahi inventaris <span>→</span>
+            Mulai jelajahi inventaris <span>â†’</span>
         </a>
     </div>
 
@@ -106,7 +110,7 @@ $paymentLabels = [
                     lihat detail barang, harga, dan stok yang tersedia.
                 </p>
                 <a href="<?= e(url('catalog')) ?>">
-                    Lihat katalog <span>→</span>
+                    Lihat katalog <span>â†’</span>
                 </a>
             </div>
         </article>
@@ -122,7 +126,7 @@ $paymentLabels = [
                     lalu periksa kembali jumlah dan ringkasan pesanan.
                 </p>
                 <a href="<?= e(url('cart')) ?>">
-                    Buka keranjang <span>→</span>
+                    Buka keranjang <span>â†’</span>
                 </a>
             </div>
         </article>
@@ -157,25 +161,25 @@ $paymentLabels = [
 
                 <div class="stat-grid">
                     <article class="stat-card">
-                        <div class="stat-icon blue">◇</div>
+                        <div class="stat-icon blue">â—‡</div>
                         <span>Barang tersedia</span>
                         <strong><?= number_format($availableItems, 0, ',', '.') ?></strong>
                         <small><?= number_format($totalCategories, 0, ',', '.') ?> kategori inventaris</small>
                     </article>
                     <article class="stat-card">
-                        <div class="stat-icon violet">⇄</div>
+                        <div class="stat-icon violet">â‡„</div>
                         <span>Total transaksi</span>
                         <strong><?= number_format($totalOrders, 0, ',', '.') ?></strong>
                         <small>Pesanan akun Anda</small>
                     </article>
                     <article class="stat-card">
-                        <div class="stat-icon green">▣</div>
+                        <div class="stat-icon green">â–£</div>
                         <span>Total pembayaran</span>
                         <strong>Rp <?= number_format($totalPaid, 0, ',', '.') ?></strong>
                         <small>Akumulasi pembayaran berhasil</small>
                     </article>
                     <article class="stat-card">
-                        <div class="stat-icon orange">◷</div>
+                        <div class="stat-icon orange">â—·</div>
                         <span>Menunggu pembayaran</span>
                         <strong><?= number_format($pendingOrders, 0, ',', '.') ?></strong>
                         <small>Pesanan belum diselesaikan</small>
@@ -190,12 +194,12 @@ $paymentLabels = [
                             <span class="eyebrow">AKTIVITAS</span>
                             <h2>Transaksi terbaru</h2>
                         </div>
-                        <a href="<?= e(url('cart')) ?>">Buka keranjang →</a>
+                        <a href="<?= e(url('cart')) ?>">Buka keranjang â†’</a>
                     </div>
 
                     <?php if ($recentOrders === []): ?>
                         <div class="empty-state">
-                            <span class="empty-icon">▤</span>
+                            <span class="empty-icon">â–¤</span>
                             <strong>Belum ada transaksi</strong>
                             <p>Pesanan yang Anda buat akan muncul di sini.</p>
                             <a class="secondary-button" href="<?= e(url('catalog')) ?>">Mulai lihat katalog</a>
@@ -218,7 +222,7 @@ $paymentLabels = [
                                         <td><?= e($order['order_number']) ?></td>
                                         <td><?= e(date('d M Y', strtotime($order['created_at']))) ?></td>
                                         <td>Rp <?= number_format((float) $order['total'], 0, ',', '.') ?></td>
-                                        <td><?= e($paymentLabels[$order['payment_method'] ?? ''] ?? '—') ?></td>
+                                        <td><?= e($paymentLabels[$order['payment_method'] ?? ''] ?? 'â€”') ?></td>
                                         <td>
                                             <span class="status status-<?= e($order['status']) ?>">
                                                 <?= e($statusLabels[$order['status']] ?? ucfirst($order['status'])) ?>
@@ -234,7 +238,7 @@ $paymentLabels = [
 
                 <aside class="content-panel assistant-panel" id="assistant">
                     <div class="assistant-heading">
-                        <span class="assistant-avatar">✧</span>
+                        <span class="assistant-avatar">âœ§</span>
                         <div>
                             <h2>Robot Asisten</h2>
                             <span class="assistant-status">Antarmuka asisten</span>
@@ -244,13 +248,13 @@ $paymentLabels = [
                         Halo, <?= e($user->name) ?>! Selamat datang di LabStock. Saya akan membantu Anda menjelajahi inventaris laboratorium.
                     </div>
                     <p class="assistant-caption-text">Apa yang ingin Anda lakukan?</p>
-                    <a class="assistant-action" href="<?= e(url('catalog')) ?>">Cari barang di katalog <span>→</span></a>
-                    <a class="assistant-action" href="<?= e(url('cart')) ?>">Periksa keranjang <span>→</span></a>
+                    <a class="assistant-action" href="<?= e(url('catalog')) ?>">Cari barang di katalog <span>â†’</span></a>
+                    <a class="assistant-action" href="<?= e(url('cart')) ?>">Periksa keranjang <span>â†’</span></a>
                     <div class="assistant-input-placeholder">
                         <span>Fitur percakapan asisten akan dikembangkan.</span>
-                        <span>✧</span>
+                        <span>âœ§</span>
                     </div>
-                    <small class="assistant-disclaimer">Robot Asisten · Tahap antarmuka</small>
+                    <small class="assistant-disclaimer">Robot Asisten Â· Tahap antarmuka</small>
                 </aside>
             </div>
 
@@ -260,15 +264,15 @@ $paymentLabels = [
                     <h2>Mulai dari kebutuhan Anda.</h2>
                 </div>
                 <a class="quick-card" href="<?= e(url('catalog')) ?>">
-                    <span>◇</span><strong>Jelajahi katalog</strong><small>Temukan barang laboratorium</small>
+                    <span>â—‡</span><strong>Jelajahi katalog</strong><small>Temukan barang laboratorium</small>
                 </a>
                 <a class="quick-card" href="<?= e(url('cart')) ?>">
-                    <span>⇄</span><strong>Keranjang belanja</strong><small>Periksa barang pilihan Anda</small>
+                    <span>â‡„</span><strong>Keranjang belanja</strong><small>Periksa barang pilihan Anda</small>
                 </a>
             </section>
 
             <footer class="user-footer">
-                <span>© <?= date('Y') ?> LabStock</span>
+                <span>Â© <?= date('Y') ?> LabStock</span>
                 <span>Sistem Inventaris Laboratorium</span>
             </footer>
         </div>

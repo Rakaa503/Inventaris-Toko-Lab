@@ -19,12 +19,16 @@ $roles = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f2f3f3">
-    <title>Manajemen User — LabStock</title>
+    <title>Manajemen User â€” LabStock</title>
     <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/dashboard.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/transactions.css')) ?>">
     <script src="<?= e(url('js/theme.js')) ?>" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">
 </head>
 <body class="transaction-page user-management-page">
 <div class="app-shell" id="top">
@@ -70,7 +74,7 @@ $roles = [
             <div class="topbar-actions">
                 <span class="today-label"><?= e(date('d M Y')) ?></span>
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan dark mode" aria-pressed="false">
-                    <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                    <span class="theme-toggle-icon" aria-hidden="true">â—</span>
                     <span class="theme-toggle-label">Tampilan</span>
                 </button>
             </div>
@@ -198,7 +202,7 @@ $roles = [
 
             <footer class="app-footer">
                 <span>LabStock</span>
-                <span>Access Control · Inventory Management System</span>
+                <span>Access Control Â· Inventory Management System</span>
             </footer>
         </div>
     </main>

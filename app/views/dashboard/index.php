@@ -52,13 +52,17 @@ $stockPercent = $selectedMinimum > 0
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f2f3f3">
-    <title>Ikhtisar Inventaris — LabStock</title>
+    <title>Ikhtisar Inventaris â€” LabStock</title>
     <link rel="stylesheet" href="<?= e(url('css/design-system.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/dashboard.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/enterprise.css')) ?>">
     <script src="<?= e(url('js/theme.js')) ?>" defer></script>
     <link rel="stylesheet" href="<?= e(url('css/tailwind.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/apple-ui.css')) ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">
 </head>
 <body>
 <div class="app-shell" id="top">
@@ -134,7 +138,7 @@ $stockPercent = $selectedMinimum > 0
                     aria-label="Aktifkan dark mode"
                     aria-pressed="false"
                 >
-                    <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                    <span class="theme-toggle-icon" aria-hidden="true">â—</span>
                     <span class="theme-toggle-label">Tampilan</span>
                 </button>
             </div>
@@ -243,7 +247,7 @@ $stockPercent = $selectedMinimum > 0
                                         </td>
                                         <td>
                                             <strong><?= e($transaction['item_name'] ?? 'Barang tidak tersedia') ?></strong>
-                                            <small><?= e($transaction['item_code'] ?? '—') ?></small>
+                                            <small><?= e($transaction['item_code'] ?? 'â€”') ?></small>
                                         </td>
                                         <td><?= number_format((int) $transaction['quantity']) ?></td>
                                         <td>
@@ -354,7 +358,7 @@ $stockPercent = $selectedMinimum > 0
                                 <li>
                                     <a href="<?= e($categoryUrl) ?>">
                                         <span><?= e($categoryOption['name']) ?></span>
-                                        <span aria-hidden="true">›</span>
+                                        <span aria-hidden="true">â€º</span>
                                     </a>
                                 </li>
                             <?php endforeach; ?>
@@ -454,7 +458,7 @@ $stockPercent = $selectedMinimum > 0
                                         </a>
                                     </td>
                                     <td><?= e($item['category_name'] ?? 'Tanpa kategori') ?></td>
-                                    <td><?= e($item['location'] ?: '—') ?></td>
+                                    <td><?= e($item['location'] ?: 'â€”') ?></td>
                                     <td>
                                         <strong class="<?= $isLow ? 'stock-low' : '' ?>">
                                             <?= number_format((int) $item['quantity']) ?>
@@ -514,7 +518,7 @@ $stockPercent = $selectedMinimum > 0
                     <div class="selected-item-grid">
                         <span>Kode<strong><?= e($selectedItem['item_code']) ?></strong></span>
                         <span>Kategori<strong><?= e($selectedItem['category_name'] ?? 'Tanpa kategori') ?></strong></span>
-                        <span>Lokasi<strong><?= e($selectedItem['location'] ?: '—') ?></strong></span>
+                        <span>Lokasi<strong><?= e($selectedItem['location'] ?: 'â€”') ?></strong></span>
                         <span>Stok<strong><?= number_format($selectedQuantity) ?> / minimum <?= number_format($selectedMinimum) ?></strong></span>
                         <span>Kondisi<strong><?= e($conditionLabels[$selectedItem['condition_status']] ?? $selectedItem['condition_status']) ?></strong></span>
                     </div>
@@ -536,7 +540,7 @@ $stockPercent = $selectedMinimum > 0
             <?php endif; ?>
 
             <footer class="app-footer">
-                <span>LabStock · Sistem Inventaris Laboratorium</span>
+                <span>LabStock Â· Sistem Inventaris Laboratorium</span>
                 <span><?= date('Y') ?></span>
             </footer>
         </div>
