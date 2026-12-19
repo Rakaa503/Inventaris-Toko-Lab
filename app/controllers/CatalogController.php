@@ -22,13 +22,25 @@ final class CatalogController extends Controller
         $params = [];
 
         if ($search !== '') {
-            $whereSql .= " AND (i.name LIKE :search_name
-                            OR i.item_code LIKE :search_code
-                            OR i.description LIKE :search_description)";
-            $keyword = '%' . $search . '%';
-            $params['search_name'] = $keyword;
-            $params['search_code'] = $keyword;
-            $params['search_description'] = $keyword;
+            $keywords = preg_split('/\s+/', $search, -1, PREG_SPLIT_NO_EMPTY);
+
+            foreach ($keywords as $index => $word) {
+                $placeholderName = 'search_name_' . $index;
+                $placeholderCode = 'search_code_' . $index;
+                $placeholderDescription = 'search_description_' . $index;
+
+                $whereSql .= " AND (
+                    i.name LIKE :$placeholderName
+                    OR i.item_code LIKE :$placeholderCode
+                    OR i.description LIKE :$placeholderDescription
+                )";
+
+                $keyword = '%' . $word . '%';
+
+                $params[$placeholderName] = $keyword;
+                $params[$placeholderCode] = $keyword;
+                $params[$placeholderDescription] = $keyword;
+            }
         }
 
         if (is_int($categoryId) && $categoryId > 0) {
@@ -43,8 +55,8 @@ final class CatalogController extends Controller
         $countStatement->execute($params);
         $totalProducts = (int) $countStatement->fetchColumn();
 
-        // Maksimal 9 produk per halaman.
-        $perPage = 9;
+        // Maksimal 10 produk per halaman.
+        $perPage = 10;
         $pageInput = filter_var(
             $_GET['page'] ?? 1,
             FILTER_VALIDATE_INT

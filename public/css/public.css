@@ -390,7 +390,7 @@ textarea {
     .cart-line-total { grid-column: 2; }
 }
 /* =========================================================
-   LABSTOCK — CLEAN PROFESSIONAL CATALOG
+   LABSTOCK ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â CLEAN PROFESSIONAL CATALOG
    Penyegaran visual halaman katalog tanpa mengubah fungsi.
    ========================================================= */
 
@@ -776,7 +776,7 @@ textarea {
     }
 }
 /* =====================================================
-   LABSTOCK — NAVBAR WHITE & BLUE
+   LABSTOCK ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â NAVBAR WHITE & BLUE
    ===================================================== */
 
 .site-header {
@@ -2291,5 +2291,293 @@ html {
     .site-header .header-search button {
         transition: none !important;
     }
+}
+
+
+/* LABMART PRODUCT CARD - ORANGE EDITION */
+.store-content .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.store-content .product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #eee5da;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(60, 40, 20, .06);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.store-content .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(60, 40, 20, .12);
+}
+
+.store-content .product-image {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    background: #fff7ed;
+}
+
+.store-content .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 18px;
+}
+
+.store-content .stock-label {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #fff;
+    color: #c56b16;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+.store-content .product-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px;
+}
+
+.store-content .product-category {
+    color: #c56b16;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.store-content .product-info h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.store-content .product-description {
+    min-height: 42px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.store-content .product-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.store-content .product-bottom > strong {
+    color: #c56b16;
+    font-size: 21px;
+}
+
+.store-content .product-bottom form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 0;
+}
+
+.store-content .product-bottom button {
+    min-height: 43px;
+    padding: 9px 10px;
+    border: 1px solid #e77819;
+    border-radius: 9px;
+    background: #e77819;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.store-content .product-bottom button:hover {
+    background: #c96310;
+}
+
+.store-content .product-bottom .store-buy-now {
+    background: #fff;
+    color: #c96310;
+}
+
+.store-content .product-bottom .store-buy-now:hover {
+    background: #fff4e8;
+}
+
+@media (max-width: 900px) {
+    .store-content .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .store-content .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* LABMART - PRODUCT CARD REFINED */
+.store-content .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.store-content .product-card {
+    display: flex;
+    flex-direction: column;
+    height: 430px;
+    min-width: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #eee3d7;
+    box-shadow: 0 5px 16px rgba(50, 35, 20, .06);
+}
+
+.store-content .product-image {
+    height: 190px;
+    flex-shrink: 0;
+    background: #fff8ef;
+    overflow: hidden;
+}
+
+.store-content .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.store-content .product-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    min-height: 0;
+}
+
+.store-content .product-category {
+    font-size: 11px;
+    color: #bd701f;
+    font-weight: 700;
+}
+
+.store-content .product-info h3 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
+    color: #242424;
+}
+
+.store-content .product-description {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #777;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.store-content .product-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.store-content .product-bottom > strong {
+    color: #c56b16;
+    font-size: 20px;
+}
+
+.store-content .product-bottom form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0;
+}
+
+.store-content .product-bottom button {
+    min-height: 38px;
+    padding: 7px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 10px;
+    white-space: normal;
+    line-height: 1.25;
+}
+
+.store-content .product-bottom .store-buy-now {
+    background: #fff;
+    color: #c96310;
+    border: 1px solid #e77819;
+}
+
+@media (max-width: 1000px) {
+    .store-content .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .store-content .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .store-content .product-card {
+        height: 410px;
+    }
+
+    .store-content .product-image {
+        height: 160px;
+    }
+}
+
+@media (max-width: 450px) {
+    .store-content .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FIX: gambar produk katalog tampil utuh dan lebih memenuhi area */
+.store-content .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+
+/* LABMART - BACKGROUND FOTO PRODUK PUTIH */
+.store-content .product-image {
+    background: #ffffff !important;
+}
+
+.store-content .product-image img {
+    background: #ffffff !important;
 }
 

@@ -28,7 +28,53 @@ $formatPrice = static fn ($price): string =>
         <span class="store-result"><?= $totalProducts ?> produk ditemukan</span>
     </div>
 
-    <form class="store-search" method="GET" action="<?= e(url('catalog')) ?>">
+    <script>
+(() => {
+    const form = document.querySelector(".store-search");
+    if (!form) return;
+
+    const storageKey = "labmart_catalog_scroll";
+
+    // Pulihkan posisi setelah hasil pencarian dimuat.
+    const savedPosition = sessionStorage.getItem(storageKey);
+
+    if (savedPosition !== null) {
+        sessionStorage.removeItem(storageKey);
+
+        const position = Number(savedPosition);
+
+        if (Number.isFinite(position) && position >= 0) {
+            requestAnimationFrame(() => {
+                window.scrollTo({
+                    top: position,
+                    behavior: "instant"
+                });
+            });
+        }
+    }
+
+    // Simpan posisi sebelum pencarian dikirim.
+    form.addEventListener("submit", () => {
+        sessionStorage.setItem(
+            storageKey,
+            String(window.scrollY)
+        );
+    });
+
+    // Simpan posisi juga saat link Reset digunakan.
+    const resetLink = form.querySelector("a");
+
+    if (resetLink) {
+        resetLink.addEventListener("click", () => {
+            sessionStorage.setItem(
+                storageKey,
+                String(window.scrollY)
+            );
+        });
+    }
+})();
+</script>
+<form class="store-search" method="GET" action="<?= e(url('catalog')) ?>">
         <?php if ($selectedCategory > 0): ?>
             <input type="hidden" name="category" value="<?= (int) $selectedCategory ?>">
         <?php endif; ?>
@@ -74,7 +120,7 @@ $formatPrice = static fn ($price): string =>
                         <?php else: ?>
                             <div class="product-placeholder">LABSTOCK</div>
                         <?php endif; ?>
-                        <span class="stock-label">Stok <?= (int) $product['quantity'] ?></span>
+
                     </div>
 
                     <div class="product-info">
@@ -82,7 +128,6 @@ $formatPrice = static fn ($price): string =>
                             <?= e($product['category_name'] ?? 'Laboratorium') ?>
                         </span>
                         <h3><?= e($product['name']) ?></h3>
-                        <p class="product-code"><?= e($product['item_code']) ?></p>
                         <p class="product-description">
                             <?= e(mb_strimwidth((string) $product['description'], 0, 105, '...')) ?>
                         </p>
@@ -93,9 +138,8 @@ $formatPrice = static fn ($price): string =>
                                 <?= Csrf::field() ?>
                                 <input type="hidden" name="item_id" value="<?= (int) $product['id'] ?>">
                                 <input type="hidden" name="quantity" value="1">
-                                <button class="store-button store-button-small" type="submit">
-                                    Tambah
-                                </button>
+                                <button class="store-button store-button-small" type="submit">Tambah ke Keranjang</button>
+                                <button class="store-button store-buy-now" type="submit">Beli Sekarang</button>
                             </form>
                         </div>
                     </div>
