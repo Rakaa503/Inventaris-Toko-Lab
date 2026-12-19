@@ -24,13 +24,18 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
     <header class="site-header">
     <div class="header-inner">
         <a class="brand cart-brand" href="<?= e(url('cart')) ?>" aria-label="Keranjang belanja" title="Keranjang belanja">
-    <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
-        <path d="M5 8h5l5.2 23.2a4 4 0 0 0 3.9 3.1h17.2a4 4 0 0 0 3.8-2.9L44 15H13"
-              fill="none" stroke="currentColor" stroke-width="3.2"
-              stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="20" cy="41" r="2.8" fill="currentColor"/>
-        <circle cx="36" cy="41" r="2.8" fill="currentColor"/>
-    </svg>
+    <svg class="lab-cart-svg" viewBox="0 0 48 48" role="img" aria-hidden="true">
+    <path class="cart-handle" d="M4 7h6l5.5 24a4 4 0 0 0 4 3h16a4 4 0 0 0 4-3l4-16H13"
+          fill="none" stroke="currentColor" stroke-width="3.4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="cart-shine" d="M17 19h18" fill="none" stroke="#16c6a3"
+          stroke-width="2.4" stroke-linecap="round"/>
+    <circle class="cart-wheel" cx="20" cy="41" r="3" fill="currentColor"/>
+    <circle class="cart-wheel" cx="36" cy="41" r="3" fill="currentColor"/>
+    <circle class="cart-plus-bg" cx="39" cy="9" r="8" fill="#10b99a"/>
+    <path class="cart-plus" d="M39 5v8M35 9h8" stroke="#fff" stroke-width="2"
+          stroke-linecap="round"/>
+</svg>
 </a>
 
         <?php
@@ -117,3 +122,4 @@ $isCatalogPage = rtrim($currentPath, '/') === rtrim($catalogPath, '/');
 <script src="<?= e(url('js/dynamic-search.js?v=2')) ?>" defer></script>
 </body>
 </html>
+

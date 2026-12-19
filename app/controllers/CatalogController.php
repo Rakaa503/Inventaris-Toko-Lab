@@ -108,7 +108,13 @@ final class CatalogController extends Controller
     {
         $cart = $_SESSION['cart'] ?? [];
         $products = [];
-        $total = 0.0;
+        $availableIds = [];
+        $selectedTotal = 0.0;
+        $selectedCount = 0;
+
+        if (!is_array($_SESSION['cart_prices'] ?? null)) {
+            $_SESSION['cart_prices'] = [];
+        }
 
         if (is_array($cart) && $cart !== []) {
             $ids = array_values(array_filter(
@@ -118,6 +124,7 @@ final class CatalogController extends Controller
 
             if ($ids !== []) {
                 $placeholders = implode(',', array_fill(0, count($ids), '?'));
+
                 $statement = $this->pdo->prepare(
                     "SELECT id, item_code, name, price, image_path,
                             quantity, is_available, condition_status
@@ -129,18 +136,27 @@ final class CatalogController extends Controller
                     $id = (int) $item['id'];
                     $requested = max(1, (int) ($cart[$id] ?? 1));
                     $available = (int) $item['quantity'];
-                    $item['cart_quantity'] = min($requested, $available);
-                    $item['line_total'] = (float) $item['price'] * $item['cart_quantity'];
 
-                    if (
+                    // Simpan harga katalog sebagai snapshot untuk
+                    // produk lama yang belum memiliki harga tersimpan.
+                    if (!is_numeric($_SESSION['cart_prices'][$id] ?? null)) {
+                        $_SESSION['cart_prices'][$id] = (string) $item['price'];
+                    }
+
+                    // Gunakan harga saat pertama masuk keranjang.
+                    $item['price'] = (float) $_SESSION['cart_prices'][$id];
+
+                    $item['cart_quantity'] = min($requested, $available);
+                    $item['line_total'] =
+                        $item['price'] * $item['cart_quantity'];
+
+                    $item['unavailable'] =
                         (int) $item['is_available'] !== 1
                         || $item['condition_status'] !== 'baik'
-                        || $available < 1
-                    ) {
-                        $item['unavailable'] = true;
-                    } else {
-                        $item['unavailable'] = false;
-                        $total += $item['line_total'];
+                        || $available < 1;
+
+                    if (!$item['unavailable']) {
+                        $availableIds[] = $id;
                     }
 
                     $products[] = $item;
@@ -148,14 +164,89 @@ final class CatalogController extends Controller
             }
         }
 
+        if (!isset($_SESSION['cart_selected'])) {
+            $_SESSION['cart_selected'] = $availableIds;
+        }
+
+        if (!is_array($_SESSION['cart_selected'])) {
+            $_SESSION['cart_selected'] = [];
+        }
+
+        $_SESSION['cart_selected'] = array_values(array_unique(
+            array_intersect(
+                array_map('intval', $_SESSION['cart_selected']),
+                $availableIds
+            )
+        ));
+
+        foreach ($products as &$product) {
+            $product['selected'] = in_array(
+                (int) $product['id'],
+                $_SESSION['cart_selected'],
+                true
+            );
+
+            if ($product['selected'] && !$product['unavailable']) {
+                $selectedTotal += $product['line_total'];
+                $selectedCount++;
+            }
+        }
+        unset($product);
+
         $this->render('public/cart', [
             'pageTitle' => 'Keranjang - LabStock',
             'description' => 'Keranjang belanja perlengkapan laboratorium.',
             'products' => $products,
-            'total' => $total,
+            'total' => $selectedTotal,
+            'selectedCount' => $selectedCount,
         ], 'layouts/public');
     }
+    public function selectCartItems(): void
+    {
+        $this->verifyCsrf();
 
+        $cart = $_SESSION['cart'] ?? [];
+        $submitted = $_POST['selected_ids'] ?? [];
+
+        if (!is_array($submitted)) {
+            $this->redirectWithMessage('cart', 'Pilihan produk tidak valid.');
+        }
+
+        $cartIds = array_map('intval', array_keys($cart));
+
+        if ($cartIds !== []) {
+            $placeholders = implode(',', array_fill(0, count($cartIds), '?'));
+            $statement = $this->pdo->prepare(
+                "SELECT id FROM items
+                 WHERE id IN ($placeholders)
+                   AND is_available = 1
+                   AND condition_status = 'baik'
+                   AND quantity > 0"
+            );
+            $statement->execute($cartIds);
+            $availableIds = array_map(
+                'intval',
+                $statement->fetchAll(PDO::FETCH_COLUMN)
+            );
+        } else {
+            $availableIds = [];
+        }
+
+        $selected = [];
+
+        foreach ($submitted as $id) {
+            $id = filter_var($id, FILTER_VALIDATE_INT);
+
+            if (is_int($id) && in_array($id, $availableIds, true)) {
+                $selected[] = $id;
+            }
+        }
+
+        $_SESSION['cart_selected'] = array_values(array_unique($selected));
+
+        header('Location: ' . url('cart'), true, 303);
+        exit;
+    }
     public function addToCart(): void
     {
         $this->verifyCsrf();
@@ -168,7 +259,7 @@ final class CatalogController extends Controller
         }
 
         $statement = $this->pdo->prepare(
-            "SELECT id, quantity FROM items
+            "SELECT id, quantity, price FROM items
              WHERE id = :id
                AND is_available = 1
                AND condition_status = 'baik'
@@ -182,11 +273,25 @@ final class CatalogController extends Controller
         }
 
         $cart = $_SESSION['cart'] ?? [];
+
+        if (!is_array($cart)) {
+            $cart = [];
+        }
+
+        if (!is_array($_SESSION['cart_prices'] ?? null)) {
+            $_SESSION['cart_prices'] = [];
+        }
+
         $current = (int) ($cart[$itemId] ?? 0);
         $newQuantity = $current + $quantity;
 
         if ($newQuantity > (int) $item['quantity']) {
             $this->redirectWithMessage('cart', 'Jumlah melebihi stok tersedia.');
+        }
+
+        // Harga hanya diambil dari database saat produk pertama masuk.
+        if ($current === 0 || !is_numeric($_SESSION['cart_prices'][$itemId] ?? null)) {
+            $_SESSION['cart_prices'][$itemId] = (string) $item['price'];
         }
 
         $cart[$itemId] = $newQuantity;
@@ -195,7 +300,6 @@ final class CatalogController extends Controller
         header('Location: ' . url('cart'), true, 303);
         exit;
     }
-
     public function updateCart(): void
     {
         $this->verifyCsrf();
@@ -209,6 +313,16 @@ final class CatalogController extends Controller
 
         if ($quantity < 1) {
             unset($_SESSION['cart'][$itemId]);
+            unset($_SESSION['cart_prices'][$itemId]);
+
+            if (isset($_SESSION['cart_selected']) && is_array($_SESSION['cart_selected'])) {
+                $_SESSION['cart_selected'] = array_values(
+                    array_diff(
+                        array_map('intval', $_SESSION['cart_selected']),
+                        [$itemId]
+                    )
+                );
+            }
         } else {
             $statement = $this->pdo->prepare(
                 "SELECT quantity, is_available, condition_status
@@ -232,7 +346,6 @@ final class CatalogController extends Controller
         header('Location: ' . url('cart'), true, 303);
         exit;
     }
-
     private function verifyCsrf(): void
     {
         $token = $_POST['_token'] ?? '';

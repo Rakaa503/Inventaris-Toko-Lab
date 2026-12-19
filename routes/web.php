@@ -382,6 +382,10 @@ $app->get('/cart', static function (): void {
     (new CatalogController(Database::getConnection()))->cart();
 });
 
+
+$app->post('/cart/select', static function (): void {
+    (new CatalogController(Database::getConnection()))->selectCartItems();
+});
 $app->post('/cart/add', static function (): void {
     (new CatalogController(Database::getConnection()))->addToCart();
 });

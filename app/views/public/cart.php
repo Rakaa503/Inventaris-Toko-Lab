@@ -8,26 +8,94 @@ $message = $_SESSION['catalog_message'] ?? null;
 unset($_SESSION['catalog_message']);
 ?>
 <section class="store-container cart-page">
-    <span class="store-eyebrow">LABSTOCK STORE</span>
-    <h1>Keranjang belanja</h1>
-    <p class="cart-intro">Periksa kembali barang dan jumlah pesananmu.</p>
+    <div class="cart-search-wrap">
+    <form class="cart-search-bar" method="GET"
+          action="<?= e(url('catalog')) ?>" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"
+                    fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="m16 16 5 5" fill="none"
+                  stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round"/>
+        </svg>
+
+        <input
+            type="search"
+            name="q"
+            placeholder="Cari alat laboratorium, bahan kimia, perlengkapan..."
+            aria-label="Cari produk laboratorium"
+            autocomplete="off"
+        >
+
+        <button type="submit">Cari Produk</button>
+    </form>
+    <p class="cart-search-caption">
+        <span></span> Temukan perlengkapan laboratorium yang kamu butuhkan
+    </p>
+</div>
 
     <?php if (is_string($message) && $message !== ''): ?>
         <p class="store-notice"><?= e($message) ?></p>
     <?php endif; ?>
 
     <?php if ($products === []): ?>
-        <div class="store-empty">
-            <h2>Keranjang masih kosong</h2>
-            <p>Temukan perlengkapan laboratorium yang kamu butuhkan.</p>
-            <a class="store-button" href="<?= e(url('catalog')) ?>">Jelajahi katalog</a>
+        <div class="store-empty cart-empty-state">
+    <div class="cart-empty-art" aria-hidden="true">
+        <span class="cart-art-orbit cart-orbit-one"></span>
+        <span class="cart-art-orbit cart-orbit-two"></span>
+        <div class="cart-art-icon">
+            <svg viewBox="0 0 120 120" fill="none">
+                <path d="M13 19H25L36 76C37 82 42 86 48 86H88C94 86 99 82 101 76L110 40H31"
+                      stroke="currentColor" stroke-width="6"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M43 48H96M48 63H92"
+                      stroke="#13B99B" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="49" cy="101" r="7" fill="currentColor"/>
+                <circle cx="88" cy="101" r="7" fill="currentColor"/>
+                <path d="M88 17V37M78 27H98"
+                      stroke="#13B99B" stroke-width="5" stroke-linecap="round"/>
+            </svg>
         </div>
+        <span class="cart-art-spark spark-one">✦</span>
+        <span class="cart-art-spark spark-two">✧</span>
+    </div>
+
+    <span class="cart-empty-tag">YOUR CART, YOUR CHOICE</span>
+    <h2>Keranjang masih kosong</h2>
+    <p>Sepertinya kamu belum memilih perlengkapan laboratorium.</p>
+    <p class="cart-empty-subtext">
+        Temukan alat dan kebutuhan laboratorium favoritmu di katalog LabStock.
+    </p>
+
+    <a class="store-button cart-explore-button"
+       href="<?= e(url('catalog')) ?>">
+        <span>Jelajahi katalog</span>
+        <span class="cart-button-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <div class="cart-empty-footer">
+        <span><i></i> Pilihan perlengkapan laboratorium</span>
+        <span><i></i> Mudah dan praktis</span>
+    </div>
+</div>
     <?php else: ?>
         <div class="cart-layout">
             <div class="cart-items">
                 <?php foreach ($products as $product): ?>
                     <article class="cart-item">
-                        <div class="cart-item-image">
+                                                <?php if (!$product['unavailable']): ?>
+                            <label class="cart-select-product">
+                                <input
+                                    type="checkbox"
+                                    name="selected_ids[]"
+                                    value="<?= (int) $product['id'] ?>"
+                                    form="cart-selection-form"
+                                    <?= !empty($product['selected']) ? 'checked' : '' ?>
+                                >
+                                <span>Pilih</span>
+                            </label>
+                        <?php endif; ?>
+<div class="cart-item-image">
                             <?php if (!empty($product['image_path'])): ?>
                                 <img src="<?= e(url($product['image_path'])) ?>"
                                      alt="<?= e($product['name']) ?>">
@@ -68,18 +136,29 @@ unset($_SESSION['catalog_message']);
             </div>
 
             <aside class="cart-summary">
-                <h2>Ringkasan pesanan</h2>
-                <div class="summary-row">
-                    <span>Subtotal</span>
-                    <strong><?= e($formatPrice($total)) ?></strong>
-                </div>
-                <div class="summary-row summary-total">
-                    <span>Total</span>
-                    <strong><?= e($formatPrice($total)) ?></strong>
-                </div>
-                <p class="summary-note">Biaya akhir mengikuti ringkasan checkout.</p>
-                <a class="store-button store-button-wide"
-                   href="<?= e(url('checkout')) ?>">Lanjut ke checkout</a>
+                <form method="POST"
+                      action="<?= e(url('cart/select')) ?>"
+                      id="cart-selection-form">
+                    <?= Csrf::field() ?>
+
+                    <h2>Ringkasan pilihan</h2>
+
+                    <div class="summary-row">
+                        <span>Produk dipilih</span>
+                        <strong><?= (int) $selectedCount ?> produk</strong>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>Total pilihan</span>
+                        <strong><?= e($formatPrice($total)) ?></strong>
+                    </div>
+
+                    <button type="submit"
+                            class="store-button store-button-wide">
+                        Terapkan Pilihan
+                    </button>
+                </form>
+
                 <a class="continue-shopping" href="<?= e(url('catalog')) ?>">
                     Lanjut belanja
                 </a>

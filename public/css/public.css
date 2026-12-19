@@ -2639,3 +2639,895 @@ html, body {
     overflow-anchor: none !important;
 }
 
+/* LABSTOCK INTERACTIVE CART ICON */
+.site-header .cart-brand {
+    position: relative;
+    border-radius: 16px;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1),
+                color .25s ease,
+                background .25s ease;
+}
+
+.site-header .cart-brand:hover {
+    color: #0bb99a;
+    background: rgba(16,185,154,.08);
+    transform: translateY(-3px) scale(1.06);
+}
+
+.lab-cart-svg {
+    overflow: visible;
+    transition: filter .25s ease;
+}
+
+.cart-wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform .3s ease;
+}
+
+.cart-brand:hover .cart-wheel {
+    animation: labCartWheel .45s ease-in-out 2;
+}
+
+.cart-brand:hover .cart-shine {
+    animation: labCartShine .7s ease-in-out infinite alternate;
+}
+
+.cart-plus-bg {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform .3s ease;
+}
+
+.cart-brand:hover .cart-plus-bg {
+    transform: scale(1.18);
+}
+
+.cart-brand:hover .lab-cart-svg {
+    filter: drop-shadow(0 3px 5px rgba(16,185,154,.28));
+}
+
+@keyframes labCartWheel {
+    0%,100% { transform: rotate(0); }
+    50% { transform: rotate(180deg); }
+}
+
+@keyframes labCartShine {
+    from { opacity: .45; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cart-brand, .lab-cart-svg, .cart-wheel, .cart-plus-bg {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   LABSTOCK PREMIUM CART EXPERIENCE
+   ========================================= */
+
+.cart-page {
+    padding-bottom: 75px;
+}
+
+.cart-page > h1 {
+    color: #f1f5f9;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 28px 0 12px;
+}
+
+.cart-page .cart-intro {
+    color: #aab7c7;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+/* EMPTY CART PANEL */
+.cart-page .cart-empty-state {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 510px;
+    padding: 55px 24px 38px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(20,184,166,.10), transparent 48%),
+        linear-gradient(145deg, #ffffff 0%, #f7fbff 55%, #f0faf8 100%);
+    box-shadow: 0 24px 65px rgba(0,0,0,.16);
+    text-align: center;
+}
+
+.cart-empty-state::before,
+.cart-empty-state::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cart-empty-state::before {
+    top: -125px;
+    left: -85px;
+    background: rgba(30,104,160,.07);
+}
+
+.cart-empty-state::after {
+    right: -100px;
+    bottom: -140px;
+    background: rgba(19,185,155,.10);
+}
+
+/* CART ILLUSTRATION */
+.cart-empty-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 174px;
+    height: 174px;
+    margin-bottom: 22px;
+}
+
+.cart-art-icon {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 126px;
+    height: 126px;
+    color: #194a70;
+    border: 1px solid rgba(20,100,130,.10);
+    border-radius: 38px;
+    background: linear-gradient(145deg, #fff, #e9f8f6);
+    box-shadow:
+        0 16px 35px rgba(24,74,112,.13),
+        inset 0 1px 0 #fff;
+    animation: cartFloat 3.2s ease-in-out infinite;
+}
+
+.cart-art-icon svg {
+    width: 94px;
+    height: 94px;
+    overflow: visible;
+}
+
+.cart-art-orbit {
+    position: absolute;
+    border: 1px solid rgba(19,185,155,.22);
+    border-radius: 50%;
+    animation: cartOrbit 7s linear infinite;
+}
+
+.cart-orbit-one {
+    inset: 5px;
+}
+
+.cart-orbit-two {
+    inset: 17px;
+    border-style: dashed;
+    animation-direction: reverse;
+}
+
+.cart-art-spark {
+    position: absolute;
+    z-index: 3;
+    color: #10b99a;
+    font-size: 25px;
+    animation: cartSpark 2s ease-in-out infinite alternate;
+}
+
+.spark-one {
+    top: 5px;
+    right: 12px;
+}
+
+.spark-two {
+    left: 8px;
+    bottom: 18px;
+    color: #e7a83e;
+    animation-delay: .8s;
+}
+
+/* TEXT */
+.cart-empty-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(19,185,155,.18);
+    border-radius: 30px;
+    background: rgba(19,185,155,.08);
+    color: #078b79;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cart-empty-state h2 {
+    margin: 0 0 12px;
+    color: #172f45;
+    font-size: clamp(24px, 3vw, 31px);
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.cart-empty-state > p {
+    margin: 0;
+    color: #607386;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.cart-empty-state .cart-empty-subtext {
+    margin-top: 3px;
+    color: #8795a3;
+    font-size: 13px;
+}
+
+/* CTA */
+.cart-empty-state .cart-explore-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-width: 220px;
+    min-height: 56px;
+    margin-top: 27px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 15px;
+    background: linear-gradient(110deg, #19466c, #087f83);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(12,105,119,.22);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+.cart-empty-state .cart-explore-button:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.08);
+    box-shadow: 0 16px 30px rgba(12,105,119,.30);
+}
+
+.cart-button-arrow {
+    font-size: 21px;
+    transition: transform .25s ease;
+}
+
+.cart-explore-button:hover .cart-button-arrow {
+    transform: translateX(5px);
+}
+
+/* FOOTER DETAILS */
+.cart-empty-footer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 35px;
+    color: #82919e;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.cart-empty-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.cart-empty-footer i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16b99a;
+    box-shadow: 0 0 0 4px rgba(22,185,154,.10);
+}
+
+/* CART WITH PRODUCTS */
+.cart-page .cart-layout {
+    align-items: start;
+    gap: 25px;
+}
+
+.cart-page .cart-item,
+.cart-page .cart-summary {
+    border: 1px solid rgba(20,65,95,.08);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(0,0,0,.10);
+}
+
+.cart-page .cart-item {
+    padding: 20px;
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.cart-page .cart-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 17px 35px rgba(0,0,0,.14);
+}
+
+.cart-page .cart-summary {
+    padding: 25px;
+}
+
+.cart-page .cart-summary h2 {
+    color: #173d60;
+    font-weight: 800;
+}
+
+.cart-page .summary-total {
+    padding-top: 17px;
+    margin-top: 14px;
+    border-top: 1px solid #e7edf2;
+}
+
+.cart-page .summary-total strong {
+    color: #078f7c;
+    font-size: 22px;
+}
+
+.cart-page .cart-quantity input {
+    border: 1px solid #dce6ed;
+    border-radius: 9px;
+    padding: 9px 11px;
+}
+
+@keyframes cartFloat {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-9px) rotate(2deg); }
+}
+
+@keyframes cartOrbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes cartSpark {
+    from { transform: scale(.8) rotate(-10deg); opacity: .55; }
+    to { transform: scale(1.15) rotate(12deg); opacity: 1; }
+}
+
+@media (max-width: 650px) {
+    .cart-page .cart-empty-state {
+        min-height: 460px;
+        padding: 38px 18px 30px;
+        border-radius: 21px;
+    }
+
+    .cart-empty-art {
+        transform: scale(.88);
+        margin-bottom: 12px;
+    }
+
+    .cart-empty-footer {
+        gap: 12px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cart-page .cart-item {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cart-art-icon,
+    .cart-art-orbit,
+    .cart-art-spark {
+        animation: none !important;
+    }
+
+    .cart-page .cart-item,
+    .cart-page .cart-explore-button {
+        transition: none !important;
+    }
+}
+/* LABSTOCK CART - WHITE PREMIUM DESIGN */
+body:has(.cart-page) {
+    background: #f5f9fc !important;
+}
+
+.cart-page {
+    color: #18334b;
+    padding-top: 28px;
+    padding-bottom: 70px;
+}
+
+.cart-page .cart-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 245px;
+    padding: 35px 38px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    border: 1px solid #e6eef4;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(29,65,91,.07);
+}
+
+.cart-hero-copy {
+    position: relative;
+    z-index: 2;
+    width: 56%;
+}
+
+.cart-page .store-eyebrow {
+    color: #079b91;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.cart-page .cart-hero h1 {
+    margin: 17px 0 10px;
+    color: #17344d;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    letter-spacing: -1.8px;
+}
+
+.cart-page .cart-hero h1 span {
+    color: #0cae9b;
+}
+
+.cart-page .cart-hero .cart-intro {
+    margin: 0;
+    color: #718398;
+    font-size: 15px;
+}
+
+.cart-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    color: #668092;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cart-hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b99a;
+    box-shadow: 0 0 0 5px #e4f8f3;
+}
+
+.cart-hero-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48%;
+    height: 100%;
+    background-image:
+        linear-gradient(90deg, #fff 0%, rgba(255,255,255,.2) 35%, transparent 65%),
+        url("../images/lab-hero.jpg");
+    background-size: cover;
+    background-position: center 42%;
+    transition: transform .6s ease;
+}
+
+.cart-hero:hover .cart-hero-photo {
+    transform: scale(1.035);
+}
+
+/* Product card */
+.cart-page .cart-item {
+    border: 1px solid #e6edf3;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(28,65,91,.055);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cart-page .cart-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(28,65,91,.11);
+}
+
+.cart-page .cart-item-details h3 {
+    color: #193b55;
+}
+
+.cart-page .cart-item-details > strong {
+    color: #079b91;
+}
+
+.cart-page .cart-line-total strong {
+    color: #193b55;
+}
+
+/* Order summary */
+.cart-page .cart-summary {
+    border: 1px solid #e5edf2;
+    border-radius: 21px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(28,65,91,.07);
+    transition: box-shadow .25s ease;
+}
+
+.cart-page .cart-summary:hover {
+    box-shadow: 0 15px 38px rgba(28,65,91,.12);
+}
+
+.cart-page .cart-summary h2 {
+    color: #173d60;
+}
+
+.cart-page .summary-total {
+    padding: 15px;
+    border-radius: 12px;
+    background: #effaf8;
+}
+
+.cart-page .summary-total strong {
+    color: #079b91;
+}
+
+/* Buttons */
+.cart-page .store-button {
+    border-radius: 12px;
+    background: linear-gradient(110deg, #087f83, #10b99a);
+    box-shadow: 0 7px 18px rgba(16,185,154,.16);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.cart-page .store-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(16,185,154,.25);
+}
+
+.cart-page .continue-shopping {
+    transition: color .2s ease, transform .2s ease;
+}
+
+.cart-page .continue-shopping:hover {
+    color: #079b91;
+    transform: translateX(-3px);
+}
+
+/* Quantity controls */
+.cart-page .cart-quantity input {
+    border: 1px solid #dce8ef;
+    border-radius: 10px;
+    background: #f8fbfd;
+    color: #173d60;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.cart-page .cart-quantity input:focus {
+    outline: none;
+    border-color: #10b99a;
+    box-shadow: 0 0 0 4px rgba(16,185,154,.12);
+}
+
+.cart-page .text-button {
+    transition: color .2s ease;
+}
+
+.cart-page .text-button:hover {
+    color: #079b91;
+}
+
+/* Empty cart */
+.cart-page .cart-empty-state {
+    background: #fff;
+    border: 1px solid #e5edf2;
+    box-shadow: 0 12px 35px rgba(29,65,91,.07);
+}
+
+@media(max-width: 700px) {
+    .cart-page .cart-hero {
+        min-height: 290px;
+        padding: 28px 22px;
+        align-items: flex-start;
+    }
+
+    .cart-hero-copy {
+        width: 100%;
+    }
+
+    .cart-hero-photo {
+        width: 100%;
+        opacity: .16;
+        background-image:
+            linear-gradient(90deg, #fff 0%, rgba(255,255,255,.55) 100%),
+            url("../images/lab-hero.jpg");
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .cart-page *,
+    .cart-hero-photo {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* LABSTOCK CART SEARCH BAR */
+.cart-search-wrap {
+    width: 100%;
+    margin: 12px 0 30px;
+}
+
+.cart-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 76px;
+    padding: 10px 12px 10px 24px;
+    border: 1px solid #e3edf2;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 9px 28px rgba(29,65,91,.07);
+    transition: border-color .25s ease, box-shadow .25s ease,
+                transform .25s ease;
+}
+
+.cart-search-bar:focus-within {
+    border-color: #12b99d;
+    box-shadow: 0 0 0 4px rgba(18,185,157,.10),
+                0 12px 30px rgba(29,65,91,.08);
+    transform: translateY(-2px);
+}
+
+.cart-search-bar > svg {
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+    color: #0da995;
+}
+
+.cart-search-bar input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #183b53;
+    font: inherit;
+    font-size: 15px;
+}
+
+.cart-search-bar input::placeholder {
+    color: #9aa9b6;
+}
+
+.cart-search-bar input::-webkit-search-cancel-button {
+    cursor: pointer;
+}
+
+.cart-search-bar button {
+    flex: 0 0 auto;
+    min-height: 52px;
+    padding: 0 27px;
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(110deg,#087f83,#10b99a);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(16,185,154,.17);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cart-search-bar button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(16,185,154,.25);
+}
+
+.cart-search-caption {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 13px 5px 0;
+    color: #8294a3;
+    font-size: 12px;
+}
+
+.cart-search-caption span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b99a;
+}
+
+@media(max-width:600px) {
+    .cart-search-bar {
+        min-height: 64px;
+        gap: 9px;
+        padding: 8px 9px 8px 15px;
+        border-radius: 15px;
+    }
+
+    .cart-search-bar input {
+        font-size: 12px;
+    }
+
+    .cart-search-bar button {
+        min-height: 45px;
+        padding: 0 13px;
+        font-size: 12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .cart-search-bar,
+    .cart-search-bar button {
+        transition: none !important;
+    }
+}
+/* FORCE PLUS JAKARTA SANS - CART */
+.cart-page,
+.cart-page *,
+.cart-search-wrap,
+.cart-search-wrap *,
+.cart-search-bar,
+.cart-search-bar input,
+.cart-search-bar button {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+
+/* LABSTOCK CART - NAVY BLUE THEME */
+.cart-page .cart-hero h1 span {
+    color: #244b70 !important;
+}
+
+.cart-page .store-eyebrow {
+    color: #244b70 !important;
+}
+
+.cart-page .cart-hero-dot,
+.cart-search-caption span {
+    background: #244b70 !important;
+    box-shadow: 0 0 0 5px rgba(36,75,112,.10) !important;
+}
+
+.cart-search-bar:focus-within {
+    border-color: #52799b !important;
+    box-shadow: 0 0 0 4px rgba(36,75,112,.09) !important;
+}
+
+.cart-search-bar > svg {
+    color: #244b70 !important;
+}
+
+.cart-search-bar button,
+.cart-page .store-button {
+    background: linear-gradient(110deg,#173d60,#315e83) !important;
+    box-shadow: 0 7px 18px rgba(23,61,96,.15) !important;
+}
+
+.cart-search-bar button:hover,
+.cart-page .store-button:hover {
+    box-shadow: 0 12px 24px rgba(23,61,96,.23) !important;
+}
+
+.cart-page .cart-item-details > strong,
+.cart-page .summary-total strong {
+    color: #244b70 !important;
+}
+
+.cart-page .summary-total {
+    background: #f0f4f8 !important;
+}
+
+.cart-page .cart-quantity input:focus {
+    border-color: #52799b !important;
+    box-shadow: 0 0 0 4px rgba(36,75,112,.10) !important;
+}
+
+
+/* LAB PERSON PHOTO - CART SEARCH BANNER */
+.cart-search-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 230px;
+    padding: 35px 38px;
+    overflow: hidden;
+    border: 1px solid #e2eaf1;
+    border-radius: 22px;
+    background-image:
+        linear-gradient(90deg,
+            rgba(255,255,255,.99) 0%,
+            rgba(255,255,255,.96) 38%,
+            rgba(255,255,255,.65) 62%,
+            rgba(255,255,255,.08) 100%),
+        url("../images/lab-hero.jpg");
+    background-size: cover;
+    background-position: center 42%;
+    box-shadow: 0 12px 32px rgba(23,61,96,.09);
+}
+
+.cart-search-bar {
+    position: relative;
+    z-index: 2;
+    width: min(760px, 75%);
+    border-color: #e0e8ef;
+    background: rgba(255,255,255,.97);
+}
+
+.cart-search-bar > svg {
+    color: #244b70 !important;
+}
+
+.cart-search-bar button {
+    background: linear-gradient(110deg,#173d60,#315e83) !important;
+}
+
+.cart-search-caption {
+    position: relative;
+    z-index: 2;
+    color: #526a80;
+}
+
+.cart-search-caption span {
+    background: #315e83 !important;
+    box-shadow: 0 0 0 5px rgba(49,94,131,.10) !important;
+}
+
+@media(max-width:650px) {
+    .cart-search-wrap {
+        min-height: 210px;
+        padding: 24px 16px;
+        background-position: 65% center;
+        background-image:
+            linear-gradient(90deg,
+                rgba(255,255,255,.97),
+                rgba(255,255,255,.78)),
+            url("../images/lab-hero.jpg");
+    }
+
+    .cart-search-bar {
+        width: 100%;
+    }
+}
+
+
+/* Pemilihan produk di keranjang */
+.cart-select-product {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    align-self: flex-start;
+    margin: 12px;
+    cursor: pointer;
+    color: #244b70;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cart-select-product input {
+    width: 18px;
+    height: 18px;
+    accent-color: #244b70;
+    cursor: pointer;
+}
+
+#cart-selection-form .store-button {
+    width: 100%;
+    margin-top: 18px;
+    cursor: pointer;
+}
