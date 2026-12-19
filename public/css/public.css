@@ -2581,3 +2581,61 @@ html {
     background: #ffffff !important;
 }
 
+
+/* FIX LABMART: SEARCH HEADER STABIL */
+html {
+    scroll-behavior: auto !important;
+}
+
+.site-header {
+    position: sticky !important;
+    top: 0 !important;
+    transform: none !important;
+}
+
+.site-header .header-inner {
+    grid-template-columns: 190px minmax(280px, 430px) minmax(0, 1fr) !important;
+    align-items: center !important;
+}
+
+.site-header .header-search,
+.site-header .header-search:focus-within,
+.site-header .header-search:hover {
+    transform: none !important;
+}
+
+.site-header .header-search {
+    overflow: hidden !important;
+    min-width: 0 !important;
+}
+
+.site-header .header-search input {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+}
+
+.site-header .header-search button:hover,
+.site-header .header-search button:active {
+    transform: none !important;
+}
+
+
+/* FIX SEARCH INPUT PAGE JUMP */
+html, body {
+    scroll-behavior: auto !important;
+    overflow-anchor: none !important;
+}
+
+#header-product-search {
+    scroll-margin-top: 0 !important;
+    scroll-behavior: auto !important;
+}
+
+.site-header,
+.site-header .header-inner,
+.site-header .header-search {
+    overflow-anchor: none !important;
+}
+
