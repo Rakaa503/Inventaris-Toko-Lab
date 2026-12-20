@@ -91,6 +91,80 @@ final class CatalogController extends Controller
             "SELECT id, name FROM categories ORDER BY name ASC"
         )->fetchAll();
 
+        // Produk pending hanya boleh diproses setelah autentikasi berhasil.
+        if (isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0) {
+            $pendingItemId = filter_var(
+            $_SESSION['pending_catalog_item'] ?? null,
+            FILTER_VALIDATE_INT
+        );
+
+        unset($_SESSION['pending_catalog_item']);
+
+        if (is_int($pendingItemId) && $pendingItemId > 0) {
+            $pendingStatement = $this->pdo->prepare(
+                "SELECT id, quantity, price FROM items
+                 WHERE id = :id
+                   AND is_available = 1
+                   AND condition_status = 'baik'
+                 LIMIT 1"
+            );
+            $pendingStatement->execute(['id' => $pendingItemId]);
+            $pendingItem = $pendingStatement->fetch();
+
+            if ($pendingItem !== false && (int) $pendingItem['quantity'] > 0) {
+                $cart = $_SESSION['cart'] ?? [];
+
+                if (!is_array($cart)) {
+                    $cart = [];
+                }
+
+                $currentQuantity = (int) ($cart[$pendingItemId] ?? 0);
+
+                if ($currentQuantity < (int) $pendingItem['quantity']) {
+                    if (!is_array($_SESSION['cart_prices'] ?? null)) {
+                        $_SESSION['cart_prices'] = [];
+                    }
+
+                    if (
+                        $currentQuantity === 0
+                        || !is_numeric($_SESSION['cart_prices'][$pendingItemId] ?? null)
+                    ) {
+                        $_SESSION['cart_prices'][$pendingItemId] =
+                            (string) $pendingItem['price'];
+                    }
+
+                    $cart[$pendingItemId] = $currentQuantity + 1;
+                    $_SESSION['cart'] = $cart;
+
+                    $_SESSION['catalog_message'] =
+                        'Login berhasil. Produk pilihanmu sudah masuk keranjang.';
+
+                    header('Location: ' . url('cart'), true, 303);
+                    exit;
+                }
+            }
+
+            $_SESSION['catalog_message'] =
+                'Login berhasil, tetapi produk pilihan sudah tidak tersedia atau stok penuh.';
+            }
+        }
+
+        $catalogLoginItemId = filter_var(
+            $_SESSION['catalog_login_item'] ?? null,
+            FILTER_VALIDATE_INT
+        );
+
+        $catalogLoginOpen = (
+            !isset($_SESSION['user_id'])
+            && (int) ($_SESSION['user_id'] ?? 0) < 1
+            && !empty($_SESSION['catalog_login_open'])
+            && !empty($_SESSION['catalog_login_error'])
+        );
+
+        $catalogLoginError = $_SESSION['catalog_login_error'] ?? null;
+
+        unset($_SESSION['catalog_login_error']);
+
         $this->render('public/catalog', [
             'pageTitle' => 'Katalog Laboratorium - LabStock',
             'description' => 'Katalog perlengkapan laboratorium LabStock.',
@@ -102,6 +176,13 @@ final class CatalogController extends Controller
             'currentPage' => $currentPage,
             'totalPages' => $totalPages,
             'cartCount' => array_sum($_SESSION['cart'] ?? []),
+            'catalogLoginOpen' => $catalogLoginOpen,
+            'catalogLoginItemId' => (
+                is_int($catalogLoginItemId) && $catalogLoginItemId > 0
+                    ? $catalogLoginItemId
+                    : 0
+            ),
+            'catalogLoginError' => $catalogLoginError,
         ], 'layouts/public');
     }
     public function cart(): void
@@ -272,6 +353,15 @@ final class CatalogController extends Controller
             $this->redirectWithMessage('catalog', 'Produk tidak tersedia.');
         }
 
+        // Guest harus login sebelum produk masuk ke keranjang.
+        if (!isset($_SESSION['user_id']) || (int) $_SESSION['user_id'] < 1) {
+            $_SESSION['catalog_login_item'] = $itemId;
+            $_SESSION['catalog_login_open'] = true;
+
+            header('Location: ' . url('catalog?login=1'), true, 303);
+            exit;
+        }
+
         $cart = $_SESSION['cart'] ?? [];
 
         if (!is_array($cart)) {
@@ -297,7 +387,7 @@ final class CatalogController extends Controller
         $cart[$itemId] = $newQuantity;
         $_SESSION['cart'] = $cart;
 
-        header('Location: ' . url('cart'), true, 303);
+        header('Location: ' . url('catalog'), true, 303);
         exit;
     }
     public function updateCart(): void

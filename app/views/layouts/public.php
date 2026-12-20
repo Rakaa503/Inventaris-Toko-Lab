@@ -15,9 +15,6 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
     <meta name="theme-color" content="#0d1117">
     <title><?= e($pageTitle) ?></title>
     <link rel="stylesheet" href="<?= e(url('css/public.css')) ?>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">
 </head>
 <body>
@@ -36,6 +33,7 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
     <path class="cart-plus" d="M39 5v8M35 9h8" stroke="#fff" stroke-width="2"
           stroke-linecap="round"/>
 </svg>
+<span class="lab-cart-badge"><?= (int) array_sum($_SESSION['cart'] ?? []) ?></span>
 </a>
 
         <?php

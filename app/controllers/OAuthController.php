@@ -60,6 +60,18 @@ final class OAuthController
                 $this->go('/');
             }
 
+            if ($name === 'google') {
+                $pendingItemId = filter_var(
+                    $_GET['pending_item_id'] ?? $_SESSION['catalog_login_item'] ?? null,
+                    FILTER_VALIDATE_INT
+                );
+
+                if (is_int($pendingItemId) && $pendingItemId > 0) {
+                    $_SESSION['oauth_pending_catalog_item'] = $pendingItemId;
+                    $_SESSION['catalog_login_item'] = $pendingItemId;
+                }
+            }
+
             $provider = $this->provider($name);
 
             $state = bin2hex(random_bytes(32));
@@ -223,11 +235,45 @@ final class OAuthController
 
             $this->auth->loginWithUser($user);
 
+            if ($name === 'google') {
+                $pendingItemId = filter_var(
+                    $_SESSION['oauth_pending_catalog_item'] ?? null,
+                    FILTER_VALIDATE_INT
+                );
+
+                if (is_int($pendingItemId) && $pendingItemId > 0) {
+                    $_SESSION['pending_catalog_item'] = $pendingItemId;
+                }
+
+                unset(
+                    $_SESSION['oauth_pending_catalog_item'],
+                    $_SESSION['catalog_login_item'],
+                    $_SESSION['catalog_login_open'],
+                    $_SESSION['catalog_login_error']
+                );
+            }
+
             $this->go('/');
         } catch (Throwable $exception) {
             error_log(
                 '[OAuth ' . $name . '] ' . $exception->getMessage()
             );
+
+            if (
+                $name === 'google'
+                && !empty($_SESSION['oauth_pending_catalog_item'])
+            ) {
+                $_SESSION['catalog_login_item'] =
+                    (int) $_SESSION['oauth_pending_catalog_item'];
+                $_SESSION['catalog_login_open'] = true;
+                $_SESSION['catalog_login_error'] =
+                    'Login Google gagal atau dibatalkan. Silakan coba lagi.';
+
+                unset($_SESSION['oauth_pending_catalog_item']);
+
+                header('Location: ' . url('catalog?login=1'), true, 303);
+                exit;
+            }
 
             $this->fail();
         }

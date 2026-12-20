@@ -28,12 +28,27 @@ final class AuthController extends Controller
     public function login(): void
     {
         if ($this->auth->isAuthenticated()) {
-            $this->redirect('/');
+            unset(
+            $_SESSION['catalog_login_item'],
+            $_SESSION['catalog_login_open'],
+            $_SESSION['catalog_login_error']
+        );
+
+        $this->redirect('/');
         }
+
+        $isCatalogModal = ($_POST['_catalog_modal'] ?? '') === '1';
 
         $token = $_POST['_token'] ?? '';
 
         if (!is_string($token) || !Csrf::verify($token)) {
+            if ($isCatalogModal) {
+                $_SESSION['catalog_login_open'] = true;
+                $_SESSION['catalog_login_error'] = 'Sesi formulir tidak valid atau sudah kedaluwarsa. Silakan muat ulang halaman.';
+                header('Location: ' . url('catalog?login=1'), true, 303);
+                exit;
+            }
+
             http_response_code(419);
 
             $this->render('auth/login', [
@@ -47,6 +62,13 @@ final class AuthController extends Controller
         try {
             $input = AuthValidator::validate($_POST);
         } catch (InvalidArgumentException $exception) {
+            if ($isCatalogModal) {
+                $_SESSION['catalog_login_open'] = true;
+                $_SESSION['catalog_login_error'] = $exception->getMessage();
+                header('Location: ' . url('catalog?login=1'), true, 303);
+                exit;
+            }
+
             http_response_code(422);
 
             $this->render('auth/login', [
@@ -67,6 +89,13 @@ final class AuthController extends Controller
             self::MAX_LOGIN_ATTEMPTS,
             self::LOGIN_WINDOW_SECONDS
         )) {
+            if ($isCatalogModal) {
+                $_SESSION['catalog_login_open'] = true;
+                $_SESSION['catalog_login_error'] = 'Terlalu banyak percobaan login. Silakan coba kembali setelah 15 menit.';
+                header('Location: ' . url('catalog?login=1'), true, 303);
+                exit;
+            }
+
             http_response_code(429);
 
             $this->render('auth/login', [
@@ -83,6 +112,13 @@ final class AuthController extends Controller
         );
 
         if ($user === null) {
+            if ($isCatalogModal) {
+                $_SESSION['catalog_login_open'] = true;
+                $_SESSION['catalog_login_error'] = 'Username/email atau password tidak valid.';
+                header('Location: ' . url('catalog?login=1'), true, 303);
+                exit;
+            }
+
             http_response_code(401);
 
             $this->render('auth/login', [
@@ -92,6 +128,21 @@ final class AuthController extends Controller
 
             return;
         }
+
+        $pendingItemId = filter_var(
+            $_POST['_pending_item_id'] ?? null,
+            FILTER_VALIDATE_INT
+        );
+
+        if (is_int($pendingItemId) && $pendingItemId > 0) {
+            $_SESSION['pending_catalog_item'] = $pendingItemId;
+        }
+
+        unset(
+            $_SESSION['catalog_login_item'],
+            $_SESSION['catalog_login_open'],
+            $_SESSION['catalog_login_error']
+        );
 
         $this->redirect('/');
     }

@@ -56,8 +56,8 @@ unset($_SESSION['catalog_message']);
                       stroke="#13B99B" stroke-width="5" stroke-linecap="round"/>
             </svg>
         </div>
-        <span class="cart-art-spark spark-one">✦</span>
-        <span class="cart-art-spark spark-two">✧</span>
+        <span class="cart-art-spark spark-one">Ã¢Å“Â¦</span>
+        <span class="cart-art-spark spark-two">Ã¢Å“Â§</span>
     </div>
 
     <span class="cart-empty-tag">YOUR CART, YOUR CHOICE</span>
@@ -70,7 +70,7 @@ unset($_SESSION['catalog_message']);
     <a class="store-button cart-explore-button"
        href="<?= e(url('catalog')) ?>">
         <span>Jelajahi katalog</span>
-        <span class="cart-button-arrow" aria-hidden="true">→</span>
+        <span class="cart-button-arrow" aria-hidden="true">Ã¢â€ â€™</span>
     </a>
 
     <div class="cart-empty-footer">
@@ -82,7 +82,9 @@ unset($_SESSION['catalog_message']);
         <div class="cart-layout">
             <div class="cart-items">
                 <?php foreach ($products as $product): ?>
-                    <article class="cart-item">
+                    <article class="cart-item"
+         data-cart-price="<?= (float) $product['price'] ?>"
+         data-cart-quantity="<?= (int) $product['cart_quantity'] ?>">
                                                 <?php if (!$product['unavailable']): ?>
                             <label class="cart-select-product">
                                 <input
@@ -145,12 +147,12 @@ unset($_SESSION['catalog_message']);
 
                     <div class="summary-row">
                         <span>Produk dipilih</span>
-                        <strong><?= (int) $selectedCount ?> produk</strong>
+                        <strong id="cart-selected-count"><?= (int) $selectedCount ?> produk</strong>
                     </div>
 
                     <div class="summary-row summary-total">
                         <span>Total pilihan</span>
-                        <strong><?= e($formatPrice($total)) ?></strong>
+                        <strong id="cart-selected-total" data-total="<?= (float) $total ?>"><?= e($formatPrice($total)) ?></strong>
                     </div>
 
                     <button type="submit"
@@ -166,3 +168,4 @@ unset($_SESSION['catalog_message']);
         </div>
     <?php endif; ?>
 </section>
+<script src="<?= e(url('js/cart-live-total.js')) ?>" defer></script>
