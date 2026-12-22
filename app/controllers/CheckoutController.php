@@ -1,0 +1,254 @@
+<?php
+
+declare(strict_types=1);
+
+final class CheckoutController extends Controller
+{
+    public function __construct(private PDO $pdo)
+    {
+    }
+
+    public function store(User $user): void
+    {
+        $this->verifyCsrf();
+
+        $cart = $_SESSION['cart'] ?? [];
+        $postedIds = $_POST['selected_ids'] ?? [];
+        $sessionIds = $_SESSION['cart_selected'] ?? [];
+        $cartIds = array_map('intval', array_keys(is_array($cart) ? $cart : []));
+
+        if (!is_array($postedIds)) {
+            $this->failCart('Pilihan produk tidak valid.');
+        }
+
+        $candidateIds = $postedIds !== []
+            ? $postedIds
+            : (is_array($sessionIds) && $sessionIds !== []
+                ? $sessionIds
+                : $cartIds);
+
+        $selectedIds = array_values(array_unique(array_intersect(
+            array_map('intval', $candidateIds),
+            $cartIds
+        )));
+
+        $_SESSION['cart_selected'] = $selectedIds;
+        $orderType = $_POST['order_type'] ?? '';
+        $notes = $_POST['notes'] ?? null;
+
+        $recipientName = trim((string) ($_POST['recipient_name'] ?? ''));
+        $recipientPhone = trim((string) ($_POST['recipient_phone'] ?? ''));
+        $shippingAddress = trim((string) ($_POST['shipping_address'] ?? ''));
+
+        if (
+            $recipientName === ''
+            || $recipientPhone === ''
+            || $shippingAddress === ''
+        ) {
+            $this->failCart('Nama penerima, nomor telepon, dan alamat wajib diisi.');
+        }
+
+        if (
+            strlen($recipientName) > 120
+            || strlen($recipientPhone) > 25
+            || strlen($shippingAddress) > 500
+            || !preg_match('/^[0-9+() -]{8,25}$/', $recipientPhone)
+        ) {
+            $this->failCart('Data pengiriman tidak valid. Periksa kembali.');
+        }
+
+        if (!is_array($cart) || !is_array($selectedIds)) {
+            $this->failCart('Data keranjang tidak valid.');
+        }
+
+        if (!is_string($orderType)) {
+            $this->failCart('Jenis pesanan tidak valid.');
+        }
+
+        if ($notes !== null && !is_string($notes)) {
+            $this->failCart('Catatan pesanan tidak valid.');
+        }
+
+        try {
+            $service = new CheckoutService($this->pdo);
+
+            $order = $service->createOrder(
+                $user->id,
+                $cart,
+                $selectedIds,
+                $orderType,
+                $recipientName,
+                $recipientPhone,
+                $shippingAddress,
+                $notes
+            );
+
+            // Hanya hapus produk yang sukses masuk invoice.
+            foreach ($order['item_ids'] as $itemId) {
+                unset($_SESSION['cart'][$itemId]);
+                unset($_SESSION['cart_prices'][$itemId]);
+            }
+
+            $_SESSION['cart_selected'] = array_values(
+                array_diff(
+                    array_map('intval', $_SESSION['cart_selected'] ?? []),
+                    $order['item_ids']
+                )
+            );
+
+            header(
+                'Location: ' . url('orders/detail?id=' . $order['order_id']),
+                true,
+                303
+            );
+            exit;
+        } catch (DomainException | InvalidArgumentException $exception) {
+            $this->failCart($exception->getMessage());
+        } catch (Throwable $exception) {
+            error_log('Checkout gagal: ' . $exception->getMessage());
+            $this->failCart('Checkout gagal diproses. Periksa keranjang dan coba lagi.');
+        }
+    }
+
+    public function detail(User $user): void
+    {
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+        if (!is_int($id) || $id < 1) {
+            $this->failCart('Invoice tidak valid.');
+        }
+
+        $statement = $this->pdo->prepare(
+            'SELECT o.id, o.order_number, o.order_type, o.status,
+                    o.subtotal, o.total, o.notes, o.payment_due_at,
+                    o.recipient_name, o.recipient_phone, o.shipping_address,
+                    o.created_at, p.payment_method, p.payment_status
+             FROM orders o
+             INNER JOIN payments p ON p.order_id = o.id
+             WHERE o.id = :id AND o.user_id = :user_id
+             LIMIT 1'
+        );
+        $statement->execute([
+            'id' => $id,
+            'user_id' => $user->id,
+        ]);
+
+        $order = $statement->fetch();
+
+        if ($order === false) {
+            http_response_code(404);
+            exit('Invoice tidak ditemukan.');
+        }
+
+        $items = $this->pdo->prepare(
+            'SELECT item_name, item_code, quantity, unit_price, line_total
+             FROM order_items
+             WHERE order_id = :order_id
+             ORDER BY id ASC'
+        );
+        $items->execute(['order_id' => $id]);
+
+        $this->render('public/order-detail', [
+            'pageTitle' => 'Invoice ' . $order['order_number'] . ' - LabStock',
+            'description' => 'Detail pesanan LabStock.',
+            'order' => $order,
+            'items' => $items->fetchAll(),
+        ], 'layouts/public');
+    }
+
+    public function notifyPaid(User $user): void
+    {
+        $this->verifyCsrf();
+
+        $orderId = filter_input(INPUT_POST, 'order_id', FILTER_VALIDATE_INT);
+
+        if (!is_int($orderId) || $orderId < 1) {
+            $this->failCart('Invoice tidak valid.');
+        }
+
+        $this->pdo->beginTransaction();
+
+        try {
+            $statement = $this->pdo->prepare(
+                'SELECT o.id, o.status, o.payment_due_at, p.payment_status
+                 FROM orders o
+                 INNER JOIN payments p ON p.order_id = o.id
+                 WHERE o.id = :id AND o.user_id = :user_id
+                 FOR UPDATE'
+            );
+            $statement->execute([
+                'id' => $orderId,
+                'user_id' => $user->id,
+            ]);
+
+            $order = $statement->fetch();
+
+            if ($order === false) {
+                throw new DomainException('Invoice tidak ditemukan.');
+            }
+
+            if (
+                $order['status'] !== 'pending'
+                || $order['payment_status'] !== 'pending'
+                || strtotime((string) $order['payment_due_at']) <= time()
+            ) {
+                throw new DomainException(
+                    'Invoice tidak lagi menerima konfirmasi pembayaran.'
+                );
+            }
+
+            $update = $this->pdo->prepare(
+                'UPDATE payments
+                 SET payment_status = "awaiting_verification",
+                     updated_at = NOW()
+                 WHERE order_id = :order_id
+                   AND payment_status = "pending"'
+            );
+            $update->execute(['order_id' => $orderId]);
+
+            if ($update->rowCount() !== 1) {
+                throw new DomainException('Status pembayaran berubah. Muat ulang invoice.');
+            }
+
+            $this->pdo->commit();
+
+            $_SESSION['catalog_message'] =
+                'Konfirmasi diterima. Pembayaran menunggu verifikasi admin.';
+
+            header(
+                'Location: ' . url('orders/detail?id=' . $orderId),
+                true,
+                303
+            );
+            exit;
+        } catch (Throwable $exception) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+
+            if ($exception instanceof DomainException) {
+                $this->failCart($exception->getMessage());
+            }
+
+            error_log('Konfirmasi pembayaran gagal: ' . $exception->getMessage());
+            $this->failCart('Konfirmasi pembayaran gagal. Silakan coba lagi.');
+        }
+    }
+
+    private function verifyCsrf(): void
+    {
+        $token = $_POST['_token'] ?? '';
+
+        if (!is_string($token) || !Csrf::verify($token)) {
+            http_response_code(403);
+            exit('Permintaan tidak valid. Silakan muat ulang halaman.');
+        }
+    }
+
+    private function failCart(string $message): never
+    {
+        $_SESSION['catalog_message'] = $message;
+        header('Location: ' . url('cart'), true, 303);
+        exit;
+    }
+}

@@ -1,0 +1,146 @@
+﻿.invoice-qris-panel {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(128, 128, 128, .2);
+}
+.invoice-qris-demo {
+    max-width: 340px;
+    margin: 20px auto;
+    padding: 24px 18px;
+    border: 2px dashed #d49b35;
+    border-radius: 18px;
+    background: #fffaf0;
+    color: #493819;
+    text-align: center;
+}
+.invoice-qris-demo-mark {
+    font-size: 28px;
+    font-weight: 900;
+    color: #167b50;
+    letter-spacing: 2px;
+}
+.invoice-qris-demo-symbol {
+    display: grid;
+    grid-template-columns: repeat(3, 36px);
+    gap: 5px;
+    justify-content: center;
+    margin: 20px auto;
+    opacity: .45;
+}
+.invoice-qris-demo-symbol span {
+    width: 36px;
+    height: 36px;
+    border: 7px solid #493819;
+    box-sizing: border-box;
+}
+.invoice-qris-demo-symbol .center {
+    background: #493819;
+}
+.invoice-qris-demo strong {
+    display: block;
+    font-size: 13px;
+}
+.invoice-qris-demo p,
+.invoice-qris-note {
+    font-size: 13px;
+    line-height: 1.6;
+}
+.invoice-qris-total {
+    text-align: center;
+    font-size: 17px;
+}
+.invoice-qris-total strong {
+    display: block;
+    font-size: 24px;
+    margin-top: 6px;
+}
+.invoice-scan-area {
+    margin: 18px 0;
+}
+#invoice-scan-video {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 14px auto;
+    border-radius: 12px;
+    background: #111;
+}
+.invoice-scan-status {
+    text-align: center;
+    font-size: 14px;
+}
+.invoice-scan-stop {
+    display: block;
+    margin: 10px auto;
+    padding: 10px 18px;
+    border: 1px solid #888;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* QR PAYMENT DEMO SUCCESS */
+.invoice-demo-success {
+    margin-top: 24px;
+    padding: 28px 20px;
+    border: 1px solid #9de8c5;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ecfff5, #ffffff);
+    text-align: center;
+    color: #145c3b;
+    animation: invoiceDemoIn .35s ease-out;
+}
+
+.invoice-demo-success[hidden] {
+    display: none !important;
+}
+
+.invoice-demo-check {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #16a765;
+    color: white;
+    font-size: 42px;
+    font-weight: 800;
+    box-shadow: 0 8px 25px #16a76535;
+}
+
+.invoice-demo-success h3 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.invoice-demo-label {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fff2cc;
+    color: #865d00;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.invoice-demo-code {
+    overflow-wrap: anywhere;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f2f7f4;
+    font-size: 13px;
+}
+
+@keyframes invoiceDemoIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

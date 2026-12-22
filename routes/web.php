@@ -235,6 +235,43 @@ $app->post('/admin/users/status', static function (): void {
     );
 });
 
+/* ADMIN CUSTOMER ORDER ROUTES */
+
+$app->get('/admin/orders', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new AdminOrdersController())->index($user);
+                }
+            );
+        }
+    );
+});
+
+$app->post('/admin/orders/verify', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new AdminOrdersController())->verify($user);
+                }
+            );
+        }
+    );
+});
 // TRANSACTION ROUTES
 
 $app->get('/transactions', static function (): void {
@@ -372,6 +409,47 @@ foreach (['google', 'github'] as $oauthProvider) {
     });
 }
 
+// CUSTOMER CHECKOUT DAN INVOICE
+
+$makeCheckoutController = static function (): CheckoutController {
+    return new CheckoutController(Database::getConnection());
+};
+
+$app->post('/checkout', static function () use ($makeCheckoutController): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($makeCheckoutController): void {
+            $makeCheckoutController()->store($user);
+        }
+    );
+});
+
+$app->get('/orders/detail', static function () use ($makeCheckoutController): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($makeCheckoutController): void {
+            $makeCheckoutController()->detail($user);
+        }
+    );
+});
+
+$app->post('/orders/notify-paid', static function () use ($makeCheckoutController): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($makeCheckoutController): void {
+            $makeCheckoutController()->notifyPaid($user);
+        }
+    );
+});
 // PUBLIC USER STORE: KATALOG DAN KERANJANG
 
 $app->get('/catalog', static function (): void {
@@ -379,7 +457,11 @@ $app->get('/catalog', static function (): void {
 });
 
 $app->get('/cart', static function (): void {
-    (new CatalogController(Database::getConnection()))->cart();
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $user = $authService->currentUser();
+
+    (new CatalogController($pdo))->cart($user);
 });
 
 
@@ -393,3 +475,4 @@ $app->post('/cart/add', static function (): void {
 $app->post('/cart/update', static function (): void {
     (new CatalogController(Database::getConnection()))->updateCart();
 });
+

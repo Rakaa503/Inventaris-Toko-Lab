@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+$checkoutUser = $user ?? null;
+
 $formatPrice = static fn ($price): string =>
     'Rp ' . number_format((float) $price, 0, ',', '.');
 
@@ -56,8 +58,8 @@ unset($_SESSION['catalog_message']);
                       stroke="#13B99B" stroke-width="5" stroke-linecap="round"/>
             </svg>
         </div>
-        <span class="cart-art-spark spark-one">Ã¢Å“Â¦</span>
-        <span class="cart-art-spark spark-two">Ã¢Å“Â§</span>
+        <span class="cart-art-spark spark-one">✦</span>
+        <span class="cart-art-spark spark-two">✧</span>
     </div>
 
     <span class="cart-empty-tag">YOUR CART, YOUR CHOICE</span>
@@ -70,7 +72,7 @@ unset($_SESSION['catalog_message']);
     <a class="store-button cart-explore-button"
        href="<?= e(url('catalog')) ?>">
         <span>Jelajahi katalog</span>
-        <span class="cart-button-arrow" aria-hidden="true">Ã¢â€ â€™</span>
+        <span class="cart-button-arrow" aria-hidden="true">→</span>
     </a>
 
     <div class="cart-empty-footer">
@@ -155,11 +157,113 @@ unset($_SESSION['catalog_message']);
                         <strong id="cart-selected-total" data-total="<?= (float) $total ?>"><?= e($formatPrice($total)) ?></strong>
                     </div>
 
-                    <button type="submit"
-                            class="store-button store-button-wide">
-                        Terapkan Pilihan
-                    </button>
+                    <button type="button" class="store-button store-button-wide" id="openCheckout">Checkout</button>
                 </form>
+
+                
+
+<div class="checkout-modal" id="checkoutModal" aria-hidden="true" hidden>
+    <div class="checkout-backdrop" data-close-checkout></div>
+
+    <section class="checkout-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="checkoutTitle">
+
+        <button type="button"
+                class="checkout-close"
+                id="closeCheckout"
+                aria-label="Tutup">&times;</button>
+
+        <div class="checkout-heading">
+            <span class="checkout-kicker">LABSTOCK CHECKOUT</span>
+            <h2 id="checkoutTitle">Selesaikan Pesanan</h2>
+            <p>Periksa identitas, lengkapi alamat pengiriman, lalu lanjutkan pembayaran.</p>
+        </div>
+
+        <div class="checkout-section-title">Akun pembeli</div>
+        <div class="checkout-account-card">
+            <div class="checkout-account-avatar" aria-hidden="true">
+                <?= e(strtoupper(substr((string) ($checkoutUser?->name ?? $checkoutUser?->username ?? "U"), 0, 1))) ?>
+            </div>
+            <div class="checkout-account-info">
+                <strong><?= e($checkoutUser?->name ?? "Akun pembeli") ?></strong>
+                <span><?= e($checkoutUser?->email ?? "-") ?></span>
+                <small>@<?= e($checkoutUser?->username ?? "-") ?></small>
+            </div>
+            <span class="checkout-account-badge">Aktif</span>
+        </div>
+
+        <form method="POST" action="<?= e(url('checkout')) ?>" class="checkout-form">
+            <?= Csrf::field() ?>
+
+            <div class="checkout-section-title">Informasi penerima</div>
+
+            <div class="checkout-field">
+                <label for="recipient-name">Nama penerima <span>*</span></label>
+                <input type="text" name="recipient_name" id="recipient-name"
+                       maxlength="120" autocomplete="name" required
+                       value="<?= e($checkoutUser?->name ?? "Akun pembeli") ?>"
+                       placeholder="Nama lengkap penerima">
+            </div>
+
+            <div class="checkout-field">
+                <label for="recipient-phone">Nomor HP / WhatsApp <span>*</span></label>
+                <input type="tel" name="recipient_phone" id="recipient-phone"
+                       maxlength="25" autocomplete="tel"
+                       pattern="[0-9+()\ -]{8,25}" required
+                       placeholder="08xxxxxxxxxx">
+            </div>
+
+            <div class="checkout-field">
+                <label for="shipping-address">Alamat lengkap <span>*</span></label>
+                <textarea name="shipping_address" id="shipping-address"
+                          maxlength="500" autocomplete="street-address"
+                          placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos"
+                          required></textarea>
+            </div>
+
+            <div class="checkout-field">
+                <label for="checkout-order-type">Jenis pesanan</label>
+                <select name="order_type" id="checkout-order-type" required>
+                    <option value="satuan">Satuan - satu jenis barang</option>
+                    <option value="borongan">Borongan - minimal dua jenis barang</option>
+                </select>
+            </div>
+
+            <div class="checkout-field">
+                <label for="checkout-notes">Catatan <small>(opsional)</small></label>
+                <textarea name="notes" id="checkout-notes"
+                          maxlength="500"
+                          placeholder="Catatan tambahan untuk pesanan"></textarea>
+            </div>
+
+            <div class="checkout-section-title">Metode pembayaran</div>
+            <div class="checkout-payment-card">
+                <div class="checkout-qris-mark">QR</div>
+                <div class="checkout-payment-info">
+                    <strong>QRIS</strong>
+                    <span>Pembayaran melalui kode QRIS</span>
+                    <small>Status pembayaran akan diverifikasi oleh admin.</small>
+                </div>
+                <span class="checkout-payment-selected">Dipilih</span>
+            </div>
+
+            <button type="submit" class="checkout-submit">
+                Konfirmasi Checkout <span aria-hidden="true">&rarr;</span>
+            </button>
+
+            <p class="checkout-secure">
+                Pastikan data penerima dan alamat sudah benar sebelum mengirim pesanan.
+            </p>
+        </form>
+    </section>
+</div>
+<link rel="stylesheet" href="<?= e(url('css/checkout-modal.css')) ?>">
+
+
+
+<script src="<?= e(url('js/checkout-modal.js')) ?>" defer></script>
 
                 <a class="continue-shopping" href="<?= e(url('catalog')) ?>">
                     Lanjut belanja
@@ -169,3 +273,4 @@ unset($_SESSION['catalog_message']);
     <?php endif; ?>
 </section>
 <script src="<?= e(url('js/cart-live-total.js')) ?>" defer></script>
+

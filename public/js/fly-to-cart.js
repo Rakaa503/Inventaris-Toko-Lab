@@ -1,6 +1,7 @@
 ﻿(() => {
-    document.addEventListener("submit", (event) => {
+    document.addEventListener("submit", async (event) => {
         const form = event.target.closest(".product-bottom form");
+
         if (!form || form.classList.contains("labstock-cart-form")) return;
 
         const button = event.submitter;
@@ -14,10 +15,16 @@
         const card = form.closest(".product-card");
         const image = card?.querySelector(".product-image img");
         const cart = document.querySelector(".cart-brand");
+        const badge = document.querySelector(".lab-cart-badge");
+
         if (!card || !cart) return;
 
         event.preventDefault();
         form.dataset.flyCartBusy = "1";
+
+        const originalText = button.textContent;
+        button.textContent = "Menambahkan...";
+        button.disabled = true;
 
         const startElement = image || card.querySelector(".product-image");
         const start = startElement.getBoundingClientRect();
@@ -41,14 +48,10 @@
 
         document.body.appendChild(flyer);
 
-        button.dataset.originalText = button.textContent;
-        button.textContent = "Menambahkan...";
-        button.disabled = true;
-
         const x = end.left + end.width / 2 - (start.left + start.width / 2);
         const y = end.top + end.height / 2 - (start.top + start.height / 2);
 
-        flyer.animate([
+        const animation = flyer.animate([
             {
                 transform: "translate(0,0) scale(1)",
                 opacity: 1,
@@ -68,15 +71,58 @@
             duration: 720,
             easing: "cubic-bezier(.22,.8,.25,1)",
             fill: "forwards"
-        }).onfinish = () => {
+        });
+
+        try {
+            const request = fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                credentials: "same-origin",
+                redirect: "follow"
+            });
+
+            await animation.finished;
             flyer.remove();
+
+            const response = await request;
+
+            if (!response.ok) {
+                throw new Error("Gagal menambahkan produk.");
+            }
+
+            const quantity = parseInt(
+                form.querySelector('input[name="quantity"]')?.value || "1",
+                10
+            );
+
+            if (badge) {
+                const current = parseInt(badge.textContent.trim() || "0", 10);
+                badge.textContent = current + quantity;
+            }
 
             cart.classList.remove("lab-cart-bounce");
             void cart.offsetWidth;
             cart.classList.add("lab-cart-bounce");
 
-            form.dataset.flyCartBusy = "done";
-            form.submit();
-        };
+            button.textContent = "✓ Ditambahkan";
+
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.disabled = false;
+                form.dataset.flyCartBusy = "0";
+            }, 1300);
+
+        } catch (error) {
+            flyer.remove();
+            button.textContent = "Gagal, coba lagi";
+            button.disabled = false;
+            form.dataset.flyCartBusy = "0";
+
+            setTimeout(() => {
+                button.textContent = originalText;
+            }, 1500);
+
+            console.error("LabStock cart:", error);
+        }
     });
 })();

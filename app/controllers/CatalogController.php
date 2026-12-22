@@ -185,7 +185,7 @@ final class CatalogController extends Controller
             'catalogLoginError' => $catalogLoginError,
         ], 'layouts/public');
     }
-    public function cart(): void
+    public function cart(?User $user = null): void
     {
         $cart = $_SESSION['cart'] ?? [];
         $products = [];
@@ -280,6 +280,7 @@ final class CatalogController extends Controller
             'products' => $products,
             'total' => $selectedTotal,
             'selectedCount' => $selectedCount,
+            'user' => $user,
         ], 'layouts/public');
     }
     public function selectCartItems(): void

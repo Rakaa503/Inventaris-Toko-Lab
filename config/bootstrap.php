@@ -17,14 +17,54 @@ $baseUrl = rtrim(
     '/'
 );
 
+$publicBaseUrl = rtrim(
+    Env::get('APP_PUBLIC_URL', ''),
+    '/'
+);
+
 if (!filter_var($baseUrl, FILTER_VALIDATE_URL)) {
     throw new RuntimeException('APP_URL tidak valid.');
 }
 
+if (
+    $publicBaseUrl !== ''
+    && (
+        !filter_var($publicBaseUrl, FILTER_VALIDATE_URL)
+        || parse_url($publicBaseUrl, PHP_URL_SCHEME) !== 'https'
+    )
+) {
+    throw new RuntimeException('APP_PUBLIC_URL harus berupa URL HTTPS yang valid.');
+}
+
+$publicHost = $publicBaseUrl !== ''
+    ? strtolower((string) parse_url($publicBaseUrl, PHP_URL_HOST))
+    : '';
+
+$publicPort = $publicBaseUrl !== ''
+    ? parse_url($publicBaseUrl, PHP_URL_PORT)
+    : null;
+
+$publicHostHeader = $publicHost;
+
+if ($publicPort !== null) {
+    $publicHostHeader .= ':' . $publicPort;
+}
+
+$requestHost = strtolower(trim($_SERVER['HTTP_HOST'] ?? ''));
+
+$isPublicRequest = $publicHostHeader !== ''
+    && hash_equals($publicHostHeader, $requestHost);
+
+if ($isPublicRequest) {
+    $baseUrl = $publicBaseUrl;
+}
+
 define('BASE_URL', $baseUrl);
 
-$isHttps = !empty($_SERVER['HTTPS'])
-    && $_SERVER['HTTPS'] !== 'off';
+$isHttps = (
+    !empty($_SERVER['HTTPS'])
+    && $_SERVER['HTTPS'] !== 'off'
+) || $isPublicRequest;
 
 $secureCookie = Env::get('SESSION_SECURE_COOKIE', 'false') === 'true';
 

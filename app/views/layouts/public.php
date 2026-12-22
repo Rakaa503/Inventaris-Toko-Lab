@@ -16,6 +16,7 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
     <title><?= e($pageTitle) ?></title>
     <link rel="stylesheet" href="<?= e(url('css/public.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('css/invoice-qris.css')) ?>">
 </head>
 <body>
     <header class="site-header">
@@ -118,6 +119,7 @@ $isCatalogPage = rtrim($currentPath, '/') === rtrim($catalogPath, '/');
 
 
 <script src="<?= e(url('js/dynamic-search.js?v=2')) ?>" defer></script>
+<script src="<?= e(url('js/invoice-qris.js')) ?>" defer></script>
 </body>
 </html>
 

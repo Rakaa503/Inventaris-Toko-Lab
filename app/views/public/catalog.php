@@ -210,7 +210,7 @@ $formatPrice = static fn ($price): string =>
             </g>
         </g>
     </svg>
-    <div class="bear-caption">Hai! Selamat datang kembali ðŸ‘‹</div>
+    <div class="bear-caption">Hai! Selamat datang kembali 👋</div>
 </div>
         <button type="button" class="labstock-login-close" id="catalogLoginClose" aria-label="Tutup">&times;</button>
 
