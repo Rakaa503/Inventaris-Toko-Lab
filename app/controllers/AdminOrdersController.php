@@ -20,6 +20,7 @@ final class AdminOrdersController extends Controller
                 o.recipient_phone,
                 o.shipping_address,
                 o.created_at,
+                o.qr_scanned_at,
                 u.name AS customer_name,
                 u.email AS customer_email,
                 p.payment_method,

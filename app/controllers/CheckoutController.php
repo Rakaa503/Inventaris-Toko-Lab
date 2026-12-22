@@ -83,6 +83,21 @@ final class CheckoutController extends Controller
                 $notes
             );
 
+            // Token QR unik untuk setiap invoice.
+            $qrToken = bin2hex(random_bytes(32));
+
+            $saveQr = $this->pdo->prepare(
+                'UPDATE orders SET qr_token = :token WHERE id = :id'
+            );
+            $saveQr->execute([
+                'token' => $qrToken,
+                'id' => $order['order_id'],
+            ]);
+
+            if ($saveQr->rowCount() !== 1) {
+                throw new RuntimeException('Token QR invoice gagal disimpan.');
+            }
+
             // Hanya hapus produk yang sukses masuk invoice.
             foreach ($order['item_ids'] as $itemId) {
                 unset($_SESSION['cart'][$itemId]);
@@ -122,7 +137,8 @@ final class CheckoutController extends Controller
             'SELECT o.id, o.order_number, o.order_type, o.status,
                     o.subtotal, o.total, o.notes, o.payment_due_at,
                     o.recipient_name, o.recipient_phone, o.shipping_address,
-                    o.created_at, p.payment_method, p.payment_status
+                    o.created_at, o.qr_token, o.qr_scanned_at,
+                    p.payment_method, p.payment_status
              FROM orders o
              INNER JOIN payments p ON p.order_id = o.id
              WHERE o.id = :id AND o.user_id = :user_id
@@ -140,6 +156,36 @@ final class CheckoutController extends Controller
             exit('Invoice tidak ditemukan.');
         }
 
+        if (
+            !is_string($order['qr_token'])
+            || !preg_match('/^[a-f0-9]{64}$/', $order['qr_token'])
+        ) {
+            $order['qr_token'] = bin2hex(random_bytes(32));
+
+            $saveQr = $this->pdo->prepare(
+                'UPDATE orders SET qr_token = :token WHERE id = :id'
+            );
+            $saveQr->execute([
+                'token' => $order['qr_token'],
+                'id' => $id,
+            ]);
+        }
+
+        $publicBaseUrl = rtrim(
+            (string) Env::get('APP_PUBLIC_URL', BASE_URL),
+            '/'
+        );
+
+        if ($publicBaseUrl === '') {
+            $publicBaseUrl = BASE_URL;
+        }
+
+        $tokenQuery = '?token=' . rawurlencode($order['qr_token']);
+
+        $scanUrl = $publicBaseUrl . '/orders/scan' . $tokenQuery;
+        $scanStatusUrl = url('orders/scan-status' . $tokenQuery);
+        $thankYouUrl = url('orders/thank-you');
+
         $items = $this->pdo->prepare(
             'SELECT item_name, item_code, quantity, unit_price, line_total
              FROM order_items
@@ -153,9 +199,85 @@ final class CheckoutController extends Controller
             'description' => 'Detail pesanan LabStock.',
             'order' => $order,
             'items' => $items->fetchAll(),
+            'scanUrl' => $scanUrl,
+            'scanStatusUrl' => $scanStatusUrl,
+            'thankYouUrl' => $thankYouUrl,
         ], 'layouts/public');
     }
 
+    public function scan(): void
+    {
+        $token = $_GET['token'] ?? '';
+
+        if (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/', $token)) {
+            http_response_code(400);
+            exit('QR tidak valid.');
+        }
+
+        $find = $this->pdo->prepare(
+            'SELECT id FROM orders WHERE qr_token = :token LIMIT 1'
+        );
+        $find->execute(['token' => $token]);
+
+        $order = $find->fetch(PDO::FETCH_ASSOC);
+
+        if ($order === false) {
+            http_response_code(404);
+            exit('QR invoice tidak ditemukan.');
+        }
+
+        $update = $this->pdo->prepare(
+            'UPDATE orders
+             SET qr_scanned_at = COALESCE(qr_scanned_at, NOW())
+             WHERE id = :id'
+        );
+        $update->execute(['id' => $order['id']]);
+
+        $this->thankYou();
+    }
+
+    public function scanStatus(): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store, no-cache, must-revalidate');
+
+        $token = $_GET['token'] ?? '';
+
+        if (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/', $token)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Token tidak valid.']);
+            exit;
+        }
+
+        $statement = $this->pdo->prepare(
+            'SELECT qr_scanned_at
+             FROM orders
+             WHERE qr_token = :token
+             LIMIT 1'
+        );
+        $statement->execute(['token' => $token]);
+
+        $order = $statement->fetch(PDO::FETCH_ASSOC);
+
+        if ($order === false) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Invoice tidak ditemukan.']);
+            exit;
+        }
+
+        echo json_encode([
+            'scanned' => $order['qr_scanned_at'] !== null,
+        ]);
+        exit;
+    }
+
+    public function thankYou(): void
+    {
+        $this->render('public/order-thank-you', [
+            'pageTitle' => 'Terima kasih sudah order! - LabStock',
+            'description' => 'Terima kasih telah melakukan pemesanan di LabStock.',
+        ], 'layouts/public');
+    }
     public function notifyPaid(User $user): void
     {
         $this->verifyCsrf();

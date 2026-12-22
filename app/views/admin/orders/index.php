@@ -27,6 +27,9 @@ function adminOrderStatusLabel(string $status): string
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Verifikasi Pesanan | LabStock</title>
+    <?php if ($result === ''): ?>
+        <meta http-equiv="refresh" content="8">
+    <?php endif; ?>
     <link rel="stylesheet" href="<?= e(url('assets/css/app.css')) ?>">
 </head>
 <body>
@@ -67,13 +70,14 @@ function adminOrderStatusLabel(string $status): string
                     <th>Total</th>
                     <th>Pembayaran</th>
                     <th>Jatuh Tempo</th>
+                    <th>QR Scan</th>
                     <th>Aksi</th>
                 </tr>
                 </thead>
                 <tbody>
                 <?php if (empty($orders)): ?>
                     <tr>
-                        <td colspan="9">Belum ada pesanan customer.</td>
+                        <td colspan="10">Belum ada pesanan customer.</td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($orders as $order): ?>
@@ -99,6 +103,14 @@ function adminOrderStatusLabel(string $status): string
                                 <small><?= e(adminOrderStatusLabel($order['order_status'])) ?></small>
                             </td>
                             <td><?= e($order['payment_due_at'] ?? '-') ?></td>
+                            <td>
+                                <?php if (!empty($order['qr_scanned_at'])): ?>
+                                    <strong>Sudah dipindai</strong>
+                                    <small><?= e($order['qr_scanned_at']) ?></small>
+                                <?php else: ?>
+                                    <span>Belum dipindai</span>
+                                <?php endif; ?>
+                            </td>
                             <td>
                                 <?php if (
                                     $order['order_status'] === 'pending'

@@ -415,6 +415,17 @@ $makeCheckoutController = static function (): CheckoutController {
     return new CheckoutController(Database::getConnection());
 };
 
+$app->get('/orders/thank-you', static function (): void {
+    (new CheckoutController(Database::getConnection()))->thankYou();
+});
+
+$app->get('/orders/scan', static function (): void {
+    (new CheckoutController(Database::getConnection()))->scan();
+});
+
+$app->get('/orders/scan-status', static function (): void {
+    (new CheckoutController(Database::getConnection()))->scanStatus();
+});
 $app->post('/checkout', static function () use ($makeCheckoutController): void {
     $pdo = Database::getConnection();
     $authService = new AuthService(new UserRepository($pdo));

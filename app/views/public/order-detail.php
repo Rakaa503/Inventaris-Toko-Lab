@@ -67,15 +67,18 @@ $orderStatus = [
         <?php endforeach; ?>
 
         <section class="invoice-qris-panel" id="invoice-qris-panel">
-            <h2>Pembayaran QRIS</h2>
+            <h2>QR Halaman Terima Kasih</h2>
 
-            <div class="invoice-qris-demo" role="img" aria-label="QR demo">
-    <div class="invoice-qris-demo-mark">QRIS DEMO</div>
+            <div class="invoice-qris-demo" >
+    <div class="invoice-qris-demo-mark">LABSTOCK</div>
     <div id="labstock-demo-qr"
+         data-tracking-url="<?= e($scanUrl) ?>"
+         data-status-url="<?= e($scanStatusUrl) ?>"
+         data-thank-you-url="<?= e($thankYouUrl) ?>"
          style="display:flex;justify-content:center;margin:20px auto;min-height:230px">
     </div>
-    <strong>SCAN UNTUK DEMO SUKSES</strong>
-    <p>Scan QR menggunakan kamera HP.</p>
+    <strong>SCAN QR CODE</strong>
+    <p>Scan menggunakan Google Lens atau kamera HP untuk membuka halaman LabStock.</p>
 </div>
 <p class="invoice-qris-total">
                 Nominal invoice:
@@ -83,32 +86,20 @@ $orderStatus = [
             </p>
 
             <p class="invoice-qris-note">
-                QRIS resmi merchant akan ditampilkan di sini setelah tersedia.
-                Jangan melakukan pembayaran ke QR yang tidak terverifikasi.
+                QR ini hanya membuka halaman terima kasih LabStock.
+                QR ini bukan kode pembayaran.
             </p>
-
-            <div class="invoice-scan-area">
-                <button type="button" class="store-button store-button-wide"
-                        id="invoice-scan-start">
-                    Scan QR dengan Kamera
-                </button>
-
-                <video id="invoice-scan-video" playsinline muted hidden></video>
-                <p id="invoice-scan-status" class="invoice-scan-status" aria-live="polite">
-                    Kamera belum diaktifkan.
-                </p>
-                <button type="button" id="invoice-scan-stop"
-                        class="invoice-scan-stop" hidden>
-                    Tutup Kamera
-                </button>
-            </div>
-
-            <p class="invoice-qris-note">
-                Scan QR hanya membaca kode. Pembayaran tetap menunggu verifikasi admin.
+            <p>
+                <a class="continue-shopping" href="<?= e(url('orders/thank-you')) ?>">
+                    Buka halaman terima kasih
+                </a>
+            </p>
+<p class="invoice-qris-note">
+                Pembayaran tetap dikonfirmasi melalui tombol konfirmasi dan verifikasi admin.
             </p>
 
             <p>
-                Setelah membayar melalui aplikasi pembayaran dengan QRIS resmi,
+                Setelah melakukan pembayaran sesuai instruksi admin,
                 tekan tombol konfirmasi. Tombol ini hanya mengirim pemberitahuan
                 dan tidak otomatis mengesahkan pembayaran.
             </p>
