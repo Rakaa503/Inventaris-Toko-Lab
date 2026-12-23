@@ -107,6 +107,12 @@ $isCatalogPage = rtrim($currentPath, '/') === rtrim($catalogPath, '/');
                     <a href="<?= e(url('cara-order')) ?>#pembayaran">Simulasi Pembayaran</a>
                 </div>
             </details>
+            <a class="nav-link" href="<?= e(url('paylab')) ?>">PayLab</a>
+<?php if (($pageTitle ?? '') === 'PayLab | LabStock'): ?>
+    <a class="nav-link" href="<?= e(url('pesanan-saya')) ?>">
+        Pesanan Saya
+    </a>
+<?php endif; ?>
 
         </nav>
     </div>
@@ -122,4 +128,5 @@ $isCatalogPage = rtrim($currentPath, '/') === rtrim($catalogPath, '/');
 <script src="<?= e(url('js/invoice-qris.js')) ?>" defer></script>
 </body>
 </html>
+
 

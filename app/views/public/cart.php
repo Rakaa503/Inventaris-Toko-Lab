@@ -239,15 +239,26 @@ unset($_SESSION['catalog_message']);
             </div>
 
             <div class="checkout-section-title">Metode pembayaran</div>
-            <div class="checkout-payment-card">
+
+            <label class="checkout-payment-card">
+                <input type="radio" name="payment_method" value="qris" checked required>
                 <div class="checkout-qris-mark">QR</div>
                 <div class="checkout-payment-info">
                     <strong>QRIS</strong>
                     <span>Pembayaran melalui kode QRIS</span>
                     <small>Status pembayaran akan diverifikasi oleh admin.</small>
                 </div>
-                <span class="checkout-payment-selected">Dipilih</span>
-            </div>
+            </label>
+
+            <label class="checkout-payment-card">
+                <input type="radio" name="payment_method" value="paylab" required>
+                <div class="checkout-qris-mark">PL</div>
+                <div class="checkout-payment-info">
+                    <strong>PayLab</strong>
+                    <span>Saldo simulasi LabStock</span>
+                    <small>Pembayaran demo melalui PayLab.</small>
+                </div>
+            </label>
 
             <button type="submit" class="checkout-submit">
                 Konfirmasi Checkout <span aria-hidden="true">&rarr;</span>

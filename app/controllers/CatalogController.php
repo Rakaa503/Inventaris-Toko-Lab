@@ -274,12 +274,37 @@ final class CatalogController extends Controller
         }
         unset($product);
 
+        $pdo = Database::getConnection();
+
+        $pdo->exec(
+            "CREATE TABLE IF NOT EXISTS paylab_balances (
+                user_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+                balance DECIMAL(15,2) NOT NULL DEFAULT 1000000.00,
+                created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB"
+        );
+
+        $seedStatement = $pdo->prepare(
+            "INSERT INTO paylab_balances (user_id, balance)
+             VALUES (:user_id, 1000000.00)
+             ON DUPLICATE KEY UPDATE user_id = user_id"
+        );
+        $seedStatement->execute(['user_id' => $user->id]);
+
+        $balanceStatement = $pdo->prepare(
+            "SELECT balance FROM paylab_balances WHERE user_id = :user_id"
+        );
+        $balanceStatement->execute(['user_id' => $user->id]);
+        $paylabBalance = (float) $balanceStatement->fetchColumn();
+error_log('[PAYLAB DEBUG] user_id=' . $user->id . ' balance=' . $paylabBalance);
+
         $this->render('public/cart', [
             'pageTitle' => 'Keranjang - LabStock',
             'description' => 'Keranjang belanja perlengkapan laboratorium.',
             'products' => $products,
             'total' => $selectedTotal,
             'selectedCount' => $selectedCount,
+            'paylabBalance' => $paylabBalance,
             'user' => $user,
         ], 'layouts/public');
     }

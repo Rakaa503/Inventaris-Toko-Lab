@@ -20,7 +20,8 @@ final class CheckoutService
         string $recipientName,
         string $recipientPhone,
         string $shippingAddress,
-        ?string $notes = null
+        ?string $notes = null,
+        string $paymentMethod = "qris"
     ): array {
         $recipientName = trim($recipientName);
         $recipientPhone = trim($recipientPhone);
@@ -36,6 +37,10 @@ final class CheckoutService
 
         if ($shippingAddress === '' || mb_strlen($shippingAddress) > 500) {
             throw new DomainException('Alamat pengiriman wajib diisi (maksimal 500 karakter).');
+        }
+
+        if (!in_array($paymentMethod, ["qris", "paylab"], true)) {
+            throw new InvalidArgumentException("Metode pembayaran tidak valid.");
         }
 
         if ($userId < 1) {
@@ -326,7 +331,7 @@ final class CheckoutService
 
             $insertPayment->execute([
                 'order_id' => $orderId,
-                'payment_method' => self::PAYMENT_METHOD,
+                'payment_method' => $paymentMethod,
                 'amount' => $total,
             ]);
 
@@ -337,7 +342,7 @@ final class CheckoutService
                 'order_number' => $orderNumber,
                 'order_type' => $orderType,
                 'total' => $total,
-                'payment_method' => self::PAYMENT_METHOD,
+                'payment_method' => $paymentMethod,
                 'payment_status' => 'pending',
                 'payment_due_hours' => self::PAYMENT_EXPIRY_HOURS,
                 'item_ids' => $ids,
@@ -351,6 +356,102 @@ final class CheckoutService
         }
     }
 
+
+    public function payWithPayLab(int $userId, int $orderId): array
+    {
+        if ($userId < 1 || $orderId < 1) {
+            throw new DomainException("Pesanan tidak valid.");
+        }
+
+        $this->pdo->beginTransaction();
+
+        try {
+            $q = $this->pdo->prepare(
+                "SELECT o.status AS order_status,
+                        p.payment_method, p.payment_status, p.amount
+                 FROM orders o
+                 INNER JOIN payments p ON p.order_id = o.id
+                 WHERE o.id = :id AND o.user_id = :user_id
+                 FOR UPDATE"
+            );
+            $q->execute(["id" => $orderId, "user_id" => $userId]);
+            $order = $q->fetch(PDO::FETCH_ASSOC);
+
+            if (
+                !$order
+                || $order["payment_method"] !== "paylab"
+                || $order["payment_status"] !== "pending"
+                || $order["order_status"] !== "pending"
+            ) {
+                throw new DomainException("Pesanan tidak dapat dibayar.");
+            }
+
+            $this->pdo->exec(
+                "CREATE TABLE IF NOT EXISTS paylab_balances (
+                    user_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+                    balance DECIMAL(15,2) NOT NULL DEFAULT 1000000.00,
+                    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+                ) ENGINE=InnoDB"
+            );
+
+            $seed = $this->pdo->prepare(
+                "INSERT INTO paylab_balances (user_id, balance)
+                 VALUES (:id, 1000000.00)
+                 ON DUPLICATE KEY UPDATE user_id = user_id"
+            );
+            $seed->execute(["id" => $userId]);
+
+            $debit = $this->pdo->prepare(
+                "UPDATE paylab_balances
+                 SET balance = balance - :amount
+                 WHERE user_id = :id AND balance >= :minimum"
+            );
+            $debit->execute([
+                "amount" => $order["amount"],
+                "id" => $userId,
+                "minimum" => $order["amount"],
+            ]);
+
+            if ($debit->rowCount() !== 1) {
+                throw new DomainException("Saldo PayLab tidak mencukupi.");
+            }
+
+            $p = $this->pdo->prepare(
+                "UPDATE payments
+                 SET payment_status = 'paid', paid_at = NOW(), updated_at = NOW()
+                 WHERE order_id = :id AND payment_status = 'pending'"
+            );
+            $p->execute(["id" => $orderId]);
+
+            if ($p->rowCount() !== 1) {
+                throw new DomainException("Status pembayaran berubah.");
+            }
+
+            $o = $this->pdo->prepare(
+                "UPDATE orders SET status = 'paid', updated_at = NOW()
+                 WHERE id = :id AND user_id = :user_id AND status = 'pending'"
+            );
+            $o->execute(["id" => $orderId, "user_id" => $userId]);
+
+            if ($o->rowCount() !== 1) {
+                throw new DomainException("Status pesanan berubah.");
+            }
+
+            $b = $this->pdo->prepare(
+                "SELECT balance FROM paylab_balances WHERE user_id = :id"
+            );
+            $b->execute(["id" => $userId]);
+            $remaining = $b->fetchColumn();
+
+            $this->pdo->commit();
+            return ["remaining_balance" => $remaining];
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
+    }
     private function formatCents(int $cents): string
     {
         return intdiv($cents, 100)

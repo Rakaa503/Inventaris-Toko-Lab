@@ -29,6 +29,9 @@ SecurityHeaders::send();
 
 $app = new App();
 
+require_once ROOT_PATH . '/app/controllers/PayLabController.php';
+require_once ROOT_PATH . '/app/controllers/ShipmentController.php';
+
 require_once ROOT_PATH . '/routes/web.php';
 
 $app->run();

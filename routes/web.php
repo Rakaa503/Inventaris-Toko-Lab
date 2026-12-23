@@ -47,6 +47,18 @@ $app->get('/cara-order', static function () use ($makePublicController): void {
     $makePublicController()->home();
 });
 
+$app->get('/paylab', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $user = $authService->currentUser();
+
+    if ($user === null) {
+        header('Location: ' . url('login'));
+        exit;
+    }
+
+    (new PayLabController())->index($user);
+});
 $app->get('/dashboard', static function (): void {
     $pdo = Database::getConnection();
 
@@ -438,6 +450,29 @@ $app->post('/checkout', static function () use ($makeCheckoutController): void {
     );
 });
 
+$app->get('/paylab/checkout', static function () use ($makeCheckoutController): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($makeCheckoutController): void {
+            $makeCheckoutController()->payLabCheckout($user);
+        }
+    );
+});
+
+$app->post('/paylab/pay', static function () use ($makeCheckoutController): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($makeCheckoutController): void {
+            $makeCheckoutController()->payLabPay($user);
+        }
+    );
+});
 $app->get('/orders/detail', static function () use ($makeCheckoutController): void {
     $pdo = Database::getConnection();
     $authService = new AuthService(new UserRepository($pdo));
@@ -467,12 +502,16 @@ $app->get('/catalog', static function (): void {
     (new CatalogController(Database::getConnection()))->index();
 });
 
-$app->get('/cart', static function (): void {
+$app->get('/cart', static function () use ($makeCheckoutController): void {
     $pdo = Database::getConnection();
     $authService = new AuthService(new UserRepository($pdo));
-    $user = $authService->currentUser();
+    $authMiddleware = new AuthMiddleware($authService);
 
-    (new CatalogController($pdo))->cart($user);
+    $authMiddleware->handle(
+        static function (User $user) use ($pdo): void {
+            (new CatalogController($pdo))->cart($user);
+        }
+    );
 });
 
 
@@ -487,3 +526,52 @@ $app->post('/cart/update', static function (): void {
     (new CatalogController(Database::getConnection()))->updateCart();
 });
 
+// CUSTOMER SHIPMENT TRACKING
+$app->get('/pesanan-saya', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+
+    $authMiddleware->handle(
+        static function (User $user): void {
+            (new ShipmentController())->customerIndex($user);
+        }
+    );
+});
+
+// ADMIN SHIPMENT MANAGEMENT
+$app->get('/admin/orders/shipping', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new ShipmentController())->adminIndex($user);
+                }
+            );
+        }
+    );
+});
+
+$app->post('/admin/orders/shipping/update', static function (): void {
+    $pdo = Database::getConnection();
+    $authService = new AuthService(new UserRepository($pdo));
+    $authMiddleware = new AuthMiddleware($authService);
+    $roleMiddleware = new RoleMiddleware(['admin']);
+
+    $authMiddleware->handle(
+        static function (User $user) use ($roleMiddleware): void {
+            $roleMiddleware->handle(
+                $user,
+                static function (User $user): void {
+                    (new ShipmentController())->update($user);
+                }
+            );
+        }
+    );
+});

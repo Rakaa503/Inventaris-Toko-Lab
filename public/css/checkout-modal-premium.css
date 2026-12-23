@@ -1,0 +1,172 @@
+/* LabStock Premium Checkout */
+.checkout-premium-dialog {
+    width: min(1180px, calc(100vw - 40px)) !important;
+    max-width: 1180px !important;
+    max-height: min(92vh, 900px) !important;
+    overflow-y: auto !important;
+    padding: 0 !important;
+    border: 1px solid #e7efec;
+    border-radius: 25px !important;
+    background: #fff;
+    color: #1d303c;
+    box-shadow: 0 30px 90px rgba(12, 39, 34, .22);
+}
+.cp-header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 27px 34px;
+    border-bottom: 1px solid #edf2f0;
+    background: radial-gradient(ellipse at 100% 0%, #d9f8ef 0, transparent 43%), #fff;
+}
+.cp-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 225px;
+    padding-right: 25px;
+    border-right: 1px solid #dce9e4;
+}
+.cp-brand-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #08a982;
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+}
+.cp-brand strong { display:block; font-size:22px; letter-spacing:-1px; color:#203342; }
+.cp-brand strong span { color:#08a982; }
+.cp-brand small { display:block; color:#899690; font-size:11px; }
+.cp-heading { min-width:0; }
+.cp-kicker { color:#08a982; font-size:11px; font-weight:850; letter-spacing:2px; }
+.cp-heading h2 { margin:5px 0 3px; color:#1d3444; font-size:clamp(23px,3vw,32px); line-height:1.2; font-weight:850; }
+.cp-heading p { margin:0; color:#788680; font-size:13px; }
+.checkout-premium-dialog .checkout-close {
+    top: 20px !important;
+    right: 20px !important;
+    z-index: 3;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff5e9;
+    color: #bd782c;
+    font-size: 25px;
+}
+.cp-form { padding: 24px 30px 0; }
+.cp-layout { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr); gap:24px; }
+.cp-left, .cp-right { min-width:0; }
+.cp-account, .cp-summary, .cp-payment {
+    padding:20px;
+    border:1px solid #e8efec;
+    border-radius:19px;
+    background:#fff;
+    box-shadow:0 5px 18px rgba(20,50,42,.035);
+}
+.cp-account { background:linear-gradient(120deg,#f0fbf7,#e7f8f2); border-color:#d9f3e9; }
+.cp-section-heading { display:flex; align-items:center; gap:11px; margin-bottom:17px; }
+.cp-section-heading h3 { margin:0; color:#203342; font-size:17px; font-weight:800; }
+.cp-icon { display:grid; place-items:center; width:34px; height:34px; flex:none; border-radius:11px; background:#dff7ef; color:#08a982; font-size:20px; font-weight:900; }
+.cp-active { margin-left:auto; color:#078b6e; background:#d9f7ed; padding:7px 10px; border-radius:30px; font-size:11px; font-weight:800; white-space:nowrap; }
+.cp-account-body { display:flex; align-items:center; gap:15px; }
+.cp-avatar { display:grid; place-items:center; width:66px; height:66px; flex:none; border-radius:50%; background:#c9f2e5; color:#08a982; font-size:31px; font-weight:850; }
+.cp-account-info { min-width:0; display:grid; gap:5px; }
+.cp-account-info strong { color:#203342; font-size:18px; }
+.cp-account-info span, .cp-account-info small { color:#697a75; font-size:13px; overflow-wrap:anywhere; }
+.cp-recipient { padding:22px 2px 0; }
+.cp-recipient .cp-section-heading { margin-bottom:16px; }
+.cp-field { margin-bottom:14px; }
+.cp-field label { display:block; margin-bottom:7px; color:#33434c; font-size:13px; font-weight:750; }
+.cp-field label em { color:#e46b40; font-style:normal; }
+.cp-field label small { color:#8b9691; font-weight:500; }
+.cp-field input, .cp-field textarea, .cp-field select {
+    display:block; width:100%; min-height:49px; box-sizing:border-box;
+    border:1px solid #dfe8e4; border-radius:12px; padding:12px 14px;
+    background:#fff; color:#243740; font:inherit; font-size:14px;
+    outline:none; transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.cp-field textarea { min-height:76px; resize:vertical; }
+.cp-field input:focus, .cp-field textarea:focus, .cp-field select:focus {
+    border-color:#08b58b; box-shadow:0 0 0 3px rgba(8,181,139,.12); background:#fcfffd;
+}
+.cp-right { display:flex; flex-direction:column; gap:16px; }
+.cp-summary { padding:20px; }
+.cp-summary .cp-section-heading, .cp-payment .cp-section-heading { margin-bottom:16px; }
+.cp-summary-row, .cp-total-row { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#77847f; font-size:13px; }
+.cp-summary-row strong { color:#263b44; }
+.cp-total-row { margin-top:17px; padding-top:16px; border-top:1px solid #e8efec; color:#203342; font-weight:800; font-size:15px; }
+.cp-total-row strong { color:#079d78; font-size:22px; white-space:nowrap; }
+.cp-hint { margin:-8px 0 13px; color:#89958f; font-size:12px; }
+.cp-payment-option {
+    position:relative; display:flex; align-items:center; gap:13px;
+    min-height:83px; margin-top:10px; padding:13px 15px;
+    border:1px solid #e5ece9; border-radius:15px; cursor:pointer;
+    transition:border-color .18s,background .18s,box-shadow .18s;
+}
+.cp-payment-option:hover { border-color:#8bdcc4; background:#fbfffd; }
+.cp-payment-option.is-selected { border:2px solid #08b58b; padding:12px 14px; background:#eafaf4; box-shadow:0 4px 14px rgba(8,181,139,.08); }
+.cp-payment-option input { position:absolute; opacity:0; pointer-events:none; }
+.cp-method-logo { display:grid; place-items:center; width:58px; height:58px; flex:none; border-radius:14px; font-weight:900; }
+.cp-qris-logo { background:#e5f8f1; color:#172d28; font-size:17px; letter-spacing:-1px; }
+.cp-paylab-logo { background:#f04436; color:white; font-size:36px; }
+.cp-method-text { display:grid; gap:5px; min-width:0; }
+.cp-method-text strong { color:#263a44; font-size:15px; }
+.cp-method-text small { color:#788780; font-size:12px; line-height:1.4; }
+.cp-radio { width:19px; height:19px; flex:none; margin-left:auto; border:2px solid #c7d1cd; border-radius:50%; }
+.cp-payment-option.is-selected .cp-radio { border:6px solid #08aa82; }
+.cp-balance { display:none; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px; padding:14px; border-radius:13px; background:#e3f8ef; color:#078b6d; font-size:12px; }
+.cp-balance.is-visible { display:flex; }
+.cp-balance-icon { font-size:19px; }
+.cp-balance strong { margin-left:auto; font-size:16px; color:#079d78; }
+.cp-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:22px -30px 0; padding:17px 30px 20px; border-top:1px solid #e9efec; background:#fcfefd; }
+.cp-security { display:flex; align-items:center; gap:12px; }
+.cp-security-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:#e3f8ef; color:#079d78; font-size:22px; font-weight:900; }
+.cp-security strong, .cp-security small { display:block; }
+.cp-security strong { color:#34464b; font-size:12px; }
+.cp-security small { margin-top:3px; color:#87928d; font-size:11px; }
+.cp-submit { display:flex; align-items:center; justify-content:center; gap:14px; min-width:290px; min-height:58px; border:0; border-radius:14px; background:linear-gradient(110deg,#08b98b,#079d78); color:#fff; font-size:15px; font-weight:850; box-shadow:0 8px 20px rgba(8,169,130,.19); cursor:pointer; transition:transform .18s,filter .18s; }
+.cp-submit:hover { filter:brightness(.97); transform:translateY(-1px); }
+.cp-submit:focus-visible { outline:3px solid #a4e9d5; outline-offset:3px; }
+@media(max-width:760px) {
+    .checkout-premium-dialog { width:calc(100vw - 18px) !important; max-height:94vh !important; border-radius:18px !important; }
+    .cp-header { display:block; padding:20px 20px 17px; }
+    .cp-brand { min-width:0; width:max-content; border:0; padding:0; margin-bottom:17px; }
+    .cp-heading h2 { font-size:25px; padding-right:35px; }
+    .cp-form { padding:17px 17px 0; }
+    .cp-layout { grid-template-columns:1fr; gap:16px; }
+    .cp-recipient { padding-top:18px; }
+    .cp-footer { flex-direction:column; align-items:stretch; margin:18px -17px 0; padding:15px 17px 18px; }
+    .cp-submit { width:100%; min-width:0; }
+    .cp-total-row strong { font-size:19px; }
+}
+/* Typography: Plus Jakarta Sans */
+.checkout-premium-dialog, .checkout-premium-dialog * { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+
+
+/* FINAL PAYMENT RADIO */
+.cp-payment-option {
+    position: relative;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+}
+
+.cp-payment-option input[type="radio"] {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.cp-payment-option:focus-within {
+    outline: 3px solid rgba(8,181,139,.2);
+}

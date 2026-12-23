@@ -1,0 +1,25 @@
+.plc-page{min-height:75vh;background:#f5f8f7;padding:38px 18px 64px;color:#202a29}
+.plc-wrap{max-width:720px;margin:0 auto}
+.plc-back{color:#078f79;text-decoration:none;font-weight:700}
+.plc-heading{margin:28px 0 22px}
+.plc-eyebrow{font-size:11px;letter-spacing:2px;color:#079c83;font-weight:800}
+.plc-heading h1{font-size:30px;margin:8px 0;color:#202a29}
+.plc-heading p{color:#74817d;margin:0}
+.plc-balance{background:linear-gradient(120deg,#08b99b,#078c78);color:white;border-radius:18px;padding:24px;margin-bottom:18px;display:flex;flex-direction:column;gap:8px}
+.plc-balance span,.plc-balance small{opacity:.9}
+.plc-balance strong{font-size:30px}
+.plc-card{background:white;border:1px solid #e6eeeb;border-radius:18px;padding:24px;box-shadow:0 8px 30px rgba(20,70,55,.05)}
+.plc-card h2{font-size:19px;margin:0 0 20px}
+.plc-line{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #edf1ef;font-size:14px}
+.plc-line span{color:#75817d}
+.plc-line strong{text-align:right;overflow-wrap:anywhere}
+.plc-total{margin-top:8px;font-size:16px}
+.plc-total strong{color:#078f79;font-size:20px}
+.plc-remaining{border:0;padding-bottom:20px}
+.plc-remaining strong{color:#078f79}
+.plc-pay{width:100%;border:0;border-radius:12px;background:#08a98e;color:white;font-weight:800;font-size:16px;padding:16px;cursor:pointer}
+.plc-pay:hover{background:#078f79}
+.plc-pay:focus-visible{outline:3px solid #9ce5d6;outline-offset:3px}
+.plc-secure{text-align:center;color:#84908c;font-size:12px;margin:15px 0 0}
+.plc-alert{background:#fff3ed;color:#a34b27;border:1px solid #f5d4c5;padding:13px 15px;border-radius:11px;margin:12px 0}
+@media(max-width:520px){.plc-page{padding:25px 14px 45px}.plc-heading h1{font-size:26px}.plc-balance strong{font-size:26px}.plc-card{padding:19px}.plc-line{font-size:13px}}

@@ -323,3 +323,63 @@ body.checkout-modal-open { overflow:hidden; }
         transition: none !important;
     }
 }
+/* PayLab checkout - clean minimal green */
+.checkout-payment-card {
+    position: relative;
+    border: 1px solid #e8eeeb;
+    background: #fff;
+    border-radius: 13px;
+    transition: border-color .18s ease, background .18s ease;
+}
+
+.checkout-payment-card input[type="radio"] {
+    accent-color: #079c83;
+    flex-shrink: 0;
+}
+
+.checkout-payment-card:has(input:checked) {
+    border-color: #b9e7d9;
+    background: #fbfefc;
+}
+
+.checkout-payment-paylab:has(input:checked) {
+    border-color: #08b99b;
+    background: #f2fbf7;
+    box-shadow: 0 0 0 2px rgba(8,185,155,.07);
+}
+
+.checkout-payment-paylab .checkout-qris-mark {
+    background: #e5f7f0;
+    color: #078568;
+    border-radius: 11px;
+}
+
+.checkout-payment-paylab .checkout-payment-info strong {
+    color: #087f68;
+}
+
+.paylab-checkout-balance {
+    padding: 10px 12px;
+    border: 1px solid #d8f0e5;
+    border-radius: 10px;
+    background: #f1fbf6;
+    color: #54796c;
+    font-size: 12px;
+}
+
+.paylab-checkout-balance strong {
+    margin-top: 4px;
+    color: #078568;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.checkout-payment-paylab:has(input:checked) .checkout-payment-info span {
+    color: #397c68;
+}
+
+@media (max-width: 520px) {
+    .checkout-payment-paylab .paylab-checkout-balance {
+        padding: 9px 10px;
+    }
+}

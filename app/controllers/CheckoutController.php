@@ -35,6 +35,11 @@ final class CheckoutController extends Controller
         $_SESSION['cart_selected'] = $selectedIds;
         $orderType = $_POST['order_type'] ?? '';
         $notes = $_POST['notes'] ?? null;
+        $paymentMethod = $_POST['payment_method'] ?? 'qris';
+
+        if (!is_string($paymentMethod) || !in_array($paymentMethod, ['qris', 'paylab'], true)) {
+            $this->failCart('Metode pembayaran tidak valid.');
+        }
 
         $recipientName = trim((string) ($_POST['recipient_name'] ?? ''));
         $recipientPhone = trim((string) ($_POST['recipient_phone'] ?? ''));
@@ -80,22 +85,25 @@ final class CheckoutController extends Controller
                 $recipientName,
                 $recipientPhone,
                 $shippingAddress,
-                $notes
+                $notes,
+                $paymentMethod
             );
 
-            // Token QR unik untuk setiap invoice.
-            $qrToken = bin2hex(random_bytes(32));
+            // QR token hanya dibuat untuk pembayaran QRIS.
+            if ($paymentMethod === 'qris') {
+                $qrToken = bin2hex(random_bytes(32));
 
-            $saveQr = $this->pdo->prepare(
-                'UPDATE orders SET qr_token = :token WHERE id = :id'
-            );
-            $saveQr->execute([
-                'token' => $qrToken,
-                'id' => $order['order_id'],
-            ]);
+                $saveQr = $this->pdo->prepare(
+                    'UPDATE orders SET qr_token = :token WHERE id = :id'
+                );
+                $saveQr->execute([
+                    'token' => $qrToken,
+                    'id' => $order['order_id'],
+                ]);
 
-            if ($saveQr->rowCount() !== 1) {
-                throw new RuntimeException('Token QR invoice gagal disimpan.');
+                if ($saveQr->rowCount() !== 1) {
+                    throw new RuntimeException('Token QR invoice gagal disimpan.');
+                }
             }
 
             // Hanya hapus produk yang sukses masuk invoice.
@@ -111,11 +119,11 @@ final class CheckoutController extends Controller
                 )
             );
 
-            header(
-                'Location: ' . url('orders/detail?id=' . $order['order_id']),
-                true,
-                303
-            );
+            $destination = $paymentMethod === 'paylab'
+                ? 'paylab/checkout?id=' . $order['order_id']
+                : 'orders/detail?id=' . $order['order_id'];
+
+            header('Location: ' . url($destination), true, 303);
             exit;
         } catch (DomainException | InvalidArgumentException $exception) {
             $this->failCart($exception->getMessage());
@@ -157,8 +165,11 @@ final class CheckoutController extends Controller
         }
 
         if (
-            !is_string($order['qr_token'])
-            || !preg_match('/^[a-f0-9]{64}$/', $order['qr_token'])
+            $order['payment_method'] === 'qris'
+            && (
+                !is_string($order['qr_token'])
+                || !preg_match('/^[a-f0-9]{64}$/', $order['qr_token'])
+            )
         ) {
             $order['qr_token'] = bin2hex(random_bytes(32));
 
@@ -180,10 +191,12 @@ final class CheckoutController extends Controller
             $publicBaseUrl = BASE_URL;
         }
 
-        $tokenQuery = '?token=' . rawurlencode($order['qr_token']);
+        $tokenQuery = $order['payment_method'] === 'qris'
+            ? '?token=' . rawurlencode((string) $order['qr_token'])
+            : '';
 
-        $scanUrl = $publicBaseUrl . '/orders/scan' . $tokenQuery;
-        $scanStatusUrl = url('orders/scan-status' . $tokenQuery);
+        $scanUrl = $tokenQuery !== '' ? $publicBaseUrl . '/orders/scan' . $tokenQuery : '';
+        $scanStatusUrl = $tokenQuery !== '' ? url('orders/scan-status' . $tokenQuery) : '';
         $thankYouUrl = url('orders/thank-you');
 
         $items = $this->pdo->prepare(
@@ -278,6 +291,89 @@ final class CheckoutController extends Controller
             'description' => 'Terima kasih telah melakukan pemesanan di LabStock.',
         ], 'layouts/public');
     }
+    public function payLabCheckout(User $user): void
+    {
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+        if (!is_int($id) || $id < 1) {
+            $this->failCart('Invoice tidak valid.');
+        }
+
+        $q = $this->pdo->prepare(
+            'SELECT o.id, o.order_number, o.status, o.total,
+                    o.recipient_name, o.shipping_address, o.created_at,
+                    p.amount, p.payment_method, p.payment_status
+             FROM orders o
+             INNER JOIN payments p ON p.order_id = o.id
+             WHERE o.id = :id AND o.user_id = :user_id
+             LIMIT 1'
+        );
+        $q->execute(['id' => $id, 'user_id' => $user->id]);
+        $order = $q->fetch(PDO::FETCH_ASSOC);
+
+        if (!$order || $order['payment_method'] !== 'paylab') {
+            $this->failCart('Invoice PayLab tidak ditemukan.');
+        }
+
+        $this->pdo->exec(
+            "CREATE TABLE IF NOT EXISTS paylab_balances (
+                user_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+                balance DECIMAL(15,2) NOT NULL DEFAULT 1000000.00,
+                created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB"
+        );
+
+        $seed = $this->pdo->prepare(
+            'INSERT INTO paylab_balances (user_id, balance)
+             VALUES (:id, 1000000.00)
+             ON DUPLICATE KEY UPDATE user_id = user_id'
+        );
+        $seed->execute(['id' => $user->id]);
+
+        $b = $this->pdo->prepare(
+            'SELECT balance FROM paylab_balances WHERE user_id = :id'
+        );
+        $b->execute(['id' => $user->id]);
+        $balance = $b->fetchColumn();
+
+        $this->render('user/paylab-checkout', [
+            'order' => $order,
+            'paylabBalance' => $balance,
+            'user' => $user,
+        ], 'layouts/public');
+    }
+
+    public function payLabPay(User $user): void
+    {
+        $this->verifyCsrf();
+
+        $orderId = filter_input(INPUT_POST, 'order_id', FILTER_VALIDATE_INT);
+        if (!is_int($orderId) || $orderId < 1) {
+            $this->failCart('Invoice tidak valid.');
+        }
+
+        try {
+            $service = new CheckoutService($this->pdo);
+            $service->payWithPayLab($user->id, $orderId);
+
+            header('Location: ' . url('orders/detail?id=' . $orderId), true, 303);
+            exit;
+        } catch (DomainException $exception) {
+            header(
+                'Location: ' . url('paylab/checkout?id=' . $orderId . '&error=' . rawurlencode($exception->getMessage())),
+                true,
+                303
+            );
+            exit;
+        } catch (Throwable $exception) {
+            error_log('PayLab payment failed: ' . $exception->getMessage());
+            header(
+                'Location: ' . url('paylab/checkout?id=' . $orderId . '&error=' . rawurlencode('Pembayaran gagal diproses.')),
+                true,
+                303
+            );
+            exit;
+        }
+    }
     public function notifyPaid(User $user): void
     {
         $this->verifyCsrf();
@@ -292,7 +388,8 @@ final class CheckoutController extends Controller
 
         try {
             $statement = $this->pdo->prepare(
-                'SELECT o.id, o.status, o.payment_due_at, p.payment_status
+                'SELECT o.id, o.status, o.payment_due_at,
+                        p.payment_method, p.payment_status
                  FROM orders o
                  INNER JOIN payments p ON p.order_id = o.id
                  WHERE o.id = :id AND o.user_id = :user_id
@@ -311,6 +408,7 @@ final class CheckoutController extends Controller
 
             if (
                 $order['status'] !== 'pending'
+                || $order['payment_method'] !== 'qris'
                 || $order['payment_status'] !== 'pending'
                 || strtotime((string) $order['payment_due_at']) <= time()
             ) {
