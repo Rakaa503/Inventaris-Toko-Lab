@@ -258,6 +258,12 @@ final class CheckoutService
 
             $orderId = (int) $this->pdo->lastInsertId();
 
+            $insertShipment = $this->pdo->prepare(
+                "INSERT INTO order_shipments (order_id, status)
+                 VALUES (:order_id, 'pending')"
+            );
+            $insertShipment->execute(['order_id' => $orderId]);
+
             $insertItem = $this->pdo->prepare(
                 'INSERT INTO order_items (
                     order_id,

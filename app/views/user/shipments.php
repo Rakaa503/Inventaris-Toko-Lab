@@ -10,405 +10,421 @@ function shipmentDate(?string $value): string
 ?>
 
 <style>
-.shipment-page {
-    background: #fff;
-    color: #111;
-    min-height: 75vh;
-    padding: 54px 24px 80px;
+.orders-page {
+    background: #F7FAF8;
+    color: #17352A;
+    min-height: 80vh;
+    padding: 48px 22px 80px;
     font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
-.shipment-wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-}
-.shipment-heading {
+.orders-page * { box-sizing: border-box; }
+.orders-wrap { max-width: 1060px; margin: auto; }
+
+.orders-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
     margin-bottom: 32px;
 }
-.shipment-heading h1 {
-    color: #111;
-    font-size: clamp(30px, 4vw, 40px);
-    font-weight: 800;
-    letter-spacing: -1px;
-    margin: 0 0 8px;
+.orders-head h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    font-weight: 850;
+    letter-spacing: -1.2px;
+    color: #183B2D;
 }
-.shipment-heading p {
-    color: #111;
-    font-size: 15px;
+.orders-head p {
     margin: 0;
+    color: #81958A;
+    font-size: 14px;
+    line-height: 1.7;
 }
-.shipment-card {
-    background: #fff;
-    border: 1px solid #08B99B;
-    border-radius: 18px;
-    margin-bottom: 18px;
-    overflow: hidden;
-}
-.shipment-card summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 25px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-.shipment-card summary::-webkit-details-marker {
-    display: none;
-}
-.shipment-card summary::marker {
-    content: "";
-}
-.shipment-card summary:hover {
-    background: #fff;
-}
-.shipment-identity {
-    min-width: 0;
-}
-.shipment-order-id {
-    font-size: 19px;
+.orders-head small {
+    display: block;
+    color: #08A17F;
+    font-size: 11px;
     font-weight: 800;
-    overflow-wrap: anywhere;
-    color: #111;
+    letter-spacing: 1.8px;
+    margin-bottom: 12px;
 }
-.shipment-meta {
-    color: #111;
-    font-size: 13px;
-    margin-top: 8px;
-}
-.shipment-status {
+.orders-print {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    padding: 7px 12px;
-    background: #08B99B;
-    color: #fff;
-    border-radius: 30px;
-    font-size: 12px;
+    justify-content: center;
+    border: 1px solid #D7EBE1;
+    background: #FFFFFF;
+    color: #087F61;
+    padding: 13px 19px;
+    border-radius: 12px;
+    font-size: 13px;
     font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
 }
-.shipment-estimate {
-    flex-shrink: 0;
-    text-align: right;
-}
-.shipment-estimate small {
-    display: block;
-    color: #111;
-    font-size: 12px;
-    font-weight: 650;
-}
-.shipment-estimate strong {
-    display: block;
-    color: #079C83;
-    font-size: 20px;
-    margin-top: 5px;
-}
-.shipment-open {
-    color: #079C83;
-    font-size: 13px;
-    font-weight: 800;
-    margin-top: 8px;
-}
-.shipment-content {
-    border-top: 1px solid #08B99B;
-    padding: 28px;
-}
-.shipment-section h2 {
-    color: #111;
-    font-size: 19px;
-    font-weight: 800;
-    margin: 0 0 22px;
-}
-.shipment-progress {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 20px 8px;
-    border: 1px solid #08B99B;
-    border-radius: 14px;
-}
-.shipment-step {
-    position: relative;
-    text-align: center;
-    min-width: 0;
-}
-.shipment-step:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    height: 3px;
-    background: #08B99B;
-    left: 50%;
-    right: -50%;
-    top: 13px;
-}
-.shipment-step-dot {
-    position: relative;
-    z-index: 1;
-    width: 28px;
-    height: 28px;
-    margin: 0 auto 12px;
-    border-radius: 50%;
-    background: #fff;
-    border: 2px solid #08B99B;
-    display: grid;
-    place-items: center;
-    color: #079C83;
-    font-size: 13px;
-    font-weight: 800;
-}
-.shipment-step.done .shipment-step-dot,
-.shipment-step.active .shipment-step-dot {
-    background: #08B99B;
+.orders-print:hover {
+    background: #EAF8F1;
     border-color: #08B99B;
-    color: #fff;
 }
-.shipment-step strong {
-    display: block;
-    font-size: 13px;
-    color: #111;
+
+.orders-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #FFFFFF;
+    border: 1px solid #E4EFE8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 22px rgba(26,75,48,.025);
 }
-.shipment-step small {
-    display: block;
-    margin-top: 5px;
-    color: #111;
-    font-size: 11px;
+.orders-summary-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E4F8EF;
+    color: #079C79;
+    border-radius: 15px;
+    font-size: 23px;
 }
-.shipment-details {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    margin-top: 28px;
-}
-.shipment-detail small {
-    display: block;
-    color: #111;
+.orders-summary-label {
+    color: #81958A;
     font-size: 12px;
-    margin-bottom: 7px;
+    margin-bottom: 5px;
 }
-.shipment-detail strong {
-    display: block;
-    color: #111;
-    font-size: 14px;
+.orders-summary-value {
+    color: #173B2C;
+    font-size: 20px;
+    font-weight: 850;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.order-card {
+    background: #FFFFFF;
+    border: 1px solid #E3EEE7;
+    border-radius: 20px;
+    padding: 25px 28px;
+    box-shadow: 0 8px 26px rgba(23,65,43,.035);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.order-card:hover {
+    border-color: #BCE8D5;
+    box-shadow: 0 12px 30px rgba(23,65,43,.06);
+}
+.order-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+.order-reference-label {
+    color: #8A9C91;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+.order-reference {
+    color: #183B2D;
+    font-size: 18px;
+    font-weight: 850;
     overflow-wrap: anywhere;
 }
-.shipment-summary {
-    margin-top: 28px;
-    padding: 20px;
-    border: 1px solid #08B99B;
-    border-radius: 14px;
-}
-.shipment-summary h3 {
-    color: #111;
-    font-size: 16px;
-    margin: 0 0 15px;
-}
-.shipment-summary-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    color: #111;
-    font-size: 14px;
-}
-.shipment-summary-row strong {
-    color: #079C83;
-    font-size: 21px;
-}
-.shipment-empty {
-    text-align: center;
-    background: #fff;
-    border: 1px solid #08B99B;
-    border-radius: 18px;
-    padding: 55px 20px;
-}
-.shipment-empty h2 {
-    color: #111;
-    margin: 0 0 8px;
-}
-.shipment-empty p {
-    color: #111;
-}
-.shipment-empty a {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 12px 22px;
-    background: #08B99B;
-    color: #fff;
+.order-reference a {
+    color: inherit;
     text-decoration: none;
-    border-radius: 10px;
+}
+.order-reference a:hover { color: #08A17F; }
+.order-date {
+    color: #8A9C91;
+    font-size: 12px;
+    margin-top: 8px;
+}
+.order-divider {
+    height: 1px;
+    background: #EDF3EF;
+    margin: 22px 0;
+}
+.order-card-data {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 22px;
+    align-items: center;
+}
+.order-data-label {
+    color: #8A9C91;
+    font-size: 11px;
+    font-weight: 650;
+    margin-bottom: 9px;
+}
+.order-data-value {
+    color: #254B38;
+    font-size: 14px;
     font-weight: 750;
+    overflow-wrap: anywhere;
 }
-@media(max-width: 700px) {
-    .shipment-page {
-        padding: 32px 15px 55px;
-    }
-    .shipment-card summary {
-        padding: 20px 16px;
-        align-items: flex-start;
-    }
-    .shipment-order-id {
-        font-size: 16px;
-    }
-    .shipment-estimate strong {
-        font-size: 17px;
-    }
-    .shipment-content {
-        padding: 20px 15px;
-    }
-    .shipment-progress {
-        padding: 18px 3px;
-    }
-    .shipment-step strong {
-        font-size: 10px;
-    }
-    .shipment-step small {
-        font-size: 10px;
-    }
-    .shipment-details {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px 12px;
-    }
+.order-total {
+    color: #183B2D;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -.5px;
 }
-@media(max-width: 420px) {
-    .shipment-card summary {
-        flex-wrap: wrap;
+.order-statuses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+.order-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border-radius: 30px;
+    background: #E4F8EF;
+    color: #087F5B;
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid #D1F0E2;
+}
+.order-badge:before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+.order-badge.pending {
+    background: #FFF8E8;
+    color: #9B6B14;
+    border-color: #F5E8C9;
+}
+.order-badge.shipping {
+    background: #EAF4FF;
+    color: #3675B2;
+    border-color: #D8E9FA;
+}
+.order-badge.delivered {
+    background: #E4F8EF;
+    color: #087F5B;
+    border-color: #D1F0E2;
+}
+.order-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+.order-detail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #08B99B;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 850;
+    padding: 13px 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(8,185,155,.14);
+    transition: .2s ease;
+}
+.order-detail-button:hover {
+    background: #079C83;
+    transform: translateY(-1px);
+}
+.order-detail-button span {
+    font-size: 18px;
+    line-height: 1;
+}
+.orders-empty {
+    text-align: center;
+    padding: 60px 25px;
+    background: #FFFFFF;
+    border: 1px solid #E3EEE7;
+    border-radius: 22px;
+}
+.orders-empty-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: #E4F8EF;
+    color: #08A17F;
+    font-size: 30px;
+}
+.orders-empty h2 {
+    color: #183B2D;
+    font-size: 22px;
+    font-weight: 850;
+    margin: 0 0 10px;
+}
+.orders-empty p {
+    color: #81958A;
+    font-size: 14px;
+    margin: 0 0 23px;
+}
+.orders-empty a {
+    display: inline-flex;
+    text-decoration: none;
+    color: #FFFFFF;
+    background: #08B99B;
+    padding: 13px 21px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+}
+@media(max-width:700px) {
+    .orders-page { padding: 28px 14px 55px; }
+    .orders-head { margin-bottom: 22px; }
+    .orders-head h1 { font-size: 28px; }
+    .orders-print { width: 100%; }
+    .orders-summary { padding: 17px 19px; }
+    .order-card { padding: 21px 18px; border-radius: 17px; }
+    .order-reference { font-size: 16px; }
+    .order-card-data {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 13px;
     }
-    .shipment-estimate {
-        text-align: left;
+    .order-card-data > div:last-child { grid-column: 1 / -1; }
+    .order-total { font-size: 20px; }
+    .order-card-footer { justify-content: stretch; }
+    .order-detail-button { width: 100%; }
+}
+@media print {
+    body * { visibility: hidden !important; }
+    .orders-page, .orders-page * { visibility: visible !important; }
+    .orders-page {
+        position: absolute;
+        left: 0;
+        top: 0;
         width: 100%;
+        padding: 0;
+        background: #fff;
     }
+    .orders-print, .order-card-footer { display: none !important; }
+    .order-card { box-shadow: none; break-inside: avoid; }
+    .order-card:not(.delivered-row) { display: none !important; }
 }
 </style>
 
-<main class="shipment-page">
-<div class="shipment-wrap">
-
-    <header class="shipment-heading">
-        <h1>Pesanan Saya</h1>
-        <p>Pantau status dan estimasi kedatangan pesananmu.</p>
+<main class="orders-page">
+<div class="orders-wrap">
+    <header class="orders-head">
+        <div>
+            <small>LABSTOCK • ORDER CENTER</small>
+            <h1>Pesanan Saya</h1>
+            <p>Pantau status pembayaran dan perjalanan paketmu dalam satu tempat.</p>
+        </div>
+        <button class="orders-print" type="button" onclick="window.print()">
+            Cetak Paket Terkirim
+        </button>
     </header>
 
     <?php if (empty($orders)): ?>
-        <section class="shipment-empty">
+        <section class="orders-empty">
+            <div class="orders-empty-icon">□</div>
             <h2>Belum ada pesanan</h2>
             <p>Pesanan yang kamu buat akan muncul di sini.</p>
             <a href="<?= e(url('catalog')) ?>">Jelajahi Katalog</a>
         </section>
     <?php else: ?>
 
-        <?php foreach ($orders as $order): ?>
-            <?php
-            $status = $order['shipping_status'] ?? '';
-            $paid = ($order['payment_status'] ?? '') === 'paid';
+        <div class="orders-summary">
+            <div class="orders-summary-icon">▤</div>
+            <div>
+                <div class="orders-summary-label">Total pesanan kamu</div>
+                <div class="orders-summary-value"><?= count($orders) ?> Pesanan</div>
+            </div>
+        </div>
 
-            if (!$paid) {
-                $stage = -1;
-                $statusText = 'Menunggu Pembayaran';
-            } elseif ($status === 'packed') {
-                $stage = 1;
-                $statusText = 'Pesanan Dikemas';
-            } elseif ($status === 'shipped') {
-                $stage = 2;
-                $statusText = 'Dalam Pengiriman';
-            } elseif ($status === 'completed') {
-                $stage = 3;
-                $statusText = 'Pesanan Selesai';
-            } else {
-                $stage = 0;
-                $statusText = 'Menunggu Diproses';
-            }
+        <div class="orders-list">
+            <?php foreach ($orders as $order): ?>
+                <?php
+                $shipping = strtolower((string)($order['shipping_status'] ?? ''));
+                $paid = ($order['payment_status'] ?? '') === 'paid';
 
-            $estimated = shipmentDate($order['estimated_arrival'] ?? null);
-            $stepNames = ['Pesanan Diterima', 'Dikemas', 'Dikirim', 'Selesai'];
-            ?>
+                $progressMap = [
+                    'pending' => 'Belum Dikirim',
+                    'processing' => 'Sedang Diproses',
+                    'packed' => 'Sedang Dikemas',
+                    'shipped' => 'Dalam Pengiriman',
+                    'completed' => 'Terkirim',
+                    'delivered' => 'Terkirim',
+                ];
 
-            <details class="shipment-card">
-                <summary>
-                    <div class="shipment-identity">
-                        <div class="shipment-order-id">
-                            Order <?= e($order['order_number']) ?>
-                        </div>
-                        <span class="shipment-status"><?= e($statusText) ?></span>
-                        <div class="shipment-meta">
-                            Tanggal pesanan: <?= e(shipmentDate($order['created_at'])) ?>
-                        </div>
-                    </div>
+                $progress = $progressMap[$shipping] ?? 'Belum Dikirim';
+                $delivered = in_array($shipping, ['completed', 'delivered'], true);
+                $inTransit = $shipping === 'shipped';
 
-                    <div class="shipment-estimate">
-                        <small>Estimasi Sampai</small>
-                        <strong><?= e($estimated) ?></strong>
-                        <div class="shipment-open">Lihat Detail ↓</div>
-                    </div>
-                </summary>
-
-                <div class="shipment-content">
-                    <section class="shipment-section">
-                        <h2>Order Tracking</h2>
-
-                        <div class="shipment-progress">
-                            <?php foreach ($stepNames as $index => $stepName): ?>
-                                <?php
-                                $done = $stage >= $index && $stage >= 0;
-                                $active = $stage === $index;
-                                ?>
-                                <div class="shipment-step <?= $done ? 'done' : '' ?> <?= $active ? 'active' : '' ?>">
-                                    <div class="shipment-step-dot">
-                                        <?= $done ? '✓' : '' ?>
-                                    </div>
-                                    <strong><?= e($stepName) ?></strong>
-                                    <small>
-                                        <?php if ($done && $index === 3): ?>
-                                            Pesanan diterima
-                                        <?php elseif ($done): ?>
-                                            Selesai
-                                        <?php else: ?>
-                                            Menunggu
-                                        <?php endif; ?>
-                                    </small>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </section>
-
-                    <div class="shipment-details">
-                        <div class="shipment-detail">
-                            <small>Tanggal Pesanan</small>
-                            <strong><?= e(shipmentDate($order['created_at'])) ?></strong>
-                        </div>
-                        <div class="shipment-detail">
-                            <small>Estimasi Pengiriman</small>
-                            <strong><?= e($estimated) ?></strong>
-                        </div>
-                        <div class="shipment-detail">
-                            <small>Kurir</small>
-                            <strong><?= e($order['courier'] ?: 'Belum ditentukan') ?></strong>
-                        </div>
-                        <div class="shipment-detail">
-                            <small>Nomor Resi</small>
-                            <strong><?= e($order['tracking_number'] ?: 'Belum tersedia') ?></strong>
-                        </div>
-                        <div class="shipment-detail">
-                            <small>Penerima</small>
-                            <strong><?= e($order['recipient_name'] ?: '-') ?></strong>
-                        </div>
-                        <div class="shipment-detail">
-                            <small>Alamat Pengiriman</small>
-                            <strong><?= e($order['shipping_address'] ?: 'Belum tersedia') ?></strong>
+                $paymentText = $paid ? 'Pembayaran berhasil' : 'Menunggu Pembayaran';
+                $method = $order['payment_method'] ?? $order['method'] ?? 'Order katalog';
+                $orderId = (int)($order['id'] ?? 0);
+                $orderNumber = $order['order_number'] ?? ('Order #' . $orderId);
+                ?>
+                <article class="order-card <?= $delivered ? 'delivered-row' : '' ?>">
+                    <div class="order-card-top">
+                        <div>
+                            <div class="order-reference-label">NOMOR PESANAN</div>
+                            <div class="order-reference">
+                                <a href="<?= e(url('orders/detail?id=' . $orderId)) ?>">
+                                    <?= e($orderNumber) ?>
+                                </a>
+                            </div>
+                            <div class="order-date">
+                                Dipesan pada <?= e(shipmentDate($order['created_at'] ?? null)) ?>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="shipment-summary">
-                        <h3>Ringkasan Pesanan</h3>
-                        <div class="shipment-summary-row">
-                            <span>Total Pembayaran</span>
-                            <strong>Rp <?= e(number_format((float)$order['total'], 0, ',', '.')) ?></strong>
+                    <div class="order-divider"></div>
+
+                    <div class="order-card-data">
+                        <div>
+                            <div class="order-data-label">Metode pembayaran</div>
+                            <div class="order-data-value"><?= e((string)$method) ?></div>
+                        </div>
+                        <div>
+                            <div class="order-data-label">Total pesanan</div>
+                            <div class="order-total">
+                                Rp <?= e(number_format((float)($order['total'] ?? 0), 0, ',', '.')) ?>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="order-data-label">Status pengiriman</div>
+                            <div class="order-data-value"><?= e($progress) ?></div>
                         </div>
                     </div>
-                </div>
-            </details>
 
-        <?php endforeach; ?>
+                    <div class="order-statuses">
+                        <span class="order-badge <?= $paid ? '' : 'pending' ?>">
+                            <?= e($paymentText) ?>
+                        </span>
+                        <span class="order-badge <?= $delivered ? 'delivered' : ($inTransit ? 'shipping' : 'pending') ?>">
+                            <?= e($progress) ?>
+                        </span>
+                    </div>
 
+                    <div class="order-card-footer">
+                        <a class="order-detail-button" href="<?= e(url('orders/detail?id=' . $orderId)) ?>">
+                            Lihat Detail Pesanan <span>→</span>
+                        </a>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
     <?php endif; ?>
-
 </div>
 </main>

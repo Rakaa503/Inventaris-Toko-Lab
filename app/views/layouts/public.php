@@ -12,7 +12,7 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="<?= e($description) ?>">
-    <meta name="theme-color" content="#0d1117">
+    <meta name="theme-color" content="#F7FAF8">
     <title><?= e($pageTitle) ?></title>
     <link rel="stylesheet" href="<?= e(url('css/public.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">

@@ -199,6 +199,28 @@ final class CheckoutController extends Controller
         $scanStatusUrl = $tokenQuery !== '' ? url('orders/scan-status' . $tokenQuery) : '';
         $thankYouUrl = url('orders/thank-you');
 
+        $shipmentStatement = $this->pdo->prepare(
+            'SELECT status, courier, tracking_number, shipped_at,
+                    estimated_arrival, completed_at, notes
+             FROM order_shipments
+             WHERE order_id = :order_id
+             LIMIT 1'
+        );
+        $shipmentStatement->execute(['order_id' => $id]);
+        $shipment = $shipmentStatement->fetch(PDO::FETCH_ASSOC);
+
+        if ($shipment === false) {
+            $shipment = [
+                'status' => 'pending',
+                'courier' => null,
+                'tracking_number' => null,
+                'shipped_at' => null,
+                'estimated_arrival' => null,
+                'completed_at' => null,
+                'notes' => null,
+            ];
+        }
+
         $items = $this->pdo->prepare(
             'SELECT item_name, item_code, quantity, unit_price, line_total
              FROM order_items
@@ -211,6 +233,7 @@ final class CheckoutController extends Controller
             'pageTitle' => 'Invoice ' . $order['order_number'] . ' - LabStock',
             'description' => 'Detail pesanan LabStock.',
             'order' => $order,
+            'shipment' => $shipment,
             'items' => $items->fetchAll(),
             'scanUrl' => $scanUrl,
             'scanStatusUrl' => $scanStatusUrl,

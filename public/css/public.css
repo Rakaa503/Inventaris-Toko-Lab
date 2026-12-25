@@ -1382,13 +1382,13 @@ html {
 }
 
 .store-pagination a:hover {
-    border-color: #173d60;
+    border-color: #087F61;
     background: #f1f6fb;
 }
 
 .store-pagination a.active {
-    border-color: #173d60;
-    background: #173d60;
+    border-color: #087F61;
+    background: #087F61;
     color: #fff;
     box-shadow: 0 4px 12px rgba(23,61,96,.16);
 }
@@ -1436,7 +1436,7 @@ html {
 }
 
 .site-header .brand {
-    color: #173d60;
+    color: #087F61;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 29px;
     font-weight: 700;
@@ -1535,9 +1535,9 @@ html {
     justify-content: center;
     min-height: 44px;
     padding: 0 23px;
-    border: 1px solid #173d60;
+    border: 1px solid #087F61;
     border-radius: 9px;
-    background: #173d60;
+    background: #087F61;
     color: #fff;
     font-size: 14px;
     font-weight: 700;
@@ -1613,7 +1613,7 @@ html {
 
 .site-header .brand {
     flex: 0 0 auto;
-    color: #173d60;
+    color: #087F61;
     font-family: Georgia, "Times New Roman", serif !important;
     font-size: 29px;
     font-weight: 700;
@@ -1739,7 +1739,7 @@ html {
     padding: 0 19px;
     border: 0;
     border-radius: 8px;
-    background: #173d60;
+    background: #087F61;
     color: #fff;
     font-family: Arial, sans-serif !important;
     font-size: 13px;
@@ -1868,7 +1868,7 @@ html {
     padding: 0 18px;
     border: 0;
     border-radius: 7px;
-    background: #173d60;
+    background: #087F61;
     color: #fff;
     font-size: 13px;
     font-weight: 600;
@@ -2129,7 +2129,7 @@ html {
     flex: 0 0 52px;
     width: 52px;
     height: 52px;
-    color: #173d60;
+    color: #087F61;
     text-decoration: none;
     transition: color .2s ease, transform .2s ease;
 }
@@ -2213,7 +2213,7 @@ html {
     padding: 0 21px !important;
     border: 0 !important;
     border-radius: 999px !important;
-    background: linear-gradient(135deg, #287fe0, #1260c5) !important;
+    background: linear-gradient(135deg, #08B99B, #087F61) !important;
     color: #ffffff !important;
     font-family: inherit;
     font-size: 13px;
@@ -2966,7 +2966,7 @@ html, body {
 }
 
 .cart-page .cart-summary h2 {
-    color: #173d60;
+    color: #087F61;
     font-weight: 800;
 }
 
@@ -3168,7 +3168,7 @@ body:has(.cart-page) {
 }
 
 .cart-page .cart-summary h2 {
-    color: #173d60;
+    color: #087F61;
 }
 
 .cart-page .summary-total {
@@ -3208,7 +3208,7 @@ body:has(.cart-page) {
     border: 1px solid #dce8ef;
     border-radius: 10px;
     background: #f8fbfd;
-    color: #173d60;
+    color: #087F61;
     transition: border-color .2s ease, box-shadow .2s ease;
 }
 
@@ -3414,7 +3414,7 @@ body:has(.cart-page) {
 
 .cart-search-bar button,
 .cart-page .store-button {
-    background: linear-gradient(110deg,#173d60,#315e83) !important;
+    background: linear-gradient(110deg,#087F61,#08B99B) !important;
     box-shadow: 0 7px 18px rgba(23,61,96,.15) !important;
 }
 
@@ -3474,7 +3474,7 @@ body:has(.cart-page) {
 }
 
 .cart-search-bar button {
-    background: linear-gradient(110deg,#173d60,#315e83) !important;
+    background: linear-gradient(110deg,#087F61,#08B99B) !important;
 }
 
 .cart-search-caption {
@@ -3484,7 +3484,7 @@ body:has(.cart-page) {
 }
 
 .cart-search-caption span {
-    background: #315e83 !important;
+    background: #08B99B !important;
     box-shadow: 0 0 0 5px rgba(49,94,131,.10) !important;
 }
 
@@ -3999,3 +3999,101 @@ body.labstock-login-active main {
     box-shadow: 0 0 0 4px rgba(242,139,34,.14);
 }
 
+
+
+/* ==========================================
+   LABSTOCK GLOBAL THEME - WHITE & MINT
+   Override warna saja, layout tetap dipertahankan.
+   ========================================== */
+:root {
+    color-scheme: light;
+    --canvas: #F7FAF8;
+    --surface: #FFFFFF;
+    --surface-raised: #F0F8F4;
+    --border: #DFECE5;
+    --text: #17352A;
+    --muted: #71847A;
+    --accent: #08B99B;
+    --green: #08A889;
+}
+
+html, body {
+    background-color: #F7FAF8;
+    color: #17352A;
+}
+
+.site-header {
+    background: rgba(255,255,255,.97) !important;
+    border-bottom: 1px solid #E2EEE7 !important;
+    box-shadow: 0 4px 18px rgba(20,60,45,.045) !important;
+}
+
+.site-header .brand,
+.site-header .cart-brand {
+    color: #087F61 !important;
+}
+
+.site-header .main-nav a,
+.site-header .nav-dropdown summary {
+    color: #29483B !important;
+}
+
+.site-header .main-nav a:hover,
+.site-header .nav-dropdown summary:hover,
+.site-header .nav-dropdown[open] summary {
+    color: #08A889 !important;
+}
+
+.site-header .login-link {
+    background: #08A889 !important;
+    border-color: #08A889 !important;
+    color: #FFFFFF !important;
+}
+
+.site-header .login-link:hover {
+    background: #087F6B !important;
+    border-color: #087F6B !important;
+}
+
+.site-header .header-search button {
+    background: linear-gradient(135deg,#08B99B,#079C83) !important;
+    color: #FFFFFF !important;
+}
+
+.site-header .header-search button:hover {
+    background: linear-gradient(135deg,#079C83,#087F6B) !important;
+}
+
+.button {
+    background: #08A889;
+    border-color: #08A889;
+}
+
+.button:hover {
+    background: #087F6B;
+}
+
+.button-secondary {
+    background: #FFFFFF;
+    border-color: #DFECE5;
+    color: #17352A;
+}
+
+.hero {
+    background: radial-gradient(ellipse at 50% 0%,rgba(8,185,155,.12),transparent 58%),#F7FAF8;
+    border-color: #DFECE5;
+}
+
+.hero h1 span,
+.eyebrow,
+.section-label,
+.feature-icon {
+    color: #08A889;
+}
+
+.eyebrow,
+.feature-card,
+.closing-section {
+    background: #FFFFFF;
+    border-color: #DFECE5;
+}
