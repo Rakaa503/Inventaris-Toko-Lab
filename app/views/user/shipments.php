@@ -318,6 +318,178 @@ function shipmentDate(?string $value): string
     .order-card { box-shadow: none; break-inside: avoid; }
     .order-card:not(.delivered-row) { display: none !important; }
 }
+/* LABSTOCK PREMIUM ORDER CENTER */
+.orders-page {
+    background: linear-gradient(180deg,#E9FAF5 0,#F5FBF8 330px,#F7FAF8 100%);
+}
+.orders-head {
+    position: relative;
+    overflow: hidden;
+    padding: 36px 38px;
+    border-radius: 24px;
+    background: linear-gradient(115deg,#E0F8F1,#F4FFFB 56%,#B9F1E2);
+    border: 1px solid #D2F0E5;
+    box-shadow: 0 10px 35px rgba(8,137,104,.07);
+}
+.orders-head:after {
+    content: "⚗";
+    position: absolute;
+    right: 42px;
+    top: -22px;
+    font-size: 150px;
+    color: rgba(8,185,155,.13);
+    pointer-events: none;
+}
+.orders-head h1 { font-size: clamp(32px,4vw,46px); color:#064F43; }
+.orders-head p { color:#426D61; font-size:15px; }
+.orders-head small { color:#07866B; }
+
+.orders-overview {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    background:#fff;
+    border:1px solid #DDEFE7;
+    border-radius:22px;
+    margin:26px 0;
+    padding:22px 25px;
+    box-shadow:0 8px 28px rgba(19,80,54,.045);
+}
+.overview-item { display:flex; align-items:center; gap:16px; padding:8px 20px; min-width:0; }
+.overview-item + .overview-item { border-left:1px solid #DDEAE3; }
+.overview-icon {
+    display:flex; align-items:center; justify-content:center;
+    width:58px; height:58px; flex:0 0 58px;
+    border-radius:50%; background:linear-gradient(135deg,#DDF9EF,#A9EED9);
+    color:#079C79; font-size:23px; font-weight:900;
+}
+.overview-item span { display:block; color:#82968B; font-size:12px; margin-bottom:7px; }
+.overview-item strong { display:block; color:#123F32; font-size:21px; font-weight:850; overflow-wrap:anywhere; }
+
+.order-card { border-radius:24px; padding:28px; border-color:#DCEEE5; box-shadow:0 10px 30px rgba(15,70,47,.045); position:relative; overflow:hidden; }
+.order-card:before { content:""; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg,#08B99B,#7DE3C4,#D5F6E9); }
+.order-reference-label { color:#07886D; background:#E3F8F0; display:inline-block; padding:6px 10px; border-radius:20px; }
+.order-reference { font-size:20px; margin-top:8px; }
+.order-card-data { grid-template-columns:1fr 1fr 1.15fr; gap:20px; background:#F8FCFA; border:1px solid #E7F2EC; border-radius:16px; padding:22px; }
+.order-total { color:#07866B; font-size:25px; }
+.order-detail-button { background:linear-gradient(110deg,#079C79,#08B99B); border-radius:30px; padding:15px 25px; box-shadow:0 8px 20px rgba(8,185,155,.2); }
+.order-detail-button:hover { background:linear-gradient(110deg,#067F63,#079C83); }
+
+@media(max-width:760px) {
+    .orders-head { padding:27px 23px; border-radius:20px; }
+    .orders-head:after { right:5px; top:10px; font-size:90px; }
+    .orders-overview { grid-template-columns:1fr; padding:13px 16px; border-radius:18px; }
+    .overview-item { padding:13px 5px; }
+    .overview-item + .overview-item { border-left:0; border-top:1px solid #E1EEE7; }
+    .overview-icon { width:48px; height:48px; flex-basis:48px; }
+    .overview-item strong { font-size:18px; }
+    .order-card-data { grid-template-columns:1fr 1fr; padding:17px; }
+}
+
+/* LABSTOCK PAGE THEME FIX */
+body:has(.orders-page) {
+    color-scheme: light;
+    background: #F5FAF7 !important;
+    color: #183B30 !important;
+}
+
+body:has(.orders-page) .site-header {
+    background: rgba(250,255,252,.96) !important;
+    border-bottom: 1px solid #DCEFE5 !important;
+    box-shadow: 0 4px 18px rgba(14,70,48,.04);
+}
+
+body:has(.orders-page) .site-header a {
+    color: #245A47 !important;
+}
+
+body:has(.orders-page) .orders-page {
+    width: 100%;
+    min-height: 70vh;
+    padding: 34px 24px 70px;
+    background: linear-gradient(180deg,#E9FAF5 0,#F5FBF8 330px,#F7FAF8 100%) !important;
+    color: #183B30 !important;
+}
+
+body:has(.orders-page) .orders-wrap {
+    width: 100%;
+    max-width: 1060px;
+    margin: 0 auto;
+}
+
+body:has(.orders-page) .orders-head {
+    background: linear-gradient(115deg,#E0F8F1,#F4FFFB 56%,#B9F1E2) !important;
+    border: 1px solid #D2F0E5 !important;
+    box-shadow: 0 10px 35px rgba(8,137,104,.07) !important;
+}
+
+body:has(.orders-page) .orders-head h1 {
+    color: #064F43 !important;
+}
+
+body:has(.orders-page) .orders-head p {
+    color: #426D61 !important;
+}
+
+body:has(.orders-page) .orders-head small {
+    color: #07866B !important;
+}
+
+body:has(.orders-page) .orders-head:after {
+    content: "" !important;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle,#08B99B22 0,#08B99B00 70%);
+}
+
+body:has(.orders-page) .orders-overview {
+    background: #FFFFFF !important;
+    border: 1px solid #DDEFE7 !important;
+    box-shadow: 0 8px 28px rgba(19,80,54,.045) !important;
+}
+
+body:has(.orders-page) .order-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCEEE5 !important;
+    box-shadow: 0 10px 30px rgba(15,70,47,.045) !important;
+}
+
+body:has(.orders-page) .order-card-data {
+    background: #F8FCFA !important;
+    border: 1px solid #E7F2EC !important;
+}
+
+body:has(.orders-page) .order-detail-button {
+    background: linear-gradient(110deg,#079C79,#08B99B) !important;
+    color: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 30px !important;
+    box-shadow: 0 8px 20px rgba(8,185,155,.2) !important;
+}
+
+body:has(.orders-page) .order-detail-button:hover {
+    background: linear-gradient(110deg,#067F63,#079C83) !important;
+}
+
+body:has(.orders-page) .orders-print {
+    background: #FFFFFF !important;
+    color: #087F63 !important;
+    border: 1px solid #BCE8D5 !important;
+    border-radius: 24px !important;
+    padding: 12px 20px !important;
+}
+
+body:has(.orders-page) .orders-empty {
+    background: #FFFFFF !important;
+    border: 1px solid #DCEEE5 !important;
+    color: #183B30 !important;
+}
+
+@media(max-width:760px) {
+    body:has(.orders-page) .orders-page {
+        padding: 22px 14px 48px;
+    }
+}
 </style>
 
 <main class="orders-page">
@@ -342,13 +514,31 @@ function shipmentDate(?string $value): string
         </section>
     <?php else: ?>
 
-        <div class="orders-summary">
-            <div class="orders-summary-icon">▤</div>
-            <div>
-                <div class="orders-summary-label">Total pesanan kamu</div>
-                <div class="orders-summary-value"><?= count($orders) ?> Pesanan</div>
+                <?php
+            $ordersTotalAmount = 0;
+            $ordersDeliveredCount = 0;
+            foreach ($orders as $summaryOrder) {
+                $ordersTotalAmount += (float)($summaryOrder['total'] ?? 0);
+                $summaryShipping = strtolower((string)($summaryOrder['shipping_status'] ?? ''));
+                if (in_array($summaryShipping, ['completed', 'delivered'], true)) {
+                    $ordersDeliveredCount++;
+                }
+            }
+        ?>
+        <section class="orders-overview">
+            <div class="overview-item">
+                <div class="overview-icon">▣</div>
+                <div><span>Total Pesanan</span><strong><?= count($orders) ?> Pesanan</strong></div>
             </div>
-        </div>
+            <div class="overview-item">
+                <div class="overview-icon">Rp</div>
+                <div><span>Total Pembayaran</span><strong>Rp <?= e(number_format($ordersTotalAmount, 0, ',', '.')) ?></strong></div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-icon">✓</div>
+                <div><span>Pesanan Selesai</span><strong><?= $ordersDeliveredCount ?> Pesanan</strong></div>
+            </div>
+        </section>
 
         <div class="orders-list">
             <?php foreach ($orders as $order): ?>
