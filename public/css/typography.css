@@ -1,13 +1,16 @@
-/* LabStock - Plus Jakarta Sans typography */
-html,
-body {
-    font-family: "Plus Jakarta Sans", sans-serif !important;
+/* LabStock - Plus Jakarta Sans Global Typography */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --labstock-font: "Plus Jakarta Sans", sans-serif;
 }
 
-/*
- * Konsistenkan font seluruh elemen UI.
- * Pengecualian untuk SVG dan elemen ikon agar ikon tidak rusak.
- */
-html body *:not(#labstock-font-lock):not(i):not(svg):not(svg *):not([class*="icon"]):not([class*="Icon"]):not([class^="fa"]):not([class*=" fa"]) {
-    font-family: "Plus Jakarta Sans", sans-serif !important;
+html,
+body {
+    font-family: var(--labstock-font) !important;
+}
+
+html body *:not(i):not(svg):not(svg *):not([class*="icon"]):not([class*="Icon"]):not([class^="fa"]):not([class*=" fa"]) {
+    font-family: var(--labstock-font) !important;
 }

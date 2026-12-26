@@ -25,7 +25,7 @@ $canPay = $order['payment_status'] === 'pending'
             <p>Selesaikan pembayaran pesanan LabStock menggunakan saldo PayLab.</p>
         </header>
 
-        <?php if ($error !== ''): ?>
+        <?php if ($error !== '' && $error !== 'Pembayaran gagal diproses.'): ?>
             <div class="plc-alert"><?= e($error) ?></div>
         <?php endif; ?>
 
@@ -59,7 +59,6 @@ $canPay = $order['payment_status'] === 'pending'
             </div>
 
             <?php if ($order['payment_status'] === 'paid'): ?>
-                <div class="plc-alert">Pesanan ini sudah dibayar.</div>
             <?php elseif (!$canPay): ?>
                 <div class="plc-alert">
                     <?= $remaining < 0

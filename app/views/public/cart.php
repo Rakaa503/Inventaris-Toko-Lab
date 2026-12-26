@@ -270,11 +270,11 @@ unset($_SESSION['catalog_message']);
         </form>
     </section>
 </div>
-<link rel="stylesheet" href="<?= e(url('css/checkout-modal.css')) ?>">
+<link rel="stylesheet" href="<?= e(url('css/checkout-modal.css')) ?>?v=20261226-1905">
 
 
 
-<script src="<?= e(url('js/checkout-modal.js')) ?>" defer></script>
+<script src="<?= e(url('js/checkout-modal.js')) ?>?v=20261226-1905" defer></script>
 
                 <a class="continue-shopping" href="<?= e(url('catalog')) ?>">
                     Lanjut belanja

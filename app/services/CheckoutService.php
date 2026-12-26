@@ -207,6 +207,10 @@ final class CheckoutService
                 ];
             }
 
+            if ($subtotalCents <= 0) {
+                throw new DomainException('Total checkout harus lebih dari Rp 0.');
+            }
+
             $orderNumber = 'LS-' . date('ymd') . '-'
                 . strtoupper(bin2hex(random_bytes(5)));
 

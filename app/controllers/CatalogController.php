@@ -382,9 +382,8 @@ error_log('[PAYLAB DEBUG] user_id=' . $user->id . ' balance=' . $paylabBalance);
         // Guest harus login sebelum produk masuk ke keranjang.
         if (!isset($_SESSION['user_id']) || (int) $_SESSION['user_id'] < 1) {
             $_SESSION['catalog_login_item'] = $itemId;
-            $_SESSION['catalog_login_open'] = true;
 
-            header('Location: ' . url('catalog?login=1'), true, 303);
+            header('Location: ' . url('login'), true, 303);
             exit;
         }
 

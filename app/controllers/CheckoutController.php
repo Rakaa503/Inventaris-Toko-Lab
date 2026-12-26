@@ -13,24 +13,26 @@ final class CheckoutController extends Controller
         $this->verifyCsrf();
 
         $cart = $_SESSION['cart'] ?? [];
-        $postedIds = $_POST['selected_ids'] ?? [];
+        $postedIds = $_POST['selected_ids'] ?? null;
         $sessionIds = $_SESSION['cart_selected'] ?? [];
         $cartIds = array_map('intval', array_keys(is_array($cart) ? $cart : []));
 
-        if (!is_array($postedIds)) {
+        if ($postedIds !== null && !is_array($postedIds)) {
             $this->failCart('Pilihan produk tidak valid.');
         }
 
-        $candidateIds = $postedIds !== []
+        $candidateIds = is_array($postedIds)
             ? $postedIds
-            : (is_array($sessionIds) && $sessionIds !== []
-                ? $sessionIds
-                : $cartIds);
+            : (is_array($sessionIds) ? $sessionIds : []);
 
         $selectedIds = array_values(array_unique(array_intersect(
             array_map('intval', $candidateIds),
             $cartIds
         )));
+
+        if ($selectedIds === []) {
+            $this->failCart('Silakan checkout minimal 1 barang.');
+        }
 
         $_SESSION['cart_selected'] = $selectedIds;
         $orderType = $_POST['order_type'] ?? '';
