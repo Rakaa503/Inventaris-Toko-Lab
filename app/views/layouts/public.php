@@ -17,6 +17,8 @@ $isLoggedIn = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
     <link rel="stylesheet" href="<?= e(url('css/public.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/typography.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('css/invoice-qris.css')) ?>">
+<link rel="stylesheet" href="<?= e(url('css/shipments.css')) ?>">
+<link rel="stylesheet" href="<?= e(url('css/order-detail.css')) ?>">
 </head>
 <body>
     <header class="site-header">
